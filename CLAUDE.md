@@ -70,16 +70,13 @@ Release checklist, SEO notes and archived notes: [docs/](docs).
 
 ## 0.0.0 — coming soon
 
-- One page at `/` (`src/app/page.tsx`): name, tagline, description, "Notify me", what's coming, Lite family links,
-  footer with the trademark note. No logo yet (Rahman's call), no sample-logo strip yet (the logo set is decided
-  later), no theme toggle: `<html data-theme="dark">` is fixed in `layout.tsx`. The light tokens stay in
-  `globals.css` for the full release.
+- One page at `/` (`src/app/page.tsx`): "Coming soon" pill, tagline, description, what's coming, Lite family
+  links, footer with the trademark note. No "Notify me" form (dropped by Rahman: the page only says coming
+  soon), no logo yet (Rahman's call), no sample-logo strip yet (the logo set is decided later), no theme
+  toggle: `<html data-theme="dark">` is fixed in `layout.tsx`. The light tokens stay in `globals.css` for the full
+  release.
 - Tokens use Lite Icons' names (`--bg`, `--surface`, `--muted`, `--line`, `--fg`, `--fg-muted`, …), which Lite UI will
   keep; switching to Lite UI later is a swap of `globals.css`, not a redesign. Font: Inter. UI icons:
   `lite-icons-react`.
-- "Notify me" (`src/components/notify-form.tsx` → `src/app/api/notify/route.ts` → `src/lib/notify-server.ts`):
-  emails in the Upstash hash `ll:<env>:notify` (email → first sign-up time), same-origin only, honeypot field
-  `company`, 5 sign-ups per hashed IP per 10 minutes, double-submit guard. Without Upstash env vars the API answers
-  503 and the form says sign-ups are paused. Emails are never shown on the site.
 - `/stats` and analytics beyond Vercel Web Analytics are not built yet: they're discussed separately first.
 - `src/app/icon.svg` is a temporary favicon (two "L" strokes) until the logo exists.

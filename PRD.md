@@ -55,10 +55,9 @@ Same stack and tooling as Calcsss / Lite Icons (copy the setup from `rahmanhp/ca
 
 Goal: get the domain indexed weeks before the full release. Nothing else is built before this is live.
 
-- One page at `/`: Lite Logos name and logo, one-line value proposition, short description, a preview strip of
-  6–12 sample logos (static), "Notify me" form, links to Lite Icons and Lite UI, footer with trademark note.
-- "Notify me": email stored in Upstash Redis (no third-party marketing tool), double-submit protection, honeypot
-  field against bots, success/error states; privacy note under the field. Emails are never shown publicly.
+- One page at `/`: Lite Logos name, "Coming soon", one-line value proposition, short description, links to Lite
+  Icons and Lite UI, footer with trademark note. No logo yet; no sample-logo strip and no "Notify me" form (dropped
+  for Phase 0: the page only needs to say it is coming soon).
 - SEO from day one: title, description, keywords, canonical, Open Graph / Twitter image, JSON-LD (`WebSite`,
   `Organization`), `sitemap.ts` (with real `lastModified`), `robots.ts` (previews blocked), favicon, manifest.
 - Google Search Console verification (meta tag via `GOOGLE_SITE_VERIFICATION` env var + HTML file) and IndexNow

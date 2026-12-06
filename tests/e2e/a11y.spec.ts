@@ -13,18 +13,3 @@ for (const url of ["/", "/not-a-page"]) {
     expect(summarize((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations)).toEqual([]);
   });
 }
-
-test("the Notify me error and success states have no violations", async ({ page }) => {
-  await page.route("/api/notify", (route) => route.fulfill({ json: { ok: true } }));
-  await page.goto("/");
-  const email = page.getByLabel("Get notified at launch");
-  await email.fill("nope");
-  await email.press("Enter");
-  await expect(page.getByRole("form", { name: "Notify me" }).getByRole("alert")).not.toBeEmpty();
-  expect(summarize((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations)).toEqual([]);
-
-  await email.fill("hello@example.com");
-  await email.press("Enter");
-  await expect(page.getByRole("status")).toBeVisible();
-  expect(summarize((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations)).toEqual([]);
-});

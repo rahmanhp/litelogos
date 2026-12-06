@@ -1,4 +1,3 @@
-import { NotifyForm } from "@/components/notify-form";
 import { FamilyLinks, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { SITE } from "@/lib/site";
 import { homeJsonLd, jsonLdScript } from "@/lib/structured-data";
@@ -15,7 +14,10 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeJsonLd()) }} />
       <SiteHeader />
       <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 py-16 sm:px-6 sm:py-24">
-        <h1 className="text-[40px] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-[56px]">
+        <p className="inline-flex h-7 items-center self-start rounded-full border border-line-strong px-3 text-[13px] font-medium text-fg-muted">
+          Coming soon
+        </p>
+        <h1 className="mt-6 text-[40px] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-[56px]">
           {SITE.tagline}
         </h1>
         <p className="mt-5 text-[17px] leading-relaxed text-fg-muted text-pretty">
@@ -23,11 +25,7 @@ export default function Home() {
           to drop into a landing page, a deck or your code.
         </p>
 
-        <div className="mt-10">
-          <NotifyForm />
-        </div>
-
-        <section aria-labelledby="highlights" className="mt-16">
+        <section aria-labelledby="highlights" className="mt-14">
           <h2 id="highlights" className="text-[13px] font-medium text-fg-muted">
             What’s coming
           </h2>

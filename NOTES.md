@@ -11,7 +11,7 @@ Logos are trademarks of their owners: Lite Logos never claims or licenses them.
 - Theming: light and dark, following the device until the visitor picks one (0.0.0 coming soon: dark only)
 - Icons (UI): Lite Icons (`lite-icons-react`)
 - Logo source: `logos/` (optimized SVG per variant) + `logos/manifest.json` (from the full release)
-- Storage: Upstash Redis (Notify me emails; later counts, logo and removal requests); bundle and theme in LocalStorage
+- Storage: Upstash Redis from the full release (counts, logo and removal requests); bundle and theme in LocalStorage
 - Packages: `lite-logos`, `lite-logos-react` (npm), CDN through jsDelivr (Phase 2)
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `litelogos`, domain litelogos.vercel.app)

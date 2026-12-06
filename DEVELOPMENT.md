@@ -34,7 +34,6 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 
 | Name | Where | Used for |
 | ---- | ----- | -------- |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Set by the Upstash integration (Vercel → Storage) | "Notify me" emails. `UPSTASH_REDIS_REST_URL` / `_TOKEN` work too. Without them `/api/notify` answers 503. |
 | `GOOGLE_SITE_VERIFICATION` | Production | Google Search Console meta tag (see [docs/SEO.md](docs/SEO.md)) |
 
 ## Scripts
@@ -138,11 +137,3 @@ cleaning up; re-run `deploy`.
 
 **E2E tests fail locally with "Executable doesn't exist".** Run `npx playwright install chromium`, or point to an
 installed Chromium: `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
-
-## "Notify me" (`/api/notify`)
-
-- Emails live in Upstash Redis (Vercel → Storage), in the hash `ll:<env>:notify` (email → time of the first
-  sign-up). Keys are prefixed with the Vercel environment, so preview sign-ups never mix with production. Read the
-  list in the Upstash console (Data Browser); it is never shown on the site.
-- Same-origin requests only, a hidden honeypot field (`company`), 5 sign-ups per visitor per 10 minutes (hashed
-  IP, never stored raw). Details in `src/lib/notify-server.ts`.

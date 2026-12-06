@@ -14,14 +14,12 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 ## Before
 
 - [ ] Vercel project `litelogos` connected to `rahmanhp/litelogos`, Production Branch `main`
-- [ ] Branch domains `litelogos-dev.vercel.app` (`dev`) and `litelogos-staging.vercel.app` (`staging`)
-- [ ] GitHub default branch set to `dev`
-- [ ] Upstash Redis connected to the project (`KV_REST_API_URL`, `KV_REST_API_TOKEN` for Production and Preview)
-- [ ] A test sign-up on the `dev` preview shows up in Upstash under `ll:preview:notify`
+- [x] Branch domains `litelogos-dev.vercel.app` (`dev`) and `litelogos-staging.vercel.app` (`staging`)
+- [x] GitHub default branch set to `dev`
 
 ## Scope
 
-- [x] Coming-soon page: name, tagline, description, Notify me, what's coming, Lite family links, trademark note
+- [x] Coming-soon page: "Coming soon", tagline, description, what's coming, Lite family links, trademark note
 - [x] SEO: metadata, canonical, OG/Twitter image, JSON-LD, sitemap, robots, favicon, manifest, IndexNow
 - [x] Tooling: CI, tag releases, IndexNow workflow, husky + commitlint, release/deploy scripts, tests, docs
 - [ ] Google Search Console HTML file in `public/` (after Rahman adds the property)

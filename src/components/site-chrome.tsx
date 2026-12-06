@@ -8,9 +8,6 @@ export function SiteHeader() {
       <Link href="/" className="rounded-md text-[15px] font-semibold tracking-[-0.01em] text-fg">
         {SITE.name}
       </Link>
-      <span className="inline-flex h-6 items-center rounded-full border border-line px-2 text-[11px] font-medium text-fg-muted">
-        Coming soon
-      </span>
     </header>
   );
 }

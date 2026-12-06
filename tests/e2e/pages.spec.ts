@@ -6,6 +6,7 @@ test("home has the SEO basics", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Lite Logos — free brand logos as clean SVGs (coming soon)");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brand logos, clean and consistent.");
+  await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://litelogos.vercel.app");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /free library of brand logos/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
@@ -34,7 +35,7 @@ test("sitemap, robots, manifest, favicon, share image and IndexNow key are serve
 
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://litelogos.vercel.app/sitemap.xml");
-  expect(robots).toContain("Disallow: /api/");
+  expect(robots).toContain("Allow: /");
 
   expect((await request.get("/manifest.webmanifest")).ok()).toBe(true);
   expect((await request.get("/icon.svg")).headers()["content-type"]).toContain("image/svg+xml");

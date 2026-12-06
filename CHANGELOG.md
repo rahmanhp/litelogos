@@ -10,5 +10,4 @@ The current version is **0.0.0**. The date is the push to `main` (Asia/Jakarta).
 ### Added
 
 - Coming-soon page for Lite Logos: what it is, what's coming, and links to the Lite family.
-- "Notify me": leave your email to get one message when Lite Logos launches. Your address is never shown or shared.
 - Search-engine basics from day one: page title and description, share image, sitemap and structured data.
