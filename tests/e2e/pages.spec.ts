@@ -43,6 +43,8 @@ test("sitemap, robots, manifest, favicon, share image and IndexNow key are serve
   expect(og.headers()["content-type"]).toBe("image/png");
 
   expect((await (await request.get(`/${INDEXNOW_KEY}.txt`)).text()).trim()).toBe(INDEXNOW_KEY);
+  // Google Search Console verification: removing this file un-verifies the site.
+  expect(await (await request.get("/google15f00b94d0e2a82c.html")).text()).toContain("google-site-verification: google15f00b94d0e2a82c.html");
 });
 
 test("the page never scrolls sideways", async ({ page }) => {

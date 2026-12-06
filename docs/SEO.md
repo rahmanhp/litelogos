@@ -14,7 +14,7 @@ coming-soon page.
 | Open Graph / Twitter image (1200×630, dark) | `src/app/opengraph-image.tsx` |
 | Favicon (temporary until the logo exists) and web manifest | `src/app/icon.svg`, `src/app/manifest.ts` |
 | Server-rendered static page, fast and fully crawlable | `src/app/page.tsx` |
-| Google Search Console meta tag from `GOOGLE_SITE_VERIFICATION` | `src/app/layout.tsx` |
+| Google Search Console: HTML file (keep it forever) and the meta tag from `GOOGLE_SITE_VERIFICATION` | `public/google15f00b94d0e2a82c.html`, `src/app/layout.tsx` |
 | IndexNow key and submission | `public/4d1897b518cc068b2558ce0335b9305d.txt`, `.github/workflows/indexnow.yml` |
 
 From the full release: one page per brand at `/logos/<slug>` with a unique title and description, `ImageObject` and
@@ -59,6 +59,7 @@ Bing Webmaster Tools can import the property from Google Search Console in one s
 
 ## Status
 
-- [ ] Search Console verified (HTML file in `public/` + meta tag)
+- [x] Search Console HTML file in `public/google15f00b94d0e2a82c.html` (shipped in 0.0.0)
+- [ ] Search Console verified
 - [ ] Sitemap submitted
 - [ ] First IndexNow run green

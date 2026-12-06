@@ -13,7 +13,7 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 
 ## Before
 
-- [ ] Vercel project `litelogos` connected to `rahmanhp/litelogos`, Production Branch `main`
+- [x] Vercel project `litelogos` connected to `rahmanhp/litelogos`, Production Branch `main`
 - [x] Branch domains `litelogos-dev.vercel.app` (`dev`) and `litelogos-staging.vercel.app` (`staging`)
 - [x] GitHub default branch set to `dev`
 
@@ -22,12 +22,12 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 - [x] Coming-soon page: "Coming soon", tagline, description, what's coming, Lite family links, trademark note
 - [x] SEO: metadata, canonical, OG/Twitter image, JSON-LD, sitemap, robots, favicon, manifest, IndexNow
 - [x] Tooling: CI, tag releases, IndexNow workflow, husky + commitlint, release/deploy scripts, tests, docs
-- [ ] Google Search Console HTML file in `public/` (after Rahman adds the property)
+- [x] Google Search Console HTML file in `public/google15f00b94d0e2a82c.html`
 
 ## Release
 
-- [ ] `CHANGELOG.md` entry dated on the deploy day
-- [ ] `releaseDate` in `src/lib/site.ts` = the deploy day; commit `chore(release): 0.0.0`
+- [x] `CHANGELOG.md` entry dated on the deploy day
+- [x] `releaseDate` in `src/lib/site.ts` = the deploy day; commit `chore(release): 0.0.0`
 - [ ] `deploy` (with Rahman's go-ahead)
 - [ ] CI green on `main`, Vercel production READY, "Tag releases" created `v0.0.0`
 - [ ] First IndexNow run green
