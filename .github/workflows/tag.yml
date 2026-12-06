@@ -1,0 +1,38 @@
+name: Tag releases
+
+# Development and releases run in cloud sessions, which can't push tags. After `deploy` pushes `main`,
+# this tags every release commit (`chore(release): X.Y.Z`) since the newest tag as `vX.Y.Z`.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tag-releases
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: Tag release commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Create missing tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          latest=$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)
+          range=${latest:+$latest..}HEAD
+          git log --reverse --format='%H %s' --grep='^chore(release): ' "$range" |
+          while read -r sha _ version; do
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then continue; fi
+            if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then continue; fi
+            git tag -a "v$version" -m "chore(release): $version" "$sha"
+            git push origin "v$version"
+            echo "Tagged v$version at $sha"
+          done
