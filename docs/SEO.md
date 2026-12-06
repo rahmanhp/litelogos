@@ -62,4 +62,4 @@ Bing Webmaster Tools can import the property from Google Search Console in one s
 - [x] Search Console HTML file in `public/google15f00b94d0e2a82c.html` (shipped in 0.0.0)
 - [ ] Search Console verified
 - [ ] Sitemap submitted
-- [ ] First IndexNow run green
+- [x] First IndexNow run green (Dec 6, 2026, started by hand)

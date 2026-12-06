@@ -1,7 +1,9 @@
-# Release checklist — 0.0.0 (coming soon)
+# Release checklist — next
 
 Tick `[x]` when an item is done; write a note under an item when something needs changing. After each release, copy
 its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
+
+- **0.0.0** (released Dec 6, 2026): see [history/RELEASE-0.0.0.md](history/RELEASE-0.0.0.md).
 
 **Links**
 
@@ -11,28 +13,11 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 
 ---
 
-## Before
+## Not tied to a version
 
-- [x] Vercel project `litelogos` connected to `rahmanhp/litelogos`, Production Branch `main`
-- [x] Branch domains `litelogos-dev.vercel.app` (`dev`) and `litelogos-staging.vercel.app` (`staging`)
-- [x] GitHub default branch set to `dev`
-
-## Scope
-
-- [x] Coming-soon page: "Coming soon", tagline, description, what's coming, Lite family links, trademark note
-- [x] SEO: metadata, canonical, OG/Twitter image, JSON-LD, sitemap, robots, favicon, manifest, IndexNow
-- [x] Tooling: CI, tag releases, IndexNow workflow, husky + commitlint, release/deploy scripts, tests, docs
-- [x] Google Search Console HTML file in `public/google15f00b94d0e2a82c.html`
-
-## Release
-
-- [x] `CHANGELOG.md` entry dated on the deploy day
-- [x] `releaseDate` in `src/lib/site.ts` = the deploy day; commit `chore(release): 0.0.0`
-- [ ] `deploy` (with Rahman's go-ahead)
-- [ ] CI green on `main`, Vercel production READY, "Tag releases" created `v0.0.0`
-- [ ] First IndexNow run green
-- [ ] Search Console: verify, submit `sitemap.xml`, request indexing for `/`
-- [ ] This part copied to `docs/history/RELEASE-0.0.0.md`
+- [ ] Search Console: verify (HTML file is live), submit `sitemap.xml`, request indexing for `/`
+- [ ] Check that IndexNow starts on its own after the next Production deployment (`deployment_status`); if not, run
+      it by hand after each deploy (see [SEO.md](SEO.md#indexnow))
 
 ---
 
