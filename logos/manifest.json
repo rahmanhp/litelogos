@@ -1464,8 +1464,11 @@
     "colors": [
       "#ffffff",
       "#00b95c",
+      "#fc413d",
+      "#3186ff",
       "#ffe432",
       "#fbbc04",
+      "#749bff",
       "#ffee48"
     ],
     "mono": false,
@@ -12816,6 +12819,12 @@
     "colors": [
       "#ffffff",
       "#020202",
+      "#070f32",
+      "#212c5f",
+      "#263788",
+      "#ffe804",
+      "#ffc91b",
+      "#c89221",
       "#2e3a7d",
       "#010310",
       "#fce52d",
@@ -12829,7 +12838,7 @@
       "#273d63"
     ],
     "mono": false,
-    "raster": true,
+    "raster": false,
     "source": "Lite Indonesian logo collection",
     "license": null,
     "addedAt": "2026-12-09",
@@ -25723,7 +25732,12 @@
     ],
     "website": "https://www.meta.ai",
     "colors": [
-      "#000000"
+      "#3235ff",
+      "#ec35ff",
+      "#ffffff",
+      "#000000",
+      "#aa63ff",
+      "#f277ff"
     ],
     "mono": false,
     "raster": false,

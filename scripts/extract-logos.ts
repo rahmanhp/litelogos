@@ -229,8 +229,12 @@ function variantSvg(id: string, box: Box): string {
   );
 }
 
+// Figma names filter results after the export's page (`effect1_dropShadow_121_19`); drop that suffix so an export
+// from another temp page gives the same files.
+const FILTER_RESULT_RE = /\b(effect\d+_[A-Za-z]+)_\d+_\d+\b/g;
+
 function clean(svg: string, prefix: string): string {
-  return optimize(svg, {
+  return optimize(svg.replace(FILTER_RESULT_RE, "$1"), {
     multipass: true,
     floatPrecision: 3,
     plugins: [

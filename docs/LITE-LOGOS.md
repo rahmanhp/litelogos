@@ -37,6 +37,7 @@ session; PRD.md holds the product requirements.
 | 0.0.0 (Dec 6, 2026) | Coming-soon page, SEO basics, tooling, CI, IndexNow |
 | D1–D3 (design) | Working file aligned with Lite Icons: Application pages (Home, Logos, Logos scrolled, brand page, Docs per package, Packages, legal, Search, 404; Light and Dark, desktop, laptop, tablet, mobile), Plugin, Local Components, Community. Community file: descriptions, Get Started (Overview, Brand), Logos overview with the manifest fields and the seven packages |
 | C2 (Dec 17, 2026) | `logos/`: 2,516 SVGs (1,421 icons, 1,095 wordmarks) and `manifest.json` for 1,981 brands in 23 categories, extracted 1:1 from the Community file by `npm run logos:extract` (Figma MCP export, no token; snippets in `scripts/figma/`); `tests/unit/logos.test.ts` |
+| Logo fixes (Dec 17, 2026) | Icons of Antigravity, Meta AI and Million re-imported in the Community file from the CC0 sources (they were blank); the DJP Online icon mark redrawn from the official DJP vector; footer of the Figma Application pages says "Every logo is a trademark of its owner."; re-extracted (filter result names no longer carry the export page's ID) |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
 
 ## Next (stage C, on `dev`, no release)
@@ -58,17 +59,21 @@ Later: Figma plugin code; the release (stage 10) together with Lite and Lite Ico
 - **License, like logos.lndev.me (the benchmark):** no license and no credit required for the logos. They stay
   trademarks of their owners; Lite Logos grants no rights to them and implies no affiliation or endorsement; check
   each brand's guidelines before use. The site code and tooling stay closed source (© Rahman HP). `/license` and the
-  footer say this; the footer line "Free to use with credit" in the Figma Application pages becomes the trademark
+  footer say this; the footer line "Free to use with credit" in the Figma Application pages is now the trademark
   note.
 - **Requests and removals:** through `rahmanhp/litefeedback` (Discussions for logo requests; owners ask for a
   removal there too) for now.
 
 ## Open
 
-- **Broken in Figma (fix the components, then re-extract):** the icons of Antigravity, Meta AI and Million render
-  empty or nearly empty in the Figma file itself (groups without visible content), so their SVGs are blank too.
+- **Raster logos without a vector source:** 6 logos still hold a raster image (Amar Bank icon, digibank, Maxstream
+  icon, Motion Pay wordmark, Payoneer wordmark ring, Toyota Astra Financial wordmark). Their brand sites only offer
+  PNG or were unreachable; they work as SVG but are larger and can't be mono. Swap in an official vector when one
+  turns up (no auto-trace).
+
+## Notes on the logo files
+
+- **Blur filters on purpose:** 25 logos use a blur filter (Google, the Vite family, Safari and others) because the
+  glow is part of the brand's design; they stay as they are.
 - **Light logos:** some logos are white or light by design (Game Analytics wordmark, Kiro, the Appcircle wordmark
-  text) and vanish on a light background; the site shows them on a dark tile, or the brand's dark version is added.
-- **Raster and filters:** 7 logos hold a raster image (Amar Bank, digibank, DJP Online, Maxstream, Motion Pay,
-  Payoneer, Toyota Astra Financial) and 26 use a blur filter (Google, Vite family and others); they work as SVG but
-  are larger and can't be mono. Redrawing them as vectors is optional.
+  text). They stay as the brand made them; change them only if users ask.
