@@ -55,8 +55,17 @@ session; PRD.md holds the product requirements.
 
 Later: Figma plugin code; the release (stage 10) together with Lite and Lite Icons.
 
-## To confirm with Rahman
+## Decided on 17 Dec 2026
 
-- License wording (`LICENSE` and `/license`): the footer says "Free to use with credit"; what the credit covers
-  (Lite Logos' curation and files) while the logos stay their owners' trademarks.
-- Removal requests: a `litefeedback` Issue template or Discussions category for trademark owners.
+- **License, like logos.lndev.me (the benchmark):** no license and no credit required for the logos. They stay
+  trademarks of their owners; Lite Logos grants no rights to them and implies no affiliation or endorsement; check
+  each brand's guidelines before use. The site code and tooling stay closed source (© Rahman HP). `/license` and the
+  footer say this; the footer line "Free to use with credit" in the Figma Application pages becomes the trademark
+  note.
+- **Requests and removals:** through `rahmanhp/litefeedback` (Discussions for logo requests; owners ask for a
+  removal there too) for now.
+
+## Open
+
+- C2 export: the Figma REST API (`api.figma.com`, images endpoint with one SVG per component) needs a read-only
+  Figma personal access token as a network secret on the cloud environment (header `X-Figma-Token`).

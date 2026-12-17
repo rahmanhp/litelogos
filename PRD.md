@@ -107,15 +107,16 @@ and honours removal requests.
 - **Trademarks:** every logo is a trademark of its owner, provided for identification only, no endorsement implied;
   check the brand's guidelines before use; how owners ask for a removal (through `litefeedback`). Removed brands are
   left out at build time. A short trademark note sits in the footer of every page.
-- License (`/license`: how to credit Lite Logos, what the credit covers and what it doesn't, sources and their
-  licenses), Terms of use, Privacy & cookies.
+- License (`/license`, like logos.lndev.me): no credit required; the logos are their owners' trademarks and Lite
+  Logos grants no rights to them; sources and their licenses; the site code stays closed source. Terms of use,
+  Privacy & cookies.
 
 ### 5.8 Site chrome
 - Header (Lite Logos logo, version chip, Logos, Docs, Packages, License, search with `⌘K` / `Ctrl K`, Figma plugin,
   theme toggle) on Lite tokens and components; a menu below 1024px.
 - Footer: product, resources (Figma Community, Request a logo, Support), Lite ecosystem (Lite Design System, Lite
-  Icons), legal (Trademarks, Terms, Privacy), "© <year> Lite Logos · Created by Rahman Haryanto", "Free to use with
-  credit".
+  Icons), legal (Trademarks, Terms, Privacy), "© <year> Lite Logos · Created by Rahman Haryanto" and the trademark
+  note.
 - Search dialog (`⌘K`) over pages and brands; a real 404.
 
 ### 5.9 Figma
