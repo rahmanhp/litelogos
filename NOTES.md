@@ -1,18 +1,27 @@
 # Project Description
 
-Lite Logos is a free library of brand logos as clean, consistent SVGs — apps, dev tools, tech and everyday brands —
-with a website to browse, customize and download them, npm packages, a CDN, a Figma plugin and a Figma Community
-file. Sister project of Lite Icons, part of the Lite family with Lite UI. Closed source, single author (Rahman HP).
-Logos are trademarks of their owners: Lite Logos never claims or licenses them.
+Lite Logos is a free library of brand logos as clean SVGs — 2,516 logos of 1,981 brands in 23 categories, each an
+**Icon** or a **Wordmark** in the brand's own colors — with a website to browse, copy and download them, npm packages
+for seven frameworks, a Figma plugin and a Figma Community file. Part of the Lite ecosystem with Lite (Lite Design
+System, `rahmanhp/lite`) and Lite Icons (`rahmanhp/liteicons`): same author, same tooling and standards, built on
+Lite tokens and components. Closed source, single author (Rahman HP). Logos are trademarks of their owners: Lite
+Logos never claims or licenses them.
+
+Content pages across the ecosystem (docs, guides, legal, catalog pages) are built the same way, for speed: MDX
+compiled at build time (`@next/mdx`, no runtime MDX), every page static (`generateStaticParams` +
+`dynamicParams = false`), one typed nav tree with a `ready` flag that drives the sidebar, search, pager, footer and
+sitemap (pages not ready are never linked), and client JS only for interactive islands.
 
 ## Tech Stack:
 - Framework: Next.js (App Router) + TypeScript
-- Styling: Tailwind CSS v4 with design tokens in `globals.css` (Lite UI tokens once available)
-- Theming: light and dark, following the device until the visitor picks one (0.0.0 coming soon: dark only)
-- Icons (UI): Lite Icons (`lite-icons-react`)
-- Logo source: `logos/` (optimized SVG per variant) + `logos/manifest.json` (from the full release)
-- Storage: Upstash Redis from the full release (counts, logo and removal requests); bundle and theme in LocalStorage
-- Packages: `lite-logos`, `lite-logos-react` (npm), CDN through jsDelivr (Phase 2)
+- Styling: Lite — `@liteds/css` (Lite tokens through Tailwind CSS v4, no Tailwind defaults) and `@liteds/react`
+  components, Manrope and JetBrains Mono
+- Theming: Lite Light and Dark, following the device until the visitor picks one (0.0.0 coming soon: dark only)
+- Icons (UI): Lite Icons (`@liteds/icons-react`)
+- Logo source: the Lite Logos (Community) Figma file → `logos/` (SVG per type) + `logos/manifest.json`
+- Storage: LocalStorage only (`liteds:logos-bundle`, `liteds:theme`); no database, no server store
+- Packages: `@liteds/logos`, `@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm),
+  CDN through jsDelivr
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `litelogos`, domain litelogos.vercel.app)
 - Design: Figma
@@ -22,8 +31,16 @@ Logos are trademarks of their owners: Lite Logos never claims or licenses them.
 # Project Instructions – Lite Logos
 
 ## Project Context:
-- Lite Logos, a free brand-logo library and its website (litelogos.vercel.app), later npm packages, CDN, Figma
-  plugin and Figma Community file. Repo: rahmanhp/litelogos (GitHub). Benchmark: https://logos.lndev.me.
+- Lite Logos, a free brand-logo library and its website (litelogos.vercel.app), npm packages, Figma plugin and
+  Figma Community file. Repo: rahmanhp/litelogos (GitHub). Every new name uses the prefix `liteds` (npm
+  `@liteds/*`, storage keys `liteds:`). Benchmark: https://logos.lndev.me.
+- Repos `rahmanhp/lite`, `rahmanhp/liteicons` and `rahmanhp/litelogos` stay private forever; only
+  `rahmanhp/litefeedback` is public (Discussions and Issues for the whole ecosystem). Never link to the private
+  repos from any site; feedback and logo requests always go to `litefeedback`.
+- Versions: Lite, Lite Icons and Lite Logos all start at 0.0.0, then each moves on its own. A major change in Lite
+  means Lite Icons and Lite Logos adapt. Every major, minor or patch bump is discussed with Rahman first.
+- Design files: Lite Logos (website and docs, the working file) and Lite Logos (Community). The Figma file is the
+  source of the design; code starts only from designs Rahman has approved.
 
 ## Language & Communication Style:
 - Always respond in Bahasa Indonesia, casual "aku-kamu". Claude calls itself "aku" (or "cla"), never "saya".
@@ -34,7 +51,7 @@ Logos are trademarks of their owners: Lite Logos never claims or licenses them.
 - When Rahman says "respon dulu" or "jangan kerjain apapun", only answer; don't change anything.
 
 ## Workflow / Collaboration:
-- Always discuss the bug/approach with Rahman first before sending any code.
+- Always discuss the bug/approach and the file layout with Rahman first before writing any code.
 - Understand the context, objective, and requirements before responding; consider chat history and previous code
   changes for consistency.
 - If project context/files are insufficient, don't assume — ask for the file or project ZIP first.
@@ -84,4 +101,5 @@ Logos are trademarks of their owners: Lite Logos never claims or licenses them.
   [DEVELOPMENT.md](DEVELOPMENT.md).
 - Release checklist: [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md). SEO notes: [docs/SEO.md](docs/SEO.md).
   Finished notes are archived in `docs/history/`.
-- Lite Logos follows the Calcsss reference setup (tooling, CI, docs structure); keep them consistent.
+- Tooling, CI and docs follow Calcsss (`rahmanhp/calcsss`) and Lite (`rahmanhp/lite`), the project standard;
+  the logo pipeline, packages, browser and plugin follow Lite Icons (`rahmanhp/liteicons`). Keep them consistent.

@@ -2,186 +2,151 @@
 
 ## 1. Overview
 
-Lite Logos is a free library of brand logos as clean, consistent SVGs — apps, dev tools, tech and everyday brands —
-with a website to browse, customize and download them, npm packages, a CDN, a Figma plugin and a Figma Community
-file. It is the sister project of Lite Icons (same author, same quality bar, same tooling) and part of the Lite
-family with Lite UI. Closed source, single author (Rahman HP).
+Lite Logos is a free library of brand logos as clean SVGs — 2,516 logos of 1,981 brands in 23 categories — with a
+website to browse, copy and download them, npm packages for seven frameworks, a Figma plugin and a Figma Community
+file. It is part of the Lite ecosystem with Lite (Lite Design System) and Lite Icons: same author, same quality bar,
+same tooling, built on Lite tokens and components. Closed source, single author (Rahman HP).
 
 Benchmark: https://logos.lndev.me (search, category filter, copy/download SVG). Lite Logos differs by curation and
-consistency: every logo is cleaned to the same grid and padding, ships in every variant the brand has (icon /
-wordmark, color / mono, light / dark), and can be copied in the format the user needs.
+consistency: every logo is cleaned the same way, named the way the brand writes its name, and ships the same in
+every tool (website, npm, CDN, Figma).
 
 **Logos are not ours.** Every logo is a trademark of its owner. Lite Logos never claims ownership or licenses the
-logos themselves; it provides them for convenience, links to each brand's guidelines and honours removal requests.
+logos themselves; it provides them for identification, records each logo's source, links to each brand's website
+and honours removal requests.
 
 ## 2. Tech Stack
-
-Same stack and tooling as Calcsss / Lite Icons (copy the setup from `rahmanhp/calcsss`, reuse patterns from
-`rahmanhp/liteicons`).
 
 | Aspect | Choice |
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
-| Styling | Tailwind CSS v4, tokens in `src/app/globals.css` (Lite UI tokens once available) |
-| Theming | Light and dark, following the device until the visitor picks one |
-| Icons (UI) | Lite Icons (`lite-icons-react`) |
-| Logo source | `logos/` (optimized SVG per variant) + `logos/manifest.json` |
-| Data | Static JSON in `public/data/` built from `logos/`; bundle and theme in LocalStorage |
-| Stats / requests | Upstash Redis (free tier): anonymous counts, logo requests, waitlist, removal requests |
-| Packages | npm: `lite-logos` (SVG + metadata), `lite-logos-react`; CDN through jsDelivr from npm |
+| Styling | Lite: `@liteds/css` (tokens, Tailwind CSS v4 utilities, no Tailwind defaults) and `@liteds/react` components, Manrope and JetBrains Mono |
+| Theming | Lite Light and Dark, following the device until the visitor picks one (`liteds:theme`) |
+| Icons (UI) | Lite Icons (`@liteds/icons-react`) |
+| Logo source | Figma (Lite Logos (Community), page Logos) → `logos/` (SVG per type) + `logos/manifest.json` |
+| Data | Static JSON in `public/data/` built from `logos/`; bundle and theme in LocalStorage; docs and legal pages in MDX at build time |
+| Packages | npm: `@liteds/logos`, `@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular`; CDN through jsDelivr |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
-| Hosting | Vercel (project `litelogos`; litelogos.vercel.app until a custom domain) |
+| Hosting | Vercel (project `litelogos`; litelogos.vercel.app) |
 | Analytics | Vercel Web Analytics and Speed Insights |
-| Design | Figma |
-| Cost | $0: free tiers only |
+| Design | Figma (Lite Logos working file: website and docs; Lite Logos (Community): the logos) |
+| Cost | $0: free tiers only; no database or server store |
 
 ## 3. Goals
 
-- Give designers and developers the cleanest free brand-logo set: consistent, correct, easy to find and use.
-- Make every logo reachable where people work: website (SVG, JSX, PNG, data URI, CDN URL), npm, Figma.
-- Rank for "<brand> logo svg" searches: one indexable page per brand from day one of the full release.
-- Stay legally safe: clear trademark disclaimer, sources recorded, fast removal.
+- Give designers and developers a clean free brand-logo set: correct, consistent, easy to find and use.
+- Make every logo reachable where people work: the website (SVG, JSX, PNG, data URI, CDN URL), npm, Figma.
+- Rank for "<brand> logo svg" searches: one indexable page per brand.
+- Stay legally safe: a clear trademark note, sources recorded, removal on request.
 - Fast, accessible (WCAG 2.1 AA), well indexed.
 
 ## 4. Users
 
-- **Designers:** "trusted by" rows, landing pages, decks, mockups; Figma plugin and Community file.
-- **Developers:** copy SVG/JSX, install an npm package, link a CDN URL, read the JSON metadata.
-- **Content creators / marketers:** download PNG/SVG for slides and posts.
+- **Designers:** "trusted by" rows, landing pages, decks, mockups; the Figma plugin and Community file.
+- **Developers:** copy SVG or JSX, install an npm package, link a CDN URL, read the JSON metadata.
+- **Content creators and marketers:** download PNG or SVG for slides and posts.
 
-## 5. Phases
+## 5. Features
 
-### Phase 0 — Coming soon (ship first, for SEO)
+### 5.1 Logo data (`logos/`)
+- One SVG per brand and type: `logos/icon/<slug>.svg` and `logos/wordmark/<slug>.svg` (only the types the brand has),
+  the same layout the package and CDN use (`@liteds/logos/icon/github.svg`).
+- `logos/manifest.json`, one entry per brand: `slug`, `name` (the trademark as written, "GitHub"), `aliases`,
+  `tags`, `category`, `types` (`icon`, `wordmark`), `colors` (hex), `website`, `guidelines` (URL, when known),
+  `source` and `license` (the SVG Logos collection, CC0 1.0, or the Lite Indonesian logo collection), `group`
+  (Indonesian brands), `mono` (whether a one-color version exists), `addedIn` (version) and `addedAt` (date).
+- Extracted from the Lite Logos (Community) file by `scripts/extract-logos.ts` (like Lite Icons'
+  `extract-icons.ts`): SVG export per category frame, names and metadata from the components and their descriptions.
+- Cleaned and checked at build and in tests: no scripts, external references or metadata; unique slugs and code
+  names; valid colors; file-size budget; counts match Figma (1,981 brands, 2,516 logos, 23 categories).
+- **Mono:** generated, not drawn. A logo gets a mono version (all fills become `currentColor`) only when it passes a
+  check: one color and no white knock-outs. Logos that fail have no mono version; the Mono toggle is hidden for them
+  and `mono` has no effect in the packages.
+- **Names:** search and display show the trademark name ("GitHub"); code uses `GithubLogo` (component) and
+  `githubLogo` (data), from the slug.
 
-Goal: get the domain indexed weeks before the full release. Nothing else is built before this is live.
+### 5.2 Home (`/`)
+- Hero with the glow (ends above the stats row), Browse logos and Get started, sample logos, stats (brands, logos,
+  categories), packages and the Lite ecosystem, as in the Figma `Application / Home`.
 
-- One page at `/`: Lite Logos name, "Coming soon", one-line value proposition, short description, links to Lite
-  Icons and Lite UI, footer with trademark note. No logo yet; no sample-logo strip and no "Notify me" form (dropped
-  for Phase 0: the page only needs to say it is coming soon).
-- SEO from day one: title, description, keywords, canonical, Open Graph / Twitter image, JSON-LD (`WebSite`,
-  `Organization`), `sitemap.ts` (with real `lastModified`), `robots.ts` (previews blocked), favicon, manifest.
-- Google Search Console verification (meta tag via `GOOGLE_SITE_VERIFICATION` env var + HTML file) and IndexNow
-  key file + workflow, as in Calcsss.
-- Full tooling in place: CI, release/deploy scripts, tests, docs (DEVELOPMENT, TESTING, docs/SEO,
-  docs/RELEASE-CHECKLIST), so the full release only adds features.
-- Released as 0.0.0-style first release per the Calcsss release process.
+### 5.3 Logo browser (`/logos`)
+- Search by name, aliases and tags (typo-tolerant), filter by category and type, Mono toggle, tile background, size.
+- Sticky toolbar on scroll; details panel (a bottom sheet on small screens): preview, copy SVG or JSX, React / SVG /
+  data URI / CDN code, download SVG and PNG, add to bundle; no-results state that links to Request a logo.
+- Keyboard navigation (`/`, arrows, Escape) and shareable URLs (`?q=`, `?category=`, `?type=`, `?logo=`).
+- **Bundle:** pick logos one by one, each in its own type, then download one ZIP (kept in the browser,
+  `liteds:logos-bundle`).
+- **Download all:** every logo in one ZIP, in a Color and a Mono version, SVG plus PNG at 1x, 2x and 4x. Built by a
+  script and rebuilt only when `logos/` changes, not on every build.
 
-**Parallel workstreams.** The Figma design (coming-soon page, then the full site) runs in parallel with Phase 0
-project setup and SEO. The site uses Lite UI foundations and components as soon as Lite UI ships them; until then
-it uses local tokens named the same way as Lite UI's, so switching later is a swap, not a redesign. The Figma file
-has no "Design System" page of its own: it links to the Lite UI library.
+### 5.4 Brand pages (`/logos/<slug>`)
+- One static page per brand (1,981): H1 "<Brand> logo", every type on light and dark tiles, brand colors
+  (copyable), website and guidelines links, category, aliases, source, date added, How to use (React / SVG /
+  JavaScript) and more brands from the same category.
+- Unique title and description, canonical, JSON-LD (`ImageObject` per type, `BreadcrumbList`), breadcrumbs.
 
-### Phase 1 — Full release (v1)
+### 5.5 Packages & tools (`/packages`)
+- Cards for the seven packages (install command, View on npm, Read the docs), CDN (jsDelivr), the Figma plugin,
+  the Figma library and Download all, plus a versions table. The Figma plugin card shows "Coming soon" until Figma
+  has approved it.
 
-All features in section 6, with 300–500 curated logos. Later releases add logos in batches.
+### 5.6 npm packages
+- `@liteds/logos` (logo data and SVG strings for any JavaScript app plus every logo as an SVG file: `githubLogo`,
+  `toSvg`, `createSvgElement`, `logos.json`), `@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native`
+  (on `react-native-svg`, `accessibilityLabel`) and `-angular` (a standalone `<lite-logo [logo]>` component).
+- Same names and props everywhere: `GithubLogo` with `size` (default 32), `type` (`"icon"` default or
+  `"wordmark"`), `mono` and `title` (the brand name by default; `""` makes the logo decorative). Tree-shakable,
+  typed, generated from `logos/` like the Lite Icons packages.
+- CDN: `https://cdn.jsdelivr.net/npm/@liteds/logos/<type>/<slug>.svg`.
 
-### Phase 2 — Ecosystem
+### 5.7 Documentation and legal
+- Docs (`/docs/…`, MDX with a sidebar, pager and search): Getting started (Overview, Icon and wordmark, Size and
+  color, SVG), Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro and Angular), Brands
+  (Categories, Request a logo, Trademarks), More (Accessibility, FAQ, Changelog); Changelog at `/changelog`.
+- **Request a logo:** a guide page that links to `rahmanhp/litefeedback` Discussions. No form, no database.
+- **Trademarks:** every logo is a trademark of its owner, provided for identification only, no endorsement implied;
+  check the brand's guidelines before use; how owners ask for a removal (through `litefeedback`). Removed brands are
+  left out at build time. A short trademark note sits in the footer of every page.
+- License (`/license`: how to credit Lite Logos, what the credit covers and what it doesn't, sources and their
+  licenses), Terms of use, Privacy & cookies.
 
-npm packages, CDN, Figma plugin and Community file (section 6.8–6.9), then public JSON API docs.
+### 5.8 Site chrome
+- Header (Lite Logos logo, version chip, Logos, Docs, Packages, License, search with `⌘K` / `Ctrl K`, Figma plugin,
+  theme toggle) on Lite tokens and components; a menu below 1024px.
+- Footer: product, resources (Figma Community, Request a logo, Support), Lite ecosystem (Lite Design System, Lite
+  Icons), legal (Trademarks, Terms, Privacy), "© <year> Lite Logos · Created by Rahman Haryanto", "Free to use with
+  credit".
+- Search dialog (`⌘K`) over pages and brands; a real 404.
 
-## 6. Features
+### 5.9 Figma
+- Community file: every logo as a component with a Type variant (Icon, Wordmark), grouped by category, with a cover,
+  Get Started (Overview, Brand) and a Logos overview (manifest fields, packages). Done (design stage D).
+- Plugin: search all logos, pick type and mono, click or drag to insert editable vectors. Its code is a separate
+  stage after the site.
 
-### 6.1 Logo browser (home)
-- Grid of logo cards; each card shows the logo on a neutral tile with name and category.
-- Search by name, aliases and tags (typo-tolerant, e.g. "fb" → Facebook, "gh" → GitHub).
-- Filters: category (20+, e.g. AI, Design, Dev tools, Cloud, Database, Social, Payments, E-commerce, Media,
-  Messaging, Productivity, Browser, OS, Framework, Language, Finance/Bank, Telco, Gaming, Education, Indonesian
-  brands), type (icon / wordmark), color (brand color / mono).
-- Preview controls: tile background (light, dark, checker), size slider.
-- Sort: A–Z, newest, most popular (from anonymous counts).
-- Keyboard navigation, `/` focuses search, shareable URLs (`?q=`, `?category=`, `?logo=`, `?type=`).
-- Detail panel (opens on click, deep-linkable) with everything in 6.3.
-- Empty state for no results with "Request this logo" (6.6).
+## 6. Non-functional requirements
 
-### 6.2 Brand pages (`/logos/<slug>`)
-- One static page per brand: H1 "<Brand> logo", all variants side by side on light and dark tiles, brand colors
-  (hex, copyable), official website, brand guidelines link, category, aliases, date added, source.
-- Unique title and description per page ("<Brand> logo SVG — free download | Lite Logos"), canonical, JSON-LD
-  (`ImageObject` per variant, `BreadcrumbList`), breadcrumbs, related brands (same category) for internal links.
-- Usage note: "Follow <Brand>'s brand guidelines" with the link when known.
-
-### 6.3 Copy and download
-- Copy as: SVG, JSX (React component), data URI, CDN URL, `<img>` tag.
-- Download: SVG, PNG (256/512/1024 px, transparent).
-- Mono recolor: pick any color (or currentColor for SVG/JSX) for mono variants; brand-color variants stay as
-  designed.
-- Size option applied to SVG/JSX/PNG output.
-- Toast feedback; Shift+click copies the default format instantly.
-
-### 6.4 Bundle and download all
-- **Bundle:** add logos (each in a chosen variant and format) and download one ZIP (up to 200 logos, kept in the
-  browser).
-- **Download all:** the whole set as a ZIP (SVG + manifest), regenerated each release.
-- Logo-wall helper: pick logos for a "trusted by" row, choose mono color, spacing and height, copy as one SVG or
-  HTML/JSX snippet.
-
-### 6.5 Logo data pipeline (`logos/`)
-- One folder per brand: `logos/<slug>/<variant>.svg`, variants named `icon`, `icon-mono`, `icon-dark`,
-  `wordmark`, `wordmark-mono`, `wordmark-dark` (only those the brand has).
-- `logos/manifest.json` per brand: `slug`, `name`, `aliases`, `tags`, `category`, `variants`, `colors` (hex),
-  `website`, `guidelinesUrl`, `source` (official press kit URL or open set such as Simple Icons, with its
-  license), `addedIn` (version) and `addedAt` (date) — used for "newest" sort and sitemap `lastModified`.
-- Scripts: SVGO optimize with a shared config, normalize viewBox, consistent padding for icons (square), fixed
-  height for wordmarks, strip scripts/external refs/metadata, validate (required variants, unique slugs, valid
-  colors, file size budget), and build `public/data/*.json`. CI fails on invalid logos.
-- Unit tests for the pipeline (validation rules, manifest shape).
-
-### 6.6 Requests and removal
-- **Request a logo:** form (brand name, website, optional note) stored in Upstash; duplicate requests increase a
-  vote count. Rate-limited, honeypot, no account.
-- **Removal request** (`/removal`): for trademark owners; form with brand, contact and reason, stored privately;
-  stated response time. Removed brands are excluded at build time.
-- Private list of requests in `/stats`.
-
-### 6.7 Documentation and legal
-- Docs: getting started, variants explained, copy formats, CDN, npm, React, Figma, logo walls, accessibility
-  (`role="img"` + `aria-label`/title), FAQ, changelog.
-- **Trademark disclaimer** (footer on every page + `/legal`): all logos are trademarks of their respective
-  owners, provided for convenience and identification only, no endorsement implied; check each brand's
-  guidelines before use.
-- **License page:** site code and the Lite Logos tooling are © Rahman HP; logo files are not licensed by Lite
-  Logos; third-party sources and their licenses listed (e.g. Simple Icons, CC0).
-- Terms of use, Privacy & cookies (Notify me emails, anonymous counts, no tracking cookies).
-
-### 6.8 npm packages and CDN
-- `lite-logos`: all SVGs + `logos.json` metadata, per-variant paths, typed exports of the metadata.
-- `lite-logos-react`: one component per brand (`GithubLogo`, with `variant`, `size`, `color`, `title` props),
-  tree-shakable, typed.
-- CDN: `https://cdn.jsdelivr.net/npm/lite-logos@<version>/logos/<slug>/<variant>.svg`, documented.
-- Published from GitHub Actions on `main`, same flow as Lite Icons.
-
-### 6.9 Figma
-- Plugin: search, pick variant, size and mono color, click or drag to insert editable vectors; logo-wall
-  insert.
-- Community file: every brand as a component with Type/Color/Theme variants, grouped by category, cover and a
-  getting started page.
-
-### 6.10 Site chrome
-- Header: logo, version chip (release date tooltip), Logos, Docs, Packages, Request, Support, Bundle, theme
-  toggle; menu on narrow screens.
-- Footer: product links, Lite family links (Lite Icons, Lite UI), legal links, trademark note,
-  "© <year> Lite Logos · Created by Rahman Haryanto".
-
-### 6.11 Private stats (`/stats`)
-- Password-protected: copies, downloads per brand and format, bundles, searches with no results, logo requests
-  with votes, removal requests, Notify me count. Skipped for Do Not Track / Global Privacy Control.
-
-## 7. Non-functional requirements
-
-- **Performance:** static brand pages, lazy-loaded logo data, virtualized grid, small JS on the home page.
-- **Accessibility:** WCAG 2.1 AA, axe in CI, keyboard access everywhere, visible focus, reduced motion.
-- **SEO:** per-page metadata, canonical, sitemap with real `lastModified`, robots, OG image, JSON-LD, IndexNow,
-  coming-soon page indexed from Phase 0.
-- **Security:** SVGs sanitized at build time; never render user-provided SVG.
+- **Performance:** static pages, lazy-loaded logo data, virtualized grid, small JS on the home page.
+- **Accessibility:** WCAG 2.1 AA, axe in CI, keyboard access everywhere, visible focus, reduced motion; logos render
+  with `role="img"` and the brand name.
+- **SEO:** per-page metadata, canonical, sitemap with real `lastModified`, robots, OG image, JSON-LD, IndexNow.
+- **Security:** SVGs cleaned at build time; never render user-provided SVG.
 - **Privacy:** no tracking cookies, anonymous counts only, personal email never published.
-- **Responsive:** 1440, header breakpoint, 768 and 375px, light and dark.
+- **Responsive:** 1440, 1024, 768 and 375px, Light and Dark.
 
-## 8. Out of scope (for now)
+## 7. Out of scope (for now)
 
-- User accounts, user-uploaded logos, paid tiers.
-- Animated logos, non-SVG source formats, non-npm packages.
+- User accounts, user-uploaded logos, paid tiers, a database, a logo or removal request form, `/stats`.
+- Animated logos, light/dark variants of a logo, non-npm packages.
+
+## 8. Phases
+
+- **Phase 0 — coming soon (released 0.0.0, Dec 6, 2026):** one page at `/` to get the domain indexed early.
+- **Full release:** everything in section 5 except the plugin code, shipped as a re-released 0.0.0 with the
+  `@liteds/logos*` packages at 0.0.0. Build stages are tracked in [docs/LITE-LOGOS.md](docs/LITE-LOGOS.md).
+- **Later:** Figma plugin code, more logos in batches (target about 15,000).
 
 ## 9. Versioning
 
-- Website and npm packages share one version, Conventional Commits, release/deploy as in Calcsss.
-- First release: the coming-soon page (Phase 0). See CHANGELOG.md.
+- Website and npm packages share one version, Conventional Commits, release and deploy as in Lite and Lite Icons.
+  See [CHANGELOG.md](CHANGELOG.md).

@@ -9,7 +9,8 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 
 - Production: https://litelogos.vercel.app · `staging`: https://litelogos-staging.vercel.app · `dev`:
   https://litelogos-dev.vercel.app
-- Figma: link from Rahman (design runs in parallel)
+- Figma: Lite Logos (working file, `XsmjDsLgVj96kQJgCSDSUZ`) and Lite Logos (Community, `TIDSrxh8JPtbFbaQ7eI5Ug`)
+- Plan and stages: [LITE-LOGOS.md](LITE-LOGOS.md)
 
 ---
 
@@ -21,7 +22,15 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 
 ---
 
+## 0.0.0 again — full release (re-released 0.0.0)
+
+- [ ] C2–C5 done on `dev` (see [LITE-LOGOS.md](LITE-LOGOS.md)), CI green, Rahman reviewed the preview
+- [ ] `@liteds/logos*` at 0.0.0 published after the deploy; Trusted Publishing on every package, token removed
+- [ ] CHANGELOG 0.0.0 rewritten by hand; Reset version (DEVELOPMENT.md), `retag` 0.0.0
+- [ ] Sitemap lists every ready page and brand page; IndexNow run green; Search Console sitemap resubmitted
+- [ ] Figma Community file published; plugin card stays "Coming soon" until the plugin is approved
+
 ## Later
 
-- [ ] Phase 1 (full release, 300–500 logos): see PRD section 6
-- [ ] Logo set and sources (benchmark: logos.lndev.me), `/stats` and analytics: separate discussions first
+- [ ] Figma plugin code (separate stage after the site)
+- [ ] More logos in batches (target about 15,000)

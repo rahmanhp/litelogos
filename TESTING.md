@@ -1,4 +1,4 @@
-# Testing
+# Testing — Lite Logos
 
 | Layer      | Tool       | Command             | What it covers |
 | ---------- | ---------- | ------------------- | -------------- |
@@ -32,7 +32,22 @@ npm run test:e2e
 Each test runs on a desktop (1440×900) and a mobile (Pixel 7) viewport. Traces are off locally; to debug a failure,
 run it again with `--trace on` and open the trace with `npx playwright show-trace`.
 
+## With the full site (stages C2–C5)
+
+Same layers and layout as Lite and Lite Icons; each new route or flow gets its test with it:
+
+| Area | File (planned) | What it covers |
+| ---- | -------------- | -------------- |
+| Logo data | `tests/unit/logos.test.ts` | 1,981 brands, 2,516 logos, 23 categories; unique slugs and code names; every manifest entry has its SVG files and the other way round; clean SVGs (no scripts, external refs, metadata); valid colors; size budget; mono only where the check passes |
+| Packages | `tests/unit/package.test.ts`, `frameworks.test.ts` | Build every `@liteds/logos*` package, render it, require() it, type-check it, tree-shaking |
+| Docs nav | `tests/unit/docs-nav.test.ts` | Nav tree, `ready` flags and MDX files agree; pager; pages not ready are never linked |
+| Components | `tests/unit/components/*.test.tsx` (jsdom) | Browser filters and Mono toggle, details panel, bundle, search, theme toggle |
+| Routes | `tests/e2e/pages.spec.ts` | Every route in `ROUTES` (`tests/e2e/helpers.ts`): title, one H1, canonical, description, OG image, JSON-LD, no page errors; brand pages; 404 |
+| Browser | `tests/e2e/logos.spec.ts` | Search, filters, shareable URLs, keyboard, details panel and copy, bundle and Download all, no results |
+| Layout | `tests/e2e/layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
+| Accessibility | `tests/e2e/a11y.spec.ts` | axe on every route in Light and Dark, open search, menu and details panel; `KNOWN_ISSUES` only with Rahman's OK |
+
 ## Manual checks before promoting to `main`
 
-- Open the preview on a phone and on desktop (1440, 768, 375).
+- Open the preview on a phone and on desktop (1440, 1024, 768, 375), in Light and Dark.
 - Paste the preview URL into a link preview (Slack, X, LinkedIn) and check the share image.

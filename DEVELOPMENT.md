@@ -3,7 +3,9 @@
 Lite Logos is a closed-source project with a single author, Rahman HP. The repository is private and every change
 comes from the author; outside contributions are not accepted. Every commit is authored by Rahman (`rahmanhp`).
 Cloud sessions are the single source of truth: development, releases, deploys and tags run only in Claude Code
-cloud sessions. The logos themselves are trademarks of their owners and are not licensed by Lite Logos.
+cloud sessions. The logos themselves are trademarks of their owners and are not licensed by Lite Logos. Part of
+the Lite ecosystem: tooling and docs follow Lite (`rahmanhp/lite`); the logo pipeline and packages follow Lite Icons
+(`rahmanhp/liteicons`).
 
 ## Branches
 
@@ -50,6 +52,26 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run deploy` | `checkpoint`, then merge `staging` into `main` and push |
 | `npm run release` | Bump the version (`commit-and-tag-version`) and push `dev` |
 
+Added with the full site (as in Lite Icons): `logos:extract` (Figma export → `logos/`), `logos:data`
+(`public/data/*.json` and the SVG files, run by `predev` / `prebuild`), `logos:downloads` (the Download all ZIPs,
+rebuilt only when `logos/` changes), `package:build` and `package:pack` (the `@liteds/logos*` packages).
+
+## Adding or changing logos
+
+Logos are designed and curated in Figma (Lite Logos (Community), page Logos: one frame per category, every brand a
+component set with a Type variant) and extracted into `logos/`:
+
+1. Export each category frame as SVG with layer names included (the Figma MCP `download_assets`, straight to disk).
+2. Run `npm run logos:extract -- <export folder>`: it writes `logos/icon/<slug>.svg`, `logos/wordmark/<slug>.svg`
+   and `logos/manifest.json` (names, category, types, colors, website, source and license from the component
+   descriptions, `addedIn` / `addedAt` for new brands).
+3. Run `npm test` (counts, unique slugs and code names, clean SVGs, mono check) and review the diff in `logos/`.
+4. Rebuild the Download all ZIPs (`npm run logos:downloads`) and commit them only when `logos/` changed.
+
+Rules: the brand's own colors only; each logo is an Icon or a Wordmark; the display name is the trademark as the
+brand writes it ("GitHub"), the code name comes from the slug (`GithubLogo`, `githubLogo`). Mono is generated
+(fills become `currentColor`) only for one-color logos with no white knock-outs.
+
 ## Before pushing
 
 ```bash
@@ -73,7 +95,8 @@ by `rahmanhp`, with no Claude attribution trailers. The type decides the next ve
 | `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `style:` | patch | Internal work |
 
 While Lite Logos is in 0.0.x, pass the target version to `release` (see below) instead of relying on the type.
-The coming-soon release stays at **0.0.0** until Rahman says otherwise.
+Don't use `feat!` for changes that aren't breaking. The full site ships as a re-released **0.0.0** (see
+[Reset version](#reset-version)).
 
 ## Release and deploy
 
@@ -114,6 +137,27 @@ node deploy.js preview [target-version]
   it; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
   the Vercel CLI login and runs `vercel --yes`; that step is optional, because the push already deploys.
 
+## npm packages (`packages/*`)
+
+Seven packages, all generated from `logos/` (stage C3, same setup as Lite Icons): `@liteds/logos` (core: data, SVG
+strings, `toSvg`, `createSvgElement`, `logos.json` and every SVG under `icon/` and `wordmark/`),
+`@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native` and `-angular`. Unit tests build every package,
+render it and type-check it.
+
+- Until the 0.0.0 release they are prereleases `0.0.0-next.N` with `publishConfig.tag` `next`, published from
+  `dev`; from 0.0.0 on, `release` moves the package versions with the site (`.versionrc.js`) and publishing goes
+  back to `main` after the deploy.
+- Publish only after Rahman's go, by dispatching "Publish npm packages" (`.github/workflows/publish-npm.yml`, copied
+  from Lite Icons), dry run first:
+  `gh api -X POST repos/rahmanhp/litelogos/actions/workflows/publish-npm.yml/dispatches -f ref=dev -f 'inputs[dry_run]=false'`.
+  It skips versions already on npm, so a run that stopped halfway can simply run again.
+- The first publish uses the `NPM_TOKEN` secret (the `lite-publish` token, scope `@liteds`), because a trusted
+  publisher can only be added once a package exists. Right after it, add the trusted publisher on npmjs.com for each
+  package (GitHub Actions, `rahmanhp/litelogos`, `publish-npm.yml`), then set Publishing access to "disallow bypass
+  2fa tokens" and delete the `lite-publish` token and the `NPM_TOKEN` secrets in `lite`, `liteicons` and
+  `litelogos`. The repository is private, so packages are published without provenance.
+- npm never accepts the same version twice: bump every `packages/*/package.json` before publishing again.
+
 ## Vercel
 
 - Project `litelogos`, connected to `rahmanhp/litelogos`; Production Branch `main`.
@@ -135,5 +179,32 @@ cleaning up; re-run `deploy`.
 `commit-and-tag-version` has no effect. Check `node deploy.js preview`, then pass the target with
 `node deploy.js release "..." X.X.X`.
 
+**`npm run lint` breaks after a TypeScript upgrade.** TypeScript is pinned to `~6.0` because typescript-eslint
+(via eslint-config-next) does not support TypeScript 7 yet.
+
+**An `@liteds/*` prerelease resolves to `0.0.0-stage`.** A caret range such as `^0.0.0-next.2` matches the
+deprecated `0.0.0-stage`; pin exact versions.
+
+**npm publish fails with 403 "temporarily suspended".** npm locked the account after security changes; it blocks
+token publishing too. Wait, or ask npm Support, then run the publish workflow again.
+
 **E2E tests fail locally with "Executable doesn't exist".** Run `npx playwright install chromium`, or point to an
 installed Chromium: `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
+
+## Reset version
+
+The full site ships as a re-released **0.0.0**. Runs in a cloud session, only when Rahman says to release. Cloud
+sessions can't push, delete or create tags (the GitHub API refuses tag writes too), so the "Tag releases" workflow
+moves the tag with its `retag` input:
+
+```bash
+# rewrite the CHANGELOG 0.0.0 entry by hand, set releaseDate in src/lib/site.ts to the deploy day, commit, then:
+git commit --allow-empty -m "chore(release): 0.0.0"
+git push origin dev
+npm run deploy
+gh api -X POST repos/rahmanhp/litelogos/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
+```
+
+`retag` deletes `v0.0.0` and makes it again on the newest `chore(release): 0.0.0` commit. The release commit must
+come after any change to `.github/workflows/`: GitHub refuses (403) a workflow token that tags a commit whose
+workflow files differ from `dev`, so after such a change make the empty release commit again and re-run `retag`.

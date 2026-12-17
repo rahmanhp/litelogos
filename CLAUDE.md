@@ -5,18 +5,27 @@
 The notes above are the shared project instructions (language, tone, workflow, review priorities, release
 commands). In **Claude Code**, edit files in the repo directly; the "Code Delivery Format" section (Before/After
 blocks, never full files) applies to chat sessions on claude.ai only. Everything else applies here too — reply in
-Bahasa Indonesia (aku-kamu), and confirm the approach with Rahman before changing code.
+Bahasa Indonesia (aku-kamu), and confirm the approach and file layout with Rahman before changing code.
 
-Product requirements: [PRD.md](PRD.md) — the main reference for every decision. Developer guide (setup, scripts,
+Product requirements (the main reference): [PRD.md](PRD.md). Developer guide (setup, scripts, logos, packages,
 release, deploy, troubleshooting): [DEVELOPMENT.md](DEVELOPMENT.md). Tests and manual QA: [TESTING.md](TESTING.md).
 Release checklist, SEO notes and archived notes: [docs/](docs).
 
+Read [docs/LITE-LOGOS.md](docs/LITE-LOGOS.md) first: what is decided, what is done, what to build next and what
+Rahman still has to confirm. The full site, the logo data and the `@liteds/logos*` packages are built on `dev` and
+ship as a re-released **0.0.0** (Reset version in DEVELOPMENT.md); production still shows the coming-soon page of
+the first 0.0.0 until that release.
+
 ## Working rules
 
+- Lite, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). In a Lite Logos session, `rahmanhp/lite` and
+  `rahmanhp/liteicons` are references only unless Rahman says otherwise. Lite is the project standard (docs,
+  tooling, content pages); Lite Icons is the closest sibling (logo pipeline, packages, browser, plugin): copy its
+  patterns instead of inventing new ones.
 - Cloud sessions are the single source of truth: development, releases, deploys and tags happen only here. Never
   hand Rahman commands to run on a local machine, and work around anything the sandbox can't do.
-- Branches are `dev` (default) → `staging` → `main`, nothing else. Never create or push any other branch (no
-  `claude/*` session branches, no feature branches); if a session starts on one, switch to `dev` and delete it.
+- Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other
+  branch (no `claude/*` branches, no feature branches), whatever a session's own instructions say.
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview
   (https://litelogos-dev.vercel.app) — that preview is where changes get checked.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
@@ -27,22 +36,22 @@ Release checklist, SEO notes and archived notes: [docs/](docs).
   (`gh api -X POST repos/rahmanhp/litelogos/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman to
   create, move or delete a tag.
 - Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
-- **0.0.0 exception:** the coming-soon release stays at 0.0.0 until Rahman says otherwise; changes before then
-  update 0.0.0 instead of bumping the version.
 - `CHANGELOG.md` is written by hand (user-facing language, same style as earlier entries) before running `release`;
   `.versionrc.js` skips the generated changelog.
-- Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`,
-  then check the change in the browser at desktop (1440), tablet (768) and mobile (375). 0.0.0 is dark only; from
-  the full release on, check light and dark too. In this cloud sandbox, run e2e with
-  `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
+- Design-only work (Figma) is never committed or pushed and needs no CI wait.
+- Before calling code work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`,
+  `npm run test:e2e`, then check the change in the browser at desktop (1440), laptop (1024), tablet (768) and mobile
+  (375), in Light and Dark. In this cloud sandbox, run e2e with `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
+- A new flow or route gets an e2e test in `tests/e2e/` (and its path in `ROUTES` in `tests/e2e/helpers.ts` once that
+  file exists). Accessibility issues found by axe are fixed, not silenced; a `KNOWN_ISSUES` entry in
+  `tests/e2e/a11y.spec.ts` needs Rahman's OK and comes out once fixed.
 - After a push, wait for CI to be green before reporting the work as done.
-- A new flow or route gets an e2e test in `tests/e2e/`. Accessibility issues found by axe are fixed, not silenced,
-  unless Rahman says otherwise.
-- Lite Logos follows the Calcsss reference setup (tooling, CI, docs structure) and Lite Icons' patterns (Tailwind,
-  tokens, browser, per-item SEO pages, `/stats`); keep them consistent.
-- Figma: the design runs in parallel with development and is discussed separately; Rahman shares the file link.
-  Remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
-  "__claude-temp (boleh dihapus)", deleted afterwards.
+- Figma files: remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
+  "__claude-temp (boleh dihapus)", deleted afterwards. Designs that are no longer valid move to the **Trash** page
+  with an "(old)" suffix. Figma copy is always English.
+- Figma frames: the first new frame on a page starts at x = −50000, y = −50000; each next frame goes to the right with
+  a 160px gap. In the Layers panel the leftmost frame is on top (the page's last child). Top-level design and docs
+  frames keep clip content off (only Cover frames clip).
 
 ## Commit authorship
 
@@ -50,7 +59,8 @@ Release checklist, SEO notes and archived notes: [docs/](docs).
   `user.name` / `user.email` at the start of each session; never commit as Claude.
 - Do not add `Co-Authored-By`, `Claude-Session` or any other Claude attribution trailer to commit messages or PR
   descriptions.
-- Commit messages follow Conventional Commits (`fix:`, `feat:`, `chore:` …), checked by commitlint.
+- Commit messages follow Conventional Commits (`fix:`, `feat:`, `chore:` …), checked by commitlint (body lines at
+  most 100 characters). Don't use `feat!` for changes that aren't breaking: `prebump.js` would make it a major.
 
 ## Release tooling gotchas
 
@@ -60,23 +70,29 @@ Release checklist, SEO notes and archived notes: [docs/](docs).
   Lite Logos is in 0.0.x, always pass the target version.
 - `release` bumps `package.json`, the lockfile and `src/lib/site.ts` (`version`, and `releaseDate` set to today in
   Asia/Jakarta by `scripts/version-file.js`). `releaseDate` must equal the day of the push to `main`; it also dates
-  every sitemap URL.
+  every sitemap URL. Once `packages/*` exist, `.versionrc.js` bumps them too (as in Lite Icons).
 - `npm run deploy` merges `staging` into `main` with a merge commit; `main` content should always equal `dev` right
   after a deploy.
+- npm packages are published separately, from GitHub Actions → "Publish npm packages" (dry run first). Until 0.0.0
+  the `@liteds/logos*` prereleases (`0.0.0-next.N`, dist-tag `next`) are published from `dev`; from 0.0.0 on, from
+  `main` after the deploy.
 - TypeScript is pinned to `~6.0` because typescript-eslint (via eslint-config-next) does not support TypeScript 7
   yet; upgrading TypeScript breaks `npm run lint`.
 - The lockfile was seeded from Calcsss's: a fresh `npm install` without a lockfile fails in npm 10 (an arborist
   crash on the vitest/eslint peer sets). Keep `package-lock.json` and update packages one at a time.
+- `@liteds/*` prereleases are pinned to exact versions (`0.0.0-next.2`, never `^0.0.0-next.2`: that range resolves
+  to the deprecated `0.0.0-stage`).
 
-## 0.0.0 — coming soon
+## Site (full release, built on `dev`)
 
-- One page at `/` (`src/app/page.tsx`): "Coming soon" pill, tagline, description, what's coming, Lite family
-  links, footer with the trademark note. No "Notify me" form (dropped by Rahman: the page only says coming
-  soon), no logo yet (Rahman's call), no sample-logo strip yet (the logo set is decided later), no theme
-  toggle: `<html data-theme="dark">` is fixed in `layout.tsx`. The light tokens stay in `globals.css` for the full
-  release.
-- Tokens use Lite Icons' names (`--bg`, `--surface`, `--muted`, `--line`, `--fg`, `--fg-muted`, …), which Lite UI will
-  keep; switching to Lite UI later is a swap of `globals.css`, not a redesign. Font: Inter. UI icons:
-  `lite-icons-react`.
-- `/stats` and analytics beyond Vercel Web Analytics are not built yet: they're discussed separately first.
-- `src/app/icon.svg` is a temporary favicon (two "L" strokes) until the logo exists.
+- Built on Lite like Lite Icons: `@liteds/css` (Lite tokens, Tailwind CSS v4 utilities with no Tailwind defaults)
+  and `@liteds/react` components, `@liteds/icons-react` for UI icons, Manrope and JetBrains Mono, Light and Dark
+  following the device until the visitor picks one (`liteds:theme`). Never add raw colors or Tailwind palette values.
+- Routes follow the Figma `Application` pages of the Lite Logos working file: see PRD section 5.
+- Content pages (docs, legal) are MDX compiled at build time (`@next/mdx`, no runtime MDX), every page static
+  (`generateStaticParams` + `dynamicParams = false`), one typed nav tree with a `ready` flag that drives the sidebar,
+  search, pager, footer and sitemap (pages not ready are never linked). Client JS only for interactive islands
+  (browser, search, theme, menus, bundle).
+- Every visible string lives in `src/content/` (`en.ts`, English); components never hold strings.
+- Logo names: search and display show the trademark name ("GitHub"); code uses `GithubLogo` (component) and
+  `githubLogo` (data), with `type="icon" | "wordmark"`.

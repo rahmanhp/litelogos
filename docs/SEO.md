@@ -18,7 +18,8 @@ coming-soon page.
 | IndexNow key and submission | `public/4d1897b518cc068b2558ce0335b9305d.txt`, `.github/workflows/indexnow.yml` |
 
 From the full release: one page per brand at `/logos/<slug>` with a unique title and description, `ImageObject` and
-`BreadcrumbList` JSON-LD, breadcrumbs and related brands (PRD 6.2); add each to `sitemap.ts`.
+`BreadcrumbList` JSON-LD, breadcrumbs and related brands (PRD 5.4); the sitemap lists them and every ready docs page
+from the nav tree. The OG image and favicon move to the Lite Logos logo and Lite tokens.
 
 ## Sitemap `lastModified`
 
@@ -40,7 +41,7 @@ use IndexNow; it follows Search Console and the sitemap.
 - **What it does**: checks the key file is live, reads every `<loc>` from the production `/sitemap.xml`, and POSTs
   them to `https://api.indexnow.org/indexnow`. HTTP 200 or 202 passes; anything else fails the run.
 - **Changing the key**: replace the file, the workflow value and the key in `tests/e2e/pages.spec.ts` together.
-- Same setup as Calcsss and Lite Icons; keep them consistent.
+- Same setup as Calcsss, Lite and Lite Icons; keep them consistent.
 
 ## Registering with Google Search Console (manual)
 
