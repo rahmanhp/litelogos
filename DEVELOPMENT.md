@@ -59,14 +59,23 @@ rebuilt only when `logos/` changes), `package:build` and `package:pack` (the `@l
 ## Adding or changing logos
 
 Logos are designed and curated in Figma (Lite Logos (Community), page Logos: one frame per category, every brand a
-component set with a Type variant) and extracted into `logos/`:
+component set with a Type variant) and extracted into `logos/`. No Figma token is needed: the export runs through the
+Figma MCP tools, with the snippets in `scripts/figma/` (see its README):
 
-1. Export each category frame as SVG with layer names included (the Figma MCP `download_assets`, straight to disk).
-2. Run `npm run logos:extract -- <export folder>`: it writes `logos/icon/<slug>.svg`, `logos/wordmark/<slug>.svg`
-   and `logos/manifest.json` (names, category, types, colors, website, source and license from the component
-   descriptions, `addedIn` / `addedAt` for new brands).
-3. Run `npm test` (counts, unique slugs and code names, clean SVGs, mono check) and review the diff in `logos/`.
-4. Rebuild the Download all ZIPs (`npm run logos:downloads`) and commit them only when `logos/` changed.
+1. `use_figma` with `scripts/figma/meta.js`: a temp page "__claude-temp (boleh dihapus)" with one rectangle per set,
+   its metadata in the layer name. Export the `meta` frame with `download_assets` (`defaultFormat: "svg"`) as
+   `meta.svg`, then delete the page by its ID.
+2. `use_figma` with `scripts/figma/pack.js`: a temp page with an instance of every variant packed into 4000×4000
+   frames (Figma scales down exports over 4096px). Export each frame as `pack0.svg`, `pack1.svg` …, then delete the
+   page by its ID.
+3. `use_figma` with `scripts/figma/sizes.js`: save the returned string as `sizes.txt`.
+4. Run `npm run logos:extract -- <folder with those files>`: it writes `logos/icon/<slug>.svg`,
+   `logos/wordmark/<slug>.svg` and `logos/manifest.json` (name, code, category, group, types, website, colors, mono,
+   raster, source, license, `addedIn` / `addedAt`), optimized with SVGO and with ids prefixed per file. It lists the
+   logos that hold a raster image or a filter, to check by hand.
+5. Run `npm test` (counts, unique slugs and code names, clean SVGs, mono check) and review the diff in `logos/`.
+   New brands need their `addedIn` / `addedAt` in the script.
+6. Rebuild the Download all ZIPs (`npm run logos:downloads`) and commit them only when `logos/` changed.
 
 Rules: the brand's own colors only; each logo is an Icon or a Wordmark; the display name is the trademark as the
 brand writes it ("GitHub"), the code name comes from the slug (`GithubLogo`, `githubLogo`). Mono is generated

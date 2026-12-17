@@ -15,6 +15,11 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 - **`tests/unit/seo.test.ts`**: every sitemap URL carries `SITE.releaseDate`, previews are blocked in `robots.txt`,
   JSON-LD types and escaping, and `SITE.version` equals `package.json`.
 
+- **`tests/unit/logos.test.ts`**: the logo data from `npm run logos:extract`: 1,981 brands, 2,516 logos, 23
+  categories; unique slugs and code names; every manifest entry has its SVG files and the other way round; clean,
+  self-contained SVGs (no scripts, handlers, external refs or layer names; ids prefixed per file) at 48×48 or 32 tall;
+  source, license and valid colors; `raster` and `mono` agree with the files.
+
 ## End-to-end tests — `tests/e2e`
 
 Playwright starts the production server (`npm run start`), so build first:
@@ -32,13 +37,12 @@ npm run test:e2e
 Each test runs on a desktop (1440×900) and a mobile (Pixel 7) viewport. Traces are off locally; to debug a failure,
 run it again with `--trace on` and open the trace with `npx playwright show-trace`.
 
-## With the full site (stages C2–C5)
+## With the full site (stages C3–C5)
 
 Same layers and layout as Lite and Lite Icons; each new route or flow gets its test with it:
 
 | Area | File (planned) | What it covers |
 | ---- | -------------- | -------------- |
-| Logo data | `tests/unit/logos.test.ts` | 1,981 brands, 2,516 logos, 23 categories; unique slugs and code names; every manifest entry has its SVG files and the other way round; clean SVGs (no scripts, external refs, metadata); valid colors; size budget; mono only where the check passes |
 | Packages | `tests/unit/package.test.ts`, `frameworks.test.ts` | Build every `@liteds/logos*` package, render it, require() it, type-check it, tree-shaking |
 | Docs nav | `tests/unit/docs-nav.test.ts` | Nav tree, `ready` flags and MDX files agree; pager; pages not ready are never linked |
 | Components | `tests/unit/components/*.test.tsx` (jsdom) | Browser filters and Mono toggle, details panel, bundle, search, theme toggle |

@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "deploy.js",
+    // Figma plugin snippets (top-level await and return), run with the Figma MCP use_figma tool.
+    "scripts/figma/**",
   ]),
 ]);
 

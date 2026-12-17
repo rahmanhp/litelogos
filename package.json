@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
+    "logos:extract": "tsx scripts/extract-logos.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -40,7 +41,9 @@
     "eslint": "10.15.0",
     "eslint-config-next": "16.4.6",
     "husky": "9.1.7",
+    "svgo": "4.1.0",
     "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
     "typescript": "~6.0.3",
     "vercel": "65.16.0",
     "vitest": "5.1.0"

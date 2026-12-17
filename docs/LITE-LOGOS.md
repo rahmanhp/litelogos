@@ -36,21 +36,19 @@ session; PRD.md holds the product requirements.
 | ----- | ---- |
 | 0.0.0 (Dec 6, 2026) | Coming-soon page, SEO basics, tooling, CI, IndexNow |
 | D1–D3 (design) | Working file aligned with Lite Icons: Application pages (Home, Logos, Logos scrolled, brand page, Docs per package, Packages, legal, Search, 404; Light and Dark, desktop, laptop, tablet, mobile), Plugin, Local Components, Community. Community file: descriptions, Get Started (Overview, Brand), Logos overview with the manifest fields and the seven packages |
+| C2 (Dec 17, 2026) | `logos/`: 2,516 SVGs (1,421 icons, 1,095 wordmarks) and `manifest.json` for 1,981 brands in 23 categories, extracted 1:1 from the Community file by `npm run logos:extract` (Figma MCP export, no token; snippets in `scripts/figma/`); `tests/unit/logos.test.ts` |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
 
 ## Next (stage C, on `dev`, no release)
 
-1. **C2 — logo data:** export each category frame of the Community file, `scripts/extract-logos.ts` writes
-   `logos/icon|wordmark/<slug>.svg` and `logos/manifest.json`; validation tests (counts, unique slugs and code
-   names, clean SVGs, mono check).
-2. **C3 — packages:** seven packages at `0.0.0-next.0` generated from `logos/`; `publish-npm.yml` from Lite Icons;
+1. **C3 — packages:** seven packages at `0.0.0-next.0` generated from `logos/`; `publish-npm.yml` from Lite Icons;
    first publish with `NPM_TOKEN` (dry run first, after Rahman's go), then Trusted Publishing, then delete the
    `lite-publish` token and the `NPM_TOKEN` secrets in `lite`, `liteicons` and `litelogos` and set "disallow bypass
    2fa tokens" on every package.
-3. **C4 — site:** rebuild on the Lite Icons shell from the Figma Application pages: Home, `/logos` (sticky,
+2. **C4 — site:** rebuild on the Lite Icons shell from the Figma Application pages: Home, `/logos` (sticky,
    details, bundle, Download all, no results), `/logos/<slug>` (1,981 static pages), `/docs` with the seven package
    pages, `/packages`, Request a logo, Trademarks, License, Terms, Privacy, `/changelog`, search, 404.
-4. **C5 — tests and checks:** unit, e2e and axe (TESTING.md), CHANGELOG 0.0.0 written by hand, every check, push
+3. **C5 — tests and checks:** unit, e2e and axe (TESTING.md), CHANGELOG 0.0.0 written by hand, every check, push
    `dev`, CI green, then Rahman reviews the preview.
 
 Later: Figma plugin code; the release (stage 10) together with Lite and Lite Icons.
@@ -67,5 +65,10 @@ Later: Figma plugin code; the release (stage 10) together with Lite and Lite Ico
 
 ## Open
 
-- C2 export: the Figma REST API (`api.figma.com`, images endpoint with one SVG per component) needs a read-only
-  Figma personal access token as a network secret on the cloud environment (header `X-Figma-Token`).
+- **Broken in Figma (fix the components, then re-extract):** the icons of Antigravity, Meta AI and Million render
+  empty or nearly empty in the Figma file itself (groups without visible content), so their SVGs are blank too.
+- **Light logos:** some logos are white or light by design (Game Analytics wordmark, Kiro, the Appcircle wordmark
+  text) and vanish on a light background; the site shows them on a dark tile, or the brand's dark version is added.
+- **Raster and filters:** 7 logos hold a raster image (Amar Bank, digibank, DJP Online, Maxstream, Motion Pay,
+  Payoneer, Toyota Astra Financial) and 26 use a blur filter (Google, Vite family and others); they work as SVG but
+  are larger and can't be mono. Redrawing them as vectors is optional.
