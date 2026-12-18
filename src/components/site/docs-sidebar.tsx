@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import type { SidebarGroup, SidebarItem } from "@/lib/nav";
+import { ECOSYSTEM } from "./ecosystem";
 import { Shortcut } from "./shortcut";
 
 const t = copy.site.findPage;
@@ -82,8 +83,8 @@ export function SidebarSection({
 }
 
 /**
- * Figma `Site / Sidebar` of the Docs: "Find a page" (focus with /), then one collapsible group per section. Used inline
- * above 1024px; the menu drawer shows the same groups up to 1024px.
+ * Figma `Site / Sidebar` of the Docs: "Find a page" (focus with /), then one collapsible group per section and the
+ * Lite ecosystem last. Used inline above 1024px; up to 1024px the menu drawer has the same field and groups.
  */
 export function DocsSidebar({ groups }: { groups: SidebarGroup[] }) {
   const pathname = usePathname();
@@ -93,6 +94,7 @@ export function DocsSidebar({ groups }: { groups: SidebarGroup[] }) {
   const shown = q
     ? groups.map((group) => ({ ...group, items: group.items.filter((item) => item.label.toLowerCase().includes(q)) })).filter((group) => group.items.length > 0)
     : groups;
+  const ecosystem = ECOSYSTEM.filter((item) => item.label.toLowerCase().includes(q));
 
   // "/" focuses the field when it is visible (never the copy in a closed drawer).
   useEffect(() => {
@@ -124,13 +126,16 @@ export function DocsSidebar({ groups }: { groups: SidebarGroup[] }) {
         <Shortcut keys="/" className="absolute top-1/2 right-2 -translate-y-1/2" />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8">
-        {shown.length === 0 ? (
+        {shown.length === 0 && ecosystem.length === 0 ? (
           <p className="px-3 py-2 text-small text-fg-muted">{t.empty}</p>
         ) : (
           <ul className="flex flex-col gap-1">
             {shown.map((group) => (
               <SidebarSection key={group.label} label={group.label} items={group.items} pathname={pathname} forceOpen={q.length > 0} />
             ))}
+            {ecosystem.length > 0 ? (
+              <SidebarSection label={copy.site.footer.columns.ecosystem} items={ecosystem} pathname={pathname} forceOpen={q.length > 0} external />
+            ) : null}
           </ul>
         )}
       </div>

@@ -2,6 +2,8 @@
 
 @NOTES.md
 
+@RULES.md
+
 The notes above are the shared project instructions (language, tone, workflow, review priorities, release
 commands). In **Claude Code**, edit files in the repo directly; the "Code Delivery Format" section (Before/After
 blocks, never full files) applies to chat sessions on claude.ai only. Everything else applies here too — reply in

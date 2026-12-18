@@ -48,6 +48,8 @@ export type Logo = {
   height: number;
   /** Drawn in the text color on screen (a black or white one-color logo), so it shows in Light and Dark. */
   ink: boolean;
+  /** A wordmark with black lettering that has a white-lettering copy for Dark (`svgDarkPath`). */
+  darkText: boolean;
 };
 
 /** Brands shown first when browsing everything (the order of the Figma Logos page), then A–Z. */
@@ -66,7 +68,7 @@ export const logoId = (slug: string, type: LogoType) => `${slug}:${type}`;
 
 function toLogo(brand: Brand, type: LogoType): Logo {
   const [width, height, ink] = ARTS.get(brand.slug)![type]!;
-  return { id: logoId(brand.slug, type), brand, type, width, height, ink: ink === 1 };
+  return { id: logoId(brand.slug, type), brand, type, width, height, ink: ink === 1, darkText: ink === 2 };
 }
 
 /** Every logo: all icons (featured brands first, then A–Z), then all wordmarks in the same order. */
@@ -94,6 +96,9 @@ export const categorySlug = (name: string) => name.toLowerCase().replace(/&/g, "
 
 /** Where the logo file is served on this site (the same path as on the CDN). */
 export const svgPath = (logo: Pick<Logo, "type" | "brand">) => `/svg/${logo.type}/${logo.brand.slug}.svg`;
+
+/** The Dark copy of a `darkText` wordmark (site only, not on the CDN): its black lettering in white. */
+export const svgDarkPath = (logo: Pick<Logo, "type" | "brand">) => `/svg-dark/${logo.type}/${logo.brand.slug}.svg`;
 
 const cache = new Map<string, Promise<string>>();
 

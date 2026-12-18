@@ -5,7 +5,7 @@ import { openPage } from "./helpers";
 const activeIcon = (page: import("@playwright/test").Page) =>
   page.$$eval('link[rel~="icon"]', (links) =>
     links.filter((l) => !l.getAttribute("media") || matchMedia(l.getAttribute("media")!).matches).map((l) => l.getAttribute("href")),
-  );
+  ).then((hrefs) => [...new Set(hrefs)]);
 
 test.describe("site shell", () => {
   test("search finds logos, categories, pages and offers a request", async ({ page }) => {
@@ -36,18 +36,35 @@ test.describe("site shell", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Packages & tools" })).toBeVisible();
   });
 
-  for (const [scheme, expected] of [
-    ["light", "/favicon-dark.svg"],
-    ["dark", "/favicon-light.svg"],
-  ] as const) {
-    test(`the favicon follows the device's ${scheme} scheme, not the site theme`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme });
-      await openPage(page, "/docs");
-      await expect.poll(() => activeIcon(page)).toEqual([expected]);
-      await page.getByRole("button", { name: /Switch to (dark|light) theme/ }).first().click();
-      await expect.poll(() => activeIcon(page)).toEqual([expected]);
-    });
-  }
+  test("the favicon follows the site theme, picked or from the system", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await openPage(page, "/docs");
+    await expect.poll(() => activeIcon(page)).toEqual(["/favicon-dark.svg"]);
+    await page.getByRole("button", { name: "Switch to light theme" }).first().click();
+    await expect.poll(() => activeIcon(page)).toEqual(["/favicon-light.svg"]);
+    await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
+    await expect.poll(() => activeIcon(page)).toEqual(["/favicon-dark.svg"]);
+  });
+
+  test("the sidebar finds a page and ends with the Lite ecosystem", async ({ page, isMobile }) => {
+    await openPage(page, "/docs");
+    let scope = page.getByRole("navigation", { name: "Docs" });
+    if (isMobile) {
+      // Up to 1024px the drawer has the same "Find a page" field, the docs groups and the ecosystem.
+      await page.getByRole("button", { name: "Open menu" }).click();
+      scope = page.getByRole("dialog");
+    }
+    for (const [name, href] of [["Lite Design System", "https://litedesignsystem.vercel.app"], ["Lite Icons", "https://liteicons.vercel.app"]]) {
+      const link = scope.getByRole("link", { name: new RegExp(`^${name}`) });
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+    await scope.getByRole("searchbox", { name: "Find a page" }).fill("react native");
+    await expect(scope.getByRole("link", { name: "React Native", exact: true })).toBeVisible();
+    await expect(scope.getByRole("link", { name: "Vue", exact: true })).toHaveCount(0);
+    await scope.getByRole("searchbox", { name: "Find a page" }).fill("zzzz");
+    await expect(scope.getByText("No pages match.")).toBeVisible();
+  });
 
   test("the theme toggle saves the choice", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });

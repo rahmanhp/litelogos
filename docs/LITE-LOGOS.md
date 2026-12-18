@@ -42,13 +42,13 @@ session; PRD.md holds the product requirements.
 | Logo fixes (Dec 17, 2026) | Icons of Antigravity, Meta AI and Million re-imported in the Community file from the CC0 sources (they were blank); the DJP Online icon mark redrawn from the official DJP vector; footer of the Figma Application pages says "Every logo is a trademark of its owner."; re-extracted (filter result names no longer carry the export page's ID) |
 | C4 site (Dec 18, 2026) | The full site on the Lite Icons shell, on `dev`: Home, `/logos` (filters, search, Color/Mono, grid/list, details panel and sheet, bundle, Download all, no results), 1,981 `/logos/<slug>` pages, `/docs` (15 MDX pages, one per package), `/packages`, Request a logo (form → prefilled `litefeedback` issue), Trademarks, License (sources table), Terms, Privacy, `/changelog`, search (logos, categories, pages, request), 404, sitemap with every brand. Data from `logos/` by `npm run logos:data` (`src/generated/`, `public/svg`, `public/data`). Unit, jsdom and e2e/axe tests rewritten |
 | C5 (Dec 18, 2026) | CHANGELOG 0.0.0 and `/changelog` written by hand; every check (lint, types, 72 unit, build, 210 e2e/axe on desktop and mobile); Dependabot PR #1 merged after a full test run |
+| Review fixes (Dec 18, 2026) | Favicon is the Lite mark and follows the site theme; "Find a page" in the menu drawer (like the Lite sidebar) and Lite ecosystem links in the docs sidebar and drawer; On this page marks only the current section (`@liteds/react` 0.0.0-next.3); wordmarks with black lettering get a white-lettering copy in Dark (`public/svg-dark`, 290 wordmarks, e.g. Slack); e2e checks every route for horizontal scroll at 1440, 1024, 768 and 375 |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
 
 ## Next (stage C, on `dev`, no release)
 
-1. **Rahman reviews the preview** (https://litelogos-dev.vercel.app) at 1440, 1024, 768 and 375, Light and Dark;
-   fixes go to `dev`.
-2. **Figma copy sync** (one batch, design only): see Open.
+1. **Rahman reviews the preview again** (https://litelogos-dev.vercel.app) at 1440, 1024, 768 and 375, Light and
+   Dark; fixes go straight to code on `dev` (RULES.md, Design: during v0 Figma is not updated along the way).
 
 Later: the release (stage 10) together with Lite and Lite Icons; then, last, the Figma plugins of Lite, Lite Icons
 and Lite Logos and their release.
@@ -65,7 +65,7 @@ and Lite Logos and their release.
 
 ## Open
 
-- **Figma copy to sync with the site:** the License page lists "Simple Icons CC0 1.0" and "Brand press kits" (the
+- **Differences between Figma and the site** (material for the v0 snapshot before 1.0.0, not synced now): the License page lists "Simple Icons CC0 1.0" and "Brand press kits" (the
   real sources are the SVG Logos collection and the Lite Indonesian logo collection); docs show a `height` prop (it
   is `size`); "Every brand has an icon" (not every brand does); Download all says "512px PNG" (1x, 2x and 4x). The
   site also adds a third ZIP (Mono white) and a new 0.0.0 news line.

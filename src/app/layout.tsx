@@ -11,7 +11,7 @@ import { Toaster } from "@/components/toast";
 import { en as copy } from "@/content/en";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard";
 import { SITE } from "@/lib/site";
-import { THEME_SCRIPT } from "@/lib/theme";
+import { FAVICON_SCRIPT, THEME_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -31,14 +31,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", title: copy.meta.ogTitle, description: copy.meta.ogDescription },
-  // The favicon follows the device's color scheme (not the site's theme toggle), so it stays visible in the browser's
-  // own tab bar: the dark logo on light systems, the light logo on dark ones.
-  icons: {
-    icon: [
-      { url: "/favicon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
-      { url: "/favicon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
-    ],
-  },
+  // One SVG favicon; FAVICON_SCRIPT points it at the mark for the site's theme (picked, or the system's).
+  icons: { icon: [{ url: "/favicon-light.svg", type: "image/svg+xml" }] },
   // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
@@ -56,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // The theme script may set `data-theme` before React hydrates, hence suppressHydrationWarning on <html> only.
     <html lang={SITE.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT + ";" + FAVICON_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg text-body text-fg antialiased">
         <Toaster>

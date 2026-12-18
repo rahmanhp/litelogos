@@ -54,7 +54,8 @@ PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace o
   the "/" shortcut, Download all.
 - **`bundle.spec.ts`**: adds logos in Color and Mono and checks the ZIP's files.
 - **`site.spec.ts`**: search finds logos, categories, pages and offers a request; header links; favicon follows the
-  device scheme; theme toggle.
+  site theme; "Find a page" and the Lite ecosystem links in the sidebar and drawer; theme toggle.
+- **`layout.spec.ts`**: no route scrolls sideways at 1440, 1024, 768 or 375px (desktop project).
 - **`a11y.spec.ts`**: axe-core WCAG A/AA on every route in Light and Dark, plus the open details panel, no results,
   list view with Mono and the 404 page.
 

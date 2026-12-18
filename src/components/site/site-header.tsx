@@ -51,10 +51,6 @@ export function SiteHeader() {
     ...LINKS,
     ...(changelog ? [{ label: changelog.page.label, href: changelog.href }] : []),
   ];
-  const ecosystem = [
-    { label: t.footer.lite, href: SITE.ecosystem.lite },
-    { label: t.footer.liteIcons, href: SITE.ecosystem.liteIcons },
-  ];
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-line bg-material-bar backdrop-blur-bar">
@@ -78,7 +74,7 @@ export function SiteHeader() {
           <Button asChild variant="secondary" className="hidden wide:inline-flex">
             <NextLink href={FIGMA_PLUGIN_HREF}>{t.figmaPlugin}</NextLink>
           </Button>
-          <SiteMenu links={menuLinks} ecosystem={ecosystem} docs={getSidebar()} />
+          <SiteMenu links={menuLinks} docs={getSidebar()} />
         </div>
       </div>
     </header>

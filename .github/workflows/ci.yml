@@ -54,6 +54,7 @@ jobs:
             .next
             !.next/cache
             public/svg
+            public/svg-dark
             public/data
             public/downloads
           include-hidden-files: true

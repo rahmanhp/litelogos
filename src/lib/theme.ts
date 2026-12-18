@@ -5,6 +5,13 @@ export const THEME_KEY = "liteds:theme";
 export const THEME_SCRIPT = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 /**
+ * Keeps the SVG favicon on the site's theme (the one picked in the header, else the system's): Light shows the dark
+ * mark (`/favicon-light.svg`), Dark the light one. Runs inline in <head> and follows later theme changes
+ * and head updates on client navigation.
+ */
+export const FAVICON_SCRIPT = `(function(){try{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),s=function(){var k=d.dataset.theme?d.dataset.theme==="dark":m.matches;document.querySelectorAll('link[rel~="icon"][type="image/svg+xml"]').forEach(function(l){l.removeAttribute("media");l.href=k?"/favicon-dark.svg":"/favicon-light.svg"})};s();document.addEventListener("DOMContentLoaded",s);m.addEventListener("change",s);new MutationObserver(s).observe(d,{attributes:true,attributeFilter:["data-theme"]});new MutationObserver(s).observe(document.head,{childList:true})}catch(e){}})()`;
+
+/**
  * Applies a theme change with every transition switched off for that frame, so colors swap at once instead of
  * animating (hover and press transitions would otherwise fade the whole page between themes).
  */
