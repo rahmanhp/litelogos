@@ -41,14 +41,17 @@ session; PRD.md holds the product requirements.
 | C3 packages (Dec 18, 2026) | Seven `@liteds/logos*` packages at `0.0.0-next.0` generated from `logos/` (`npm run package:build`): core data + `toSvg` + SVG files, React, Vue, React Native, Svelte, Astro, Angular; one export per brand with `type`, `size`, `mono`, `title`; `packages/LICENSE` (trademark notice, code free to use); `publish-npm.yml`; `tests/unit/package.test.ts` and `frameworks.test.ts`. Published Dec 18, 2026 (`next` and `latest` → `0.0.0-next.0`; npm staged publishing, approved by Rahman with 2FA); since then Trusted Publishing only, no token |
 | Logo fixes (Dec 17, 2026) | Icons of Antigravity, Meta AI and Million re-imported in the Community file from the CC0 sources (they were blank); the DJP Online icon mark redrawn from the official DJP vector; footer of the Figma Application pages says "Every logo is a trademark of its owner."; re-extracted (filter result names no longer carry the export page's ID) |
 | C4 site (Dec 18, 2026) | The full site on the Lite Icons shell, on `dev`: Home, `/logos` (filters, search, Color/Mono, grid/list, details panel and sheet, bundle, Download all, no results), 1,981 `/logos/<slug>` pages, `/docs` (15 MDX pages, one per package), `/packages`, Request a logo (form → prefilled `litefeedback` issue), Trademarks, License (sources table), Terms, Privacy, `/changelog`, search (logos, categories, pages, request), 404, sitemap with every brand. Data from `logos/` by `npm run logos:data` (`src/generated/`, `public/svg`, `public/data`). Unit, jsdom and e2e/axe tests rewritten |
+| C5 (Dec 18, 2026) | CHANGELOG 0.0.0 and `/changelog` written by hand; every check (lint, types, 72 unit, build, 210 e2e/axe on desktop and mobile); Dependabot PR #1 merged after a full test run |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
 
 ## Next (stage C, on `dev`, no release)
 
-1. **C5 — tests and checks:** unit, e2e and axe (TESTING.md), CHANGELOG 0.0.0 written by hand, every check, push
-   `dev`, CI green, then Rahman reviews the preview.
+1. **Rahman reviews the preview** (https://litelogos-dev.vercel.app) at 1440, 1024, 768 and 375, Light and Dark;
+   fixes go to `dev`.
+2. **Figma copy sync** (one batch, design only): see Open.
 
-Later: Figma plugin code; the release (stage 10) together with Lite and Lite Icons.
+Later: the release (stage 10) together with Lite and Lite Icons; then, last, the Figma plugins of Lite, Lite Icons
+and Lite Logos and their release.
 
 ## Decided on 17 Dec 2026
 
