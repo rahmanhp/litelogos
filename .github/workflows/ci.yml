@@ -1,10 +1,18 @@
 name: CI
 
+# Saves Actions minutes (the repo is private):
+# - dev pushes and pull requests run the check job only; the full e2e suite runs in the cloud session before every
+#   push to dev, and here on staging (every release passes through it) or by hand (workflow_dispatch).
+# - main gets no run: `npm run deploy` gives it the same content staging was just tested with.
+# - Changes to docs alone (Markdown, docs/) start no run.
 on:
   push:
-    branches: [dev, staging, main]
+    branches: [dev, staging]
+    paths-ignore: ["**/*.md", "docs/**"]
   pull_request:
-    branches: [dev, staging, main]
+    branches: [dev]
+    paths-ignore: ["**/*.md", "docs/**"]
+  workflow_dispatch:
 
 # A newer push to the same branch cancels the run still in progress.
 concurrency:
@@ -38,7 +46,8 @@ jobs:
           restore-keys: next-cache-
       - run: npm run build
       # Hands the production build and the generated public files to the e2e job so they are not built twice.
-      - uses: actions/upload-artifact@v7
+      - if: github.ref == 'refs/heads/staging' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: |
@@ -53,6 +62,7 @@ jobs:
   e2e:
     name: End-to-end (Playwright)
     needs: check
+    if: github.ref == 'refs/heads/staging' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -65,7 +75,16 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: next-build
-      - run: npx playwright install --with-deps chromium
+      # The browser is cached by the Playwright version in the lockfile; system libraries are installed every run.
+      - id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - run: npx playwright test --trace retain-on-failure
       - if: failure()
         uses: actions/upload-artifact@v7

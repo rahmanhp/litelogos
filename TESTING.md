@@ -7,7 +7,10 @@
 | Unit       | Vitest     | `npm test`          | Release tooling, SEO files, logo data, packages, site logic and components (jsdom) |
 | End-to-end | Playwright | `npm run test:e2e`  | Every route, the logo browser, bundle, search, SEO files, accessibility (desktop + mobile) |
 
-CI runs all of them on every push and pull request to `dev`, `staging` and `main` (`.github/workflows/ci.yml`).
+CI (`.github/workflows/ci.yml`) saves Actions minutes: pushes and pull requests to `dev` run lint, typecheck, unit
+tests and build; a push to `staging` (every release) also runs the full Playwright suite on that build; `main` gets no
+run (same content as `staging`); docs-only changes start no run. The full e2e suite runs in the cloud session before
+every push to `dev`, and can be run in CI by hand (Actions → CI → Run workflow).
 
 ## Unit tests
 

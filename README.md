@@ -37,7 +37,7 @@ npm test
 npm run build && npm run test:e2e
 ```
 
-CI runs all of them on every push and pull request to `dev`, `staging` and `main`.
+CI runs lint, typecheck, unit tests and build on `dev`, and everything including e2e on `staging` (see TESTING.md).
 
 ## Project Structure
 

@@ -46,6 +46,9 @@ the first 0.0.0 until that release.
   file exists). Accessibility issues found by axe are fixed, not silenced; a `KNOWN_ISSUES` entry in
   `tests/e2e/a11y.spec.ts` needs Rahman's OK and comes out once fixed.
 - After a push, wait for CI to be green before reporting the work as done.
+- Actions minutes are limited (private repos): CI runs e2e only on `staging`, so always run the full e2e suite in
+  the sandbox before pushing `dev`; bundle commits into one push when no preview is needed right away; docs-only
+  pushes start no CI.
 - Figma files: remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
   "__claude-temp (boleh dihapus)", deleted afterwards. Designs that are no longer valid move to the **Trash** page
   with an "(old)" suffix. Figma copy is always English.
