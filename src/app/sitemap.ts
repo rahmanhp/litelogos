@@ -1,11 +1,20 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { BRANDS } from "@/lib/logos";
+import { OWN_DOCS, PAGE_ENTRIES } from "@/lib/nav";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 /**
- * Every indexable page. `lastModified` is the live release's date (`SITE.releaseDate`, set by `release`), so pages
- * only look changed when a release ships, not on every build. 0.0.0 has one page; brand pages join in the full release.
+ * Home, the browser, every ready page of the nav tree and every brand page. `lastModified` is the live release's date
+ * (`SITE.releaseDate`), so pages only look changed when a release ships, not on every build.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(`${SITE.releaseDate}T00:00:00Z`);
-  return [{ url: SITE.url, lastModified, changeFrequency: "weekly", priority: 1 }];
+  const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: absoluteUrl(path), lastModified, priority });
+  return [
+    entry("/", 1),
+    entry("/logos", 0.9),
+    ...OWN_DOCS.map((doc) => entry(doc.href, 0.7)),
+    ...PAGE_ENTRIES.map((page) => entry(page.href, ["packages", "request-a-logo"].includes(page.page.slug) ? 0.7 : 0.3)),
+    ...BRANDS.map((brand) => entry(`/logos/${brand.slug}`, 0.6)),
+  ];
 }

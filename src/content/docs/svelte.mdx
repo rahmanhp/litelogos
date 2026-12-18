@@ -1,0 +1,36 @@
+## Installation
+
+Works with Svelte 4 and 5.
+
+```bash
+npm install @liteds/logos-svelte
+```
+
+## Basic usage
+
+```svelte
+<script>
+  import { GithubLogo } from "@liteds/logos-svelte";
+</script>
+
+<GithubLogo type="wordmark" size={24} />
+```
+
+## Props
+
+Other attributes (`class`, `style`, `aria-*`) pass through to the `<svg>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `number \| string` | `32` |
+| `type` | `"icon" \| "wordmark"` | `"icon"` |
+| `mono` | `boolean` | `false` |
+| `title` | `string` | Brand name |
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  Each logo gets `role="img"` and the brand name as its title. Pass `title=""` when the name is already next to the logo: it then gets `aria-hidden`.
+</Callout>

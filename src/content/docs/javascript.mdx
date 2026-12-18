@@ -1,0 +1,46 @@
+## Installation
+
+Plain JavaScript with no dependencies, for any framework or none.
+
+```bash
+npm install @liteds/logos
+```
+
+## Basic usage
+
+Each brand is one export (`githubLogo`) holding every type it has. The helpers turn it into markup or a DOM element.
+
+```js
+import { githubLogo, toSvg, createSvgElement } from "@liteds/logos";
+
+document.querySelector("#brand").innerHTML = toSvg(githubLogo, { type: "wordmark", size: 24 });
+document.body.append(createSvgElement(githubLogo, { mono: true }));
+```
+
+## Options
+
+`toSvg(logo, options)` and `createSvgElement(logo, options)` take the same options.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `type` | `"icon" \| "wordmark"` | `"icon"` |
+| `size` | `number \| string` | `32` |
+| `mono` | `boolean` | `false` |
+| `title` | `string` | Brand name |
+| `className` | `string` | — |
+
+## Logo data
+
+A logo is `{ name, slug, mono, icon?, wordmark? }`, where each type is `{ width, height, body }`. `@liteds/logos/logos.json` lists every brand with its category, types, website and export name.
+
+## SVG files
+
+The package also holds every logo as a file: `@liteds/logos/icon/github.svg` and `@liteds/logos/wordmark/github.svg`. See [Using SVG](/docs/svg).
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  Each logo gets `role="img"` and the brand name as its title. Pass `title=""` when the name is already next to the logo: it then gets `aria-hidden`.
+</Callout>

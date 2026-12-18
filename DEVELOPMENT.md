@@ -52,9 +52,13 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run deploy` | `checkpoint`, then merge `staging` into `main` and push |
 | `npm run release` | Bump the version (`commit-and-tag-version`) and push `dev` |
 
-Added with the full site (as in Lite Icons): `logos:extract` (Figma export → `logos/`), `logos:data`
-(`public/data/*.json` and the SVG files, run by `predev` / `prebuild`), `logos:downloads` (the Download all ZIPs,
-rebuilt only when `logos/` changes), `package:build` and `package:pack` (the `@liteds/logos*` packages).
+| `npm run logos:extract` | Figma export → `logos/` (see below) |
+| `npm run logos:data` | `src/generated/` (brand data for the site), `public/data/*.json` and `public/svg/` from `logos/`; run by `predev` and `prebuild` |
+| `npm run logos:downloads` | The three Download all ZIPs and `manifest.json` in `public/downloads/`, cached in `.next/cache` by logo files and version; run by `prebuild` |
+| `npm run package:build` / `package:pack` | The `@liteds/logos*` packages |
+
+`src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. CI runs
+`logos:data` before lint and tests, caches `.next/cache` and hands the generated public files to the e2e job.
 
 ## Adding or changing logos
 
@@ -75,7 +79,7 @@ Figma MCP tools, with the snippets in `scripts/figma/` (see its README):
    logos that hold a raster image or a filter, to check by hand.
 5. Run `npm test` (counts, unique slugs and code names, clean SVGs, mono check) and review the diff in `logos/`.
    New brands need their `addedIn` / `addedAt` in the script.
-6. Rebuild the Download all ZIPs (`npm run logos:downloads`) and commit them only when `logos/` changed.
+6. Run `npm run build`: it regenerates the site data and the Download all ZIPs (both git-ignored).
 
 Rules: the brand's own colors only; each logo is an Icon or a Wordmark; the display name is the trademark as the
 brand writes it ("GitHub"), the code name comes from the slug (`GithubLogo`, `githubLogo`). Mono is generated

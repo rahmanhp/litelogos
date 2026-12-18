@@ -1,0 +1,25 @@
+## Two types
+
+<CardGrid cols={2}>
+  <DocCard icon="icon" title="Icon">The mark on its own, centered on a 48 × 48 square. Use it where space is tight: lists, buttons, avatars and favicons.</DocCard>
+  <DocCard icon="wordmark" title="Wordmark">The full logo with the brand’s name, 32px high, as wide as the logo needs. Use it in headers, footers and “works with” rows.</DocCard>
+</CardGrid>
+
+## Which brands have which
+
+Most brands have both. Some only have an icon, because their logo is just a mark, and some only have a wordmark, because their name is the logo. The logo page and the browser show the types each brand has.
+
+## Choosing in code
+
+`type` picks the logo. When a brand doesn’t have the type you ask for, you get the one it has, so a logo never goes missing.
+
+```tsx
+import { NotionLogo } from "@liteds/logos-react";
+
+<NotionLogo />                              {/* icon */}
+<NotionLogo type="wordmark" size={24} />    {/* wordmark, 24px high */}
+```
+
+## Keep them as they are
+
+Use each logo the way its brand draws it. Don’t stretch it, recolor it beyond the mono version, or put a wordmark’s mark next to a different name. The [Trademarks](/trademarks) page has the full rules.

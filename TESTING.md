@@ -4,8 +4,8 @@
 | ---------- | ---------- | ------------------- | -------------- |
 | Lint       | ESLint     | `npm run lint`      | Next.js and React rules |
 | Types      | TypeScript | `npm run typecheck` | Whole project |
-| Unit       | Vitest     | `npm test`          | Release tooling, SEO files |
-| End-to-end | Playwright | `npm run test:e2e`  | The page, SEO files, accessibility (desktop + mobile) |
+| Unit       | Vitest     | `npm test`          | Release tooling, SEO files, logo data, packages, site logic and components (jsdom) |
+| End-to-end | Playwright | `npm run test:e2e`  | Every route, the logo browser, bundle, search, SEO files, accessibility (desktop + mobile) |
 
 CI runs all of them on every push and pull request to `dev`, `staging` and `main` (`.github/workflows/ci.yml`).
 
@@ -15,6 +15,11 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 - **`tests/unit/seo.test.ts`**: every sitemap URL carries `SITE.releaseDate`, previews are blocked in `robots.txt`,
   JSON-LD types and escaping, and `SITE.version` equals `package.json`.
 
+- **`tests/unit/build-data.test.ts`**: which logos are "ink" (one dark color) and render in `currentColor`.
+- **`tests/unit/search.test.ts`**, **`bundle.test.ts`**, **`content.test.ts`**, **`sitemap.test.ts`**: logo search
+  ranking, the bundle store and its ZIP layout (`lite-logos-bundle/`), the nav tree against the MDX files, and the
+  sitemap's `/logos` paths.
+- **`tests/unit/components/*.test.tsx`** (jsdom): Add to bundle, the bundle dialog and the logo panel.
 - **`tests/unit/logos.test.ts`**: the logo data from `npm run logos:extract`: 1,981 brands, 2,516 logos, 23
   categories; unique slugs and code names; every manifest entry has its SVG files and the other way round; clean,
   self-contained SVGs (no scripts, handlers, external refs or layer names; ids prefixed per file) at 48×48 or 32 tall;
@@ -30,33 +35,28 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 
 ## End-to-end tests — `tests/e2e`
 
-Playwright starts the production server (`npm run start`), so build first:
+Playwright starts the production server (`npm run start`), so build first (`prebuild` runs `logos:data` and
+`logos:downloads`). In the cloud sandbox:
 
 ```bash
 npm run build
-npm run test:e2e
+PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace off
 ```
 
-- **`pages.spec.ts`**: title, canonical, description, Open Graph/Twitter and JSON-LD on `/`; trademark note and Lite
-  family links; 404; `sitemap.xml`, `robots.txt`, manifest, favicon, share image and the IndexNow key file; no
-  horizontal scroll at 1440, 768 and 375px.
-- **`a11y.spec.ts`**: axe-core WCAG 2.1 A/AA on `/` and the 404 page.
+- **`pages.spec.ts`**: every route in `ROUTES` (`helpers.ts`) has one H1, a description and the canonical URL; 404
+  for unknown pages and brands; the brand page (types, downloads, usage tabs); Request a logo (required name, the
+  prefilled `litefeedback` issue); Packages (names, Figma library, ZIPs); sitemap with every brand page, robots,
+  IndexNow key; the version chip.
+- **`browser.spec.ts`**: search, no results, type and category filters, details panel (sheet on phones), copy SVG,
+  the "/" shortcut, Download all.
+- **`bundle.spec.ts`**: adds logos in Color and Mono and checks the ZIP's files.
+- **`site.spec.ts`**: search finds logos, categories, pages and offers a request; header links; favicon follows the
+  device scheme; theme toggle.
+- **`a11y.spec.ts`**: axe-core WCAG A/AA on every route in Light and Dark, plus the open details panel, no results,
+  list view with Mono and the 404 page.
 
 Each test runs on a desktop (1440×900) and a mobile (Pixel 7) viewport. Traces are off locally; to debug a failure,
 run it again with `--trace on` and open the trace with `npx playwright show-trace`.
-
-## With the full site (stages C4–C5)
-
-Same layers and layout as Lite and Lite Icons; each new route or flow gets its test with it:
-
-| Area | File (planned) | What it covers |
-| ---- | -------------- | -------------- |
-| Docs nav | `tests/unit/docs-nav.test.ts` | Nav tree, `ready` flags and MDX files agree; pager; pages not ready are never linked |
-| Components | `tests/unit/components/*.test.tsx` (jsdom) | Browser filters and Mono toggle, details panel, bundle, search, theme toggle |
-| Routes | `tests/e2e/pages.spec.ts` | Every route in `ROUTES` (`tests/e2e/helpers.ts`): title, one H1, canonical, description, OG image, JSON-LD, no page errors; brand pages; 404 |
-| Browser | `tests/e2e/logos.spec.ts` | Search, filters, shareable URLs, keyboard, details panel and copy, bundle and Download all, no results |
-| Layout | `tests/e2e/layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
-| Accessibility | `tests/e2e/a11y.spec.ts` | axe on every route in Light and Dark, open search, menu and details panel; `KNOWN_ISSUES` only with Rahman's OK |
 
 ## Manual checks before promoting to `main`
 

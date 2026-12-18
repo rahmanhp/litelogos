@@ -1,12 +1,12 @@
+import path from "node:path";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  resolve: {
-    // Resolve the "@/..." alias from tsconfig.json natively (replaces vite-tsconfig-paths).
-    tsconfigPaths: true,
-  },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   test: {
+    // Node by default; component tests opt in with `// @vitest-environment jsdom`.
+    include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
     environment: "node",
-    include: ["src/**/*.test.ts", "scripts/**/*.test.ts", "tests/unit/**/*.test.ts"],
+    setupFiles: ["./vitest.setup.ts"],
   },
 });

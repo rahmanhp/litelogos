@@ -1,0 +1,44 @@
+## Installation
+
+Works with Angular 16 and later, as a standalone component.
+
+```bash
+npm install @liteds/logos-angular
+```
+
+## Basic usage
+
+Import `LiteLogoComponent` once, and the data of each brand you use (`githubLogo`). Only the logos you import end up in your bundle.
+
+```ts
+import { Component } from "@angular/core";
+import { LiteLogoComponent, githubLogo } from "@liteds/logos-angular";
+
+@Component({
+  selector: "app-partners",
+  standalone: true,
+  imports: [LiteLogoComponent],
+  template: `<lite-logo [logo]="github" type="wordmark" [size]="24" />`,
+})
+export class PartnersComponent {
+  github = githubLogo;
+}
+```
+
+## Inputs
+
+| Input | Type | Default |
+| --- | --- | --- |
+| `logo` | logo data | required |
+| `size` | `number \| string` | `32` |
+| `type` | `"icon" \| "wordmark"` | `"icon"` |
+| `mono` | `boolean` | `false` |
+| `title` | `string` | Brand name |
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  Each logo gets `role="img"` and the brand name as its title. Pass `title=""` when the name is already next to the logo: it then gets `aria-hidden`.
+</Callout>

@@ -1,0 +1,34 @@
+## Installation
+
+Needs React 18 or later and react-native-svg 15 or later.
+
+```bash
+npm install @liteds/logos-react-native react-native-svg
+```
+
+## Basic usage
+
+```tsx
+import { GithubLogo } from "@liteds/logos-react-native";
+
+export const Header = () => <GithubLogo type="wordmark" size={24} />;
+```
+
+## Props
+
+`size` is in points. Other `Svg` props pass through. A few logos use blur or blend effects; how they look depends on your react-native-svg version.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `number \| string` | `32` |
+| `type` | `"icon" \| "wordmark"` | `"icon"` |
+| `mono` | `boolean` | `false` |
+| `title` | `string` | Brand name |
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  Each logo gets `role="img"` and the brand name as its title. Pass `title=""` when the name is already next to the logo: it then gets `aria-hidden`.
+</Callout>

@@ -1,0 +1,28 @@
+## Copy or download
+
+Every logo page has **Copy SVG** and **Download SVG**. Downloads also come as PNG at 1x, 2x and 4x. Add logos to the bundle to download many at once as one ZIP.
+
+## From the CDN
+
+The `@liteds/logos` package holds every logo as a file, so any npm CDN serves them:
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@liteds/logos/icon/github.svg"
+     width="32" height="32" alt="GitHub" />
+<img src="https://cdn.jsdelivr.net/npm/@liteds/logos/wordmark/github.svg"
+     height="32" alt="GitHub" />
+```
+
+Pin a version in production, such as `@liteds/logos@0.0.0`, so a new release never changes your page.
+
+## From the package
+
+```bash
+npm install @liteds/logos
+```
+
+The files sit in `node_modules/@liteds/logos/icon/` and `wordmark/`. `logos.json` lists every brand with its name, category, types, website and whether it has a mono version.
+
+## Download everything
+
+[Download all](/logos) gives three ZIPs: color, mono black and mono white, each with SVG and PNG at 1x, 2x and 4x.

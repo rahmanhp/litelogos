@@ -1,0 +1,26 @@
+## Name the brand
+
+Every component renders with `role="img"` and the brand name as its title, so screen readers say “GitHub”.
+
+```tsx
+<GithubLogo />   {/* read as “GitHub” */}
+```
+
+## Hide repeated names
+
+When the brand name is already in the text next to the logo, pass `title=""`. The logo then gets `aria-hidden` and screen readers skip it.
+
+```tsx
+<a href="https://github.com">
+  <GithubLogo title="" size={20} />
+  GitHub
+</a>
+```
+
+## Plain SVG and images
+
+With an `<img>`, put the brand name in `alt`, or leave `alt=""` when the name is already next to it.
+
+## Contrast
+
+Brand colors aren’t chosen for contrast. On a busy or dark background, use the mono version, which follows your text color.

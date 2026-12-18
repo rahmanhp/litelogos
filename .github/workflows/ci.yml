@@ -26,17 +26,27 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run logos:data
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # Keeps the "Download all" ZIPs between runs; they are rebuilt only when the logos or the version change.
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: next-cache-${{ hashFiles('logos/**', 'package.json', 'packages/LICENSE') }}
+          restore-keys: next-cache-
       - run: npm run build
-      # Hands the production build to the e2e job so it is not built twice.
+      # Hands the production build and the generated public files to the e2e job so they are not built twice.
       - uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: |
             .next
             !.next/cache
+            public/svg
+            public/data
+            public/downloads
           include-hidden-files: true
           retention-days: 1
 
@@ -55,7 +65,6 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: next-build
-          path: .next
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --trace retain-on-failure
       - if: failure()

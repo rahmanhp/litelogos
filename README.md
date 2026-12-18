@@ -43,11 +43,13 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 
 ```
 src/app/         # Routes, sitemap, robots, manifest, OG image, 404
-src/components/  # Site pieces
-src/lib/         # Site facts (site.ts), SEO / JSON-LD
-logos/           # Logo source: icon/<slug>.svg, wordmark/<slug>.svg, manifest.json (full release)
+src/components/  # Site pieces (shell, home, logo browser, docs, pages)
+src/content/     # Copy (en.ts), nav tree, docs and page MDX
+src/generated/   # Logo data for the site, from logos/ (npm run logos:data, git-ignored)
+src/lib/         # Site facts (site.ts), logos, search, bundle, SEO / JSON-LD
+logos/           # Logo source: icon/<slug>.svg, wordmark/<slug>.svg, manifest.json
 packages/        # @liteds/logos* npm packages, generated from logos/ (npm run package:build)
-scripts/         # Release tooling; logo extraction, data, downloads and package builds (full release)
+scripts/         # Release tooling; logo extraction, site data, Download all ZIPs, package builds
 tests/           # Vitest unit tests and Playwright e2e/accessibility tests
 docs/            # Plan and decisions, release checklist, SEO notes, archived notes
 ```

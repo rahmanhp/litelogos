@@ -11,8 +11,9 @@ session; PRD.md holds the product requirements.
 - **Site on Lite:** `@liteds/css` and `@liteds/react` (exact prerelease versions, as in Lite Icons),
   `@liteds/icons-react` for UI icons, Manrope and JetBrains Mono, Light and Dark. Inter, `lite-icons-react` and the
   local `globals.css` tokens of the coming-soon page go away.
-- **No database:** no Upstash, no `/stats`, no forms. Request a logo is a guide page that links to
-  `rahmanhp/litefeedback` Discussions; removal requests go through `litefeedback` too. Bundle and theme live in
+- **No database:** no Upstash, no `/stats`, nothing stored on a server. Request a logo is a form that opens a
+  prefilled issue in `rahmanhp/litefeedback` (the browser builds the URL); removal requests go through
+  `litefeedback` too. Bundle and theme live in
   LocalStorage (`liteds:logos-bundle`, `liteds:theme`).
 - **Logos:** 1,981 brands, 2,516 logos, 23 categories, from the Lite Logos (Community) file. One style (the brand's
   colors); each logo is an Icon or a Wordmark. Sources: the SVG Logos collection (CC0 1.0) and the Lite Indonesian
@@ -21,8 +22,8 @@ session; PRD.md holds the product requirements.
   `type="icon" | "wordmark"`.
 - **Mono:** generated automatically (fills → `currentColor`) only for logos that pass a check (one color, no white
   knock-outs). Other logos hide the Mono toggle.
-- **Download all:** one ZIP in Color and one in Mono, SVG plus PNG at 1x, 2x and 4x, built by a script and rebuilt
-  only when logos change, not on every build.
+- **Download all:** three ZIPs (Color, Mono black, Mono white), SVG plus PNG at 1x, 2x and 4x, built by
+  `npm run logos:downloads` and cached in `.next/cache`, so they are rebuilt only when logos or the version change.
 - **Packages:** `@liteds/logos`, `-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular`; props `size`,
   `type`, `mono`, `title`; CDN through jsDelivr. Prereleases `0.0.0-next.N` (dist-tag `next`) from `dev`, then 0.0.0
   with the site.
@@ -39,6 +40,7 @@ session; PRD.md holds the product requirements.
 | C2 (Dec 17, 2026) | `logos/`: 2,516 SVGs (1,421 icons, 1,095 wordmarks) and `manifest.json` for 1,981 brands in 23 categories, extracted 1:1 from the Community file by `npm run logos:extract` (Figma MCP export, no token; snippets in `scripts/figma/`); `tests/unit/logos.test.ts` |
 | C3 packages (Dec 18, 2026) | Seven `@liteds/logos*` packages at `0.0.0-next.0` generated from `logos/` (`npm run package:build`): core data + `toSvg` + SVG files, React, Vue, React Native, Svelte, Astro, Angular; one export per brand with `type`, `size`, `mono`, `title`; `packages/LICENSE` (trademark notice, code free to use); `publish-npm.yml`; `tests/unit/package.test.ts` and `frameworks.test.ts`. Not published yet |
 | Logo fixes (Dec 17, 2026) | Icons of Antigravity, Meta AI and Million re-imported in the Community file from the CC0 sources (they were blank); the DJP Online icon mark redrawn from the official DJP vector; footer of the Figma Application pages says "Every logo is a trademark of its owner."; re-extracted (filter result names no longer carry the export page's ID) |
+| C4 site (Dec 18, 2026) | The full site on the Lite Icons shell, on `dev`: Home, `/logos` (filters, search, Color/Mono, grid/list, details panel and sheet, bundle, Download all, no results), 1,981 `/logos/<slug>` pages, `/docs` (15 MDX pages, one per package), `/packages`, Request a logo (form → prefilled `litefeedback` issue), Trademarks, License (sources table), Terms, Privacy, `/changelog`, search (logos, categories, pages, request), 404, sitemap with every brand. Data from `logos/` by `npm run logos:data` (`src/generated/`, `public/svg`, `public/data`). Unit, jsdom and e2e/axe tests rewritten |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
 
 ## Next (stage C, on `dev`, no release)
@@ -46,12 +48,7 @@ session; PRD.md holds the product requirements.
 1. **C3 — first publish:** after Rahman's go (and his OK on `packages/LICENSE`), dispatch `publish-npm.yml` as a dry
    run, then for real with `NPM_TOKEN`; then Trusted Publishing, delete the `lite-publish` token and the
    `NPM_TOKEN` secrets in `lite`, `liteicons` and `litelogos`, and set "disallow bypass 2fa tokens" on every package.
-2. **C4 — site:** first clean up the credit copy in the Figma Application pages to match the license decision (the
-   "Free to use with credit…" band, the card "Use the logos… with credit", the bundle dialog and the download
-   footer), then rebuild on the Lite Icons shell from those pages: Home, `/logos` (sticky, details, bundle, Download
-   all, no results), `/logos/<slug>` (1,981 static pages), `/docs` with the seven package pages, `/packages`, Request
-   a logo, Trademarks, License, Terms, Privacy, `/changelog`, search, 404.
-3. **C5 — tests and checks:** unit, e2e and axe (TESTING.md), CHANGELOG 0.0.0 written by hand, every check, push
+2. **C5 — tests and checks:** unit, e2e and axe (TESTING.md), CHANGELOG 0.0.0 written by hand, every check, push
    `dev`, CI green, then Rahman reviews the preview.
 
 Later: Figma plugin code; the release (stage 10) together with Lite and Lite Icons.
@@ -67,6 +64,11 @@ Later: Figma plugin code; the release (stage 10) together with Lite and Lite Ico
   removal there too) for now.
 
 ## Open
+
+- **Figma copy to sync with the site:** the License page lists "Simple Icons CC0 1.0" and "Brand press kits" (the
+  real sources are the SVG Logos collection and the Lite Indonesian logo collection); docs show a `height` prop (it
+  is `size`); "Every brand has an icon" (not every brand does); Download all says "512px PNG" (1x, 2x and 4x). The
+  site also adds a third ZIP (Mono white) and a new 0.0.0 news line.
 
 - **Raster logos without a vector source:** 6 logos still hold a raster image (Amar Bank icon, digibank, Maxstream
   icon, Motion Pay wordmark, Payoneer wordmark ring, Toyota Astra Financial wordmark). Their brand sites only offer

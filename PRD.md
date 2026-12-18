@@ -103,7 +103,8 @@ and honours removal requests.
 - Docs (`/docs/…`, MDX with a sidebar, pager and search): Getting started (Overview, Icon and wordmark, Size and
   color, SVG), Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro and Angular), Brands
   (Categories, Request a logo, Trademarks), More (Accessibility, FAQ, Changelog); Changelog at `/changelog`.
-- **Request a logo:** a guide page that links to `rahmanhp/litefeedback` Discussions. No form, no database.
+- **Request a logo:** a form (name, category, website, variants, guidelines, notes) that opens a prefilled issue in
+  `rahmanhp/litefeedback`. Built in the browser; no server, no database.
 - **Trademarks:** every logo is a trademark of its owner, provided for identification only, no endorsement implied;
   check the brand's guidelines before use; how owners ask for a removal (through `litefeedback`). Removed brands are
   left out at build time. A short trademark note sits in the footer of every page.

@@ -1,98 +1,25 @@
 @import "tailwindcss";
+@import "@liteds/css";
+@import "@liteds/react/styles.css";
 
-/*
- * Tokens use the Lite Icons names (spacing and radius on a 4px base), the same names Lite UI will ship, so moving to
- * Lite UI later is a swap of this file, not a redesign. The coming-soon page (0.0.0) is dark only; the light set is
- * kept for the full release, which follows the device until the visitor picks a theme.
- */
-:root {
-  --bg: #ffffff;
-  --surface: #fafafa;
-  --muted: #f2f2f2;
-  --line: #e8e8e8;
-  --line-strong: #d4d4d4;
-  --fg: #0a0a0a;
-  --fg-muted: #616161;
-  --fg-subtle: #6b6b6b;
-  --inverse: #ffffff;
-  --ring: #0a0a0a;
-  --success: #15803d;
-  --danger: #b91c1c;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12);
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --surface: #101010;
-  --muted: #1a1a1a;
-  --line: #222222;
-  --line-strong: #333333;
-  --fg: #fafafa;
-  --fg-muted: #a3a3a3;
-  --fg-subtle: #888888;
-  --inverse: #0a0a0a;
-  --ring: #fafafa;
-  --success: #4ade80;
-  --danger: #f87171;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-fg: var(--fg);
-  --color-fg-muted: var(--fg-muted);
-  --color-fg-subtle: var(--fg-subtle);
-  --color-inverse: var(--inverse);
-  --color-success: var(--success);
-  --color-danger: var(--danger);
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --shadow-pop: var(--shadow);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* Site only: smooth in-page scrolling (Next turns it off between routes, `data-scroll-behavior` on <html>). */
 html {
-  background: var(--bg);
-  color: var(--fg);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "cv11", "ss01";
+  scroll-behavior: smooth;
 }
 
-body {
-  font-family: var(--font-sans);
-  background: var(--bg);
-}
-
-::selection {
-  background: var(--fg);
-  color: var(--inverse);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
-}
-
-@keyframes fade-up {
-  from {
-    transform: translateY(4px);
-    opacity: 0;
-  }
+/* Code highlighting (build time, `src/lib/highlight.tsx`): every token color is a Lite color token. */
+:root {
+  --liteds-code-foreground: var(--color-fg);
+  --liteds-code-background: transparent;
+  --liteds-code-token-keyword: var(--color-link);
+  --liteds-code-token-string: var(--color-success);
+  --liteds-code-token-string-expression: var(--color-success);
+  --liteds-code-token-constant: var(--color-warning);
+  --liteds-code-token-function: var(--color-info);
+  --liteds-code-token-parameter: var(--color-fg);
+  --liteds-code-token-comment: var(--color-fg-muted);
+  --liteds-code-token-punctuation: var(--color-fg-muted);
+  --liteds-code-token-link: var(--color-link);
+  --liteds-code-token-inserted: var(--color-success);
+  --liteds-code-token-deleted: var(--color-danger);
 }

@@ -1,0 +1,50 @@
+<Callout title="Part of the Lite Design System">
+  Lite Logos is the logo set of the Lite Design System. It uses the same tooling as Lite Icons, and Lite’s Figma kits use these logos.
+</Callout>
+
+## Icon and wordmark
+
+<CardGrid>
+  <DocCard icon="icon" title="Icon">The brand’s mark on its own, drawn on a square. Best for small sizes, lists and buttons.</DocCard>
+  <DocCard icon="wordmark" title="Wordmark">The brand’s full logo with its name, 32px high. Best for headers and partner rows.</DocCard>
+  <DocCard icon="mono" title="Mono">One color that follows your text, for logos that allow it. Good on photos and in Dark mode.</DocCard>
+</CardGrid>
+
+## Using React
+
+Install the package, then import each brand by name. Every brand is its own component, so your bundle only gets the logos you use.
+
+```bash
+npm install @liteds/logos-react
+```
+
+```tsx
+import { GithubLogo, SlackLogo } from "@liteds/logos-react";
+
+<GithubLogo size={32} />
+<SlackLogo type="wordmark" size={24} />
+```
+
+## Size & color
+
+Logos keep their brand colors and proportions. `size` sets the height; the width follows the logo.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| size | number \| string | 32 |
+| type | "icon" \| "wordmark" | "icon" |
+| mono | boolean | false |
+| title | string | Brand name |
+
+<Callout title="Name the brand for screen readers">
+  Logos render with `role="img"` and the brand name as their title. Pass `title=""` when the name is already in the text next to the logo.
+</Callout>
+
+## Using SVG
+
+Every logo is also a plain SVG file. Copy it from the logo page, download it, or link to the file on the CDN.
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@liteds/logos/icon/github.svg"
+     width="32" height="32" alt="GitHub" />
+```

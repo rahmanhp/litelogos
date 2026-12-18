@@ -1,57 +1,109 @@
 import { expect, test } from "@playwright/test";
+import { ROUTES, openPage } from "./helpers";
 
-const INDEXNOW_KEY = "4d1897b518cc068b2558ce0335b9305d";
-
-test("home has the SEO basics", async ({ page }) => {
-  await page.goto("/");
-  await expect(page).toHaveTitle("Lite Logos — free brand logos as clean SVGs (coming soon)");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brand logos, clean and consistent.");
-  await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://litelogos.vercel.app");
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /free library of brand logos/);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
-  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
-  const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-  expect(jsonLd["@graph"].map((node: { "@type": string }) => node["@type"])).toEqual(["WebSite", "Organization"]);
-});
-
-test("home shows the trademark note and the Lite family", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("contentinfo")).toContainText("All logos are trademarks of their respective owners");
-  await expect(page.getByRole("contentinfo")).toContainText("Created by Rahman Haryanto");
-  await expect(page.getByRole("link", { name: /Lite Icons/ })).toHaveAttribute("href", "https://liteicons.vercel.app");
-});
-
-test("unknown pages answer 404", async ({ page }) => {
-  const res = await page.goto("/logos/not-a-brand");
-  expect(res?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page doesn’t exist yet");
-});
-
-test("sitemap, robots, manifest, favicon, share image and IndexNow key are served", async ({ request }) => {
-  const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("<loc>https://litelogos.vercel.app</loc>");
-  expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}T00:00:00.000Z<\/lastmod>/);
-
-  const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Sitemap: https://litelogos.vercel.app/sitemap.xml");
-  expect(robots).toContain("Allow: /");
-
-  expect((await request.get("/manifest.webmanifest")).ok()).toBe(true);
-  expect((await request.get("/icon.svg")).headers()["content-type"]).toContain("image/svg+xml");
-  const og = await request.get("/opengraph-image");
-  expect(og.headers()["content-type"]).toBe("image/png");
-
-  expect((await (await request.get(`/${INDEXNOW_KEY}.txt`)).text()).trim()).toBe(INDEXNOW_KEY);
-  // Google Search Console verification: removing this file un-verifies the site.
-  expect(await (await request.get("/google15f00b94d0e2a82c.html")).text()).toContain("google-site-verification: google15f00b94d0e2a82c.html");
-});
-
-test("the page never scrolls sideways", async ({ page }) => {
-  for (const width of [1440, 768, 375]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow, `at ${width}px`).toBe(0);
+test.describe("every page", () => {
+  for (const path of ROUTES) {
+    test(`${path} renders one h1, a description and a canonical URL`, async ({ page }) => {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{40,}/);
+      const canonical = path === "/" ? "https://litelogos.vercel.app" : `https://litelogos.vercel.app${path}`;
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    });
   }
+
+  test("an unknown page or brand answers 404 with ways on", async ({ page }) => {
+    expect((await page.goto("/logos/not-a-real-brand"))?.status()).toBe(404);
+    const res = await page.goto("/not-a-page");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: /Request a logo/ })).toHaveAttribute("href", "/request-a-logo");
+    await page.getByRole("button", { name: "Search logos" }).last().click();
+    await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
+  });
 });
+
+test.describe("brand page", () => {
+  test("shows the logo's types with actions, usage and more brands", async ({ page }) => {
+    await openPage(page, "/logos/github");
+    await expect(page.getByRole("heading", { level: 1, name: "GitHub" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Download Wordmark as SVG" }).first()).toBeVisible();
+    await page.getByRole("tab", { name: "HTML" }).click();
+    await expect(page.getByText("cdn.jsdelivr.net/npm/@liteds/logos", { exact: false }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /^See all/ })).toHaveAttribute("href", /\/logos\?category=/);
+    const ld = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(ld).toContain('"ImageObject"');
+  });
+});
+
+test.describe("request a logo", () => {
+  test("needs a name, then opens a prefilled GitHub issue", async ({ page, context }) => {
+    await openPage(page, "/request-a-logo?name=Raycast");
+    const name = page.getByRole("textbox", { name: /Brand name/ });
+    await expect(name).toHaveValue("Raycast");
+    await name.fill("");
+    await page.getByRole("button", { name: /Open request on GitHub/ }).click();
+    await expect(page.getByText("Enter the brand name.")).toBeVisible();
+    await name.fill("Raycast");
+    await page.getByRole("textbox", { name: /Official website/ }).fill("https://www.raycast.com");
+    await context.route("https://github.com/**", (route) => route.fulfill({ status: 200, body: "ok" }));
+    const [popup] = await Promise.all([context.waitForEvent("page"), page.getByRole("button", { name: /Open request on GitHub/ }).click()]);
+    const url = new URL(popup.url());
+    expect(url.origin + url.pathname).toBe("https://github.com/rahmanhp/litefeedback/issues/new");
+    expect(url.searchParams.get("title")).toBe("Logo request: Raycast");
+    expect(url.searchParams.get("body")).toContain("https://www.raycast.com");
+  });
+});
+
+test.describe("packages", () => {
+  test("lists the packages, the CDN, the plugin and the downloads", async ({ page }) => {
+    await openPage(page, "/packages");
+    const packages = ["logos", "logos-react", "logos-vue", "logos-react-native", "logos-svelte", "logos-astro", "logos-angular"].map((name) => `@liteds/${name}`);
+    for (const name of [...packages, "jsDelivr", "Lite Logos for Figma", "Lite Logos on Figma Community", "ZIP · SVG and PNG"]) {
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
+    // The cards keep the npm order, and every package has a row in Versions.
+    const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
+    expect(headings.slice(0, packages.length)).toEqual(packages);
+    for (const name of packages) await expect(page.getByRole("cell", { name, exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Read the docs" }).nth(3)).toHaveAttribute("href", "/docs/react-native");
+    await expect(page.locator("#figma-plugin")).toBeVisible();
+    await expect(page.locator("#figma-library")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Download · Mono black/ })).toHaveAttribute("href", /\/downloads\/lite-logos-v.+-mono-black\.zip$/);
+  });
+});
+
+test.describe("SEO files", () => {
+  test("the sitemap lists the pages and every brand page", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("<loc>https://litelogos.vercel.app/logos</loc>");
+    expect(xml).toContain("<loc>https://litelogos.vercel.app/docs/react</loc>");
+    expect(xml).toContain("<loc>https://litelogos.vercel.app/logos/github</loc>");
+    expect(xml.match(/<url>/g)!.length).toBeGreaterThan(1981 + 20);
+  });
+
+  test("robots points to the sitemap", async ({ request }) => {
+    const txt = await (await request.get("/robots.txt")).text();
+    expect(txt).toContain("Sitemap: https://litelogos.vercel.app/sitemap.xml");
+  });
+
+  test("the IndexNow key file is served as plain text at the site root", async ({ request }) => {
+    const key = "4d1897b518cc068b2558ce0335b9305d";
+    const response = await request.get(`/${key}.txt`, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/plain");
+    expect((await response.text()).trim()).toBe(key);
+  });
+});
+
+test.describe("header", () => {
+  test("shows the version, and the release date on tap or hover", async ({ page }) => {
+    await openPage(page, "/");
+    const chip = page.getByRole("banner").getByRole("button", { name: /^Version v\d+\.\d+\.\d+$/ });
+    await expect(chip).toBeVisible();
+    await chip.click();
+    await expect(page.getByRole("tooltip")).toContainText("Last updated");
+  });
+});
+

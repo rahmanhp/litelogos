@@ -1,0 +1,52 @@
+## Installation
+
+Works with React 18 and 19, including Server Components.
+
+```bash
+npm install @liteds/logos-react
+```
+
+## Basic usage
+
+Import the brands you use by name. The name comes from the logo page: `/logos/github` → `GithubLogo`.
+
+```tsx
+import { GithubLogo } from "@liteds/logos-react";
+
+export function SignIn() {
+  return (
+    <button type="button">
+      <GithubLogo title="" size={20} />
+      Continue with GitHub
+    </button>
+  );
+}
+```
+
+## Icon and wordmark
+
+`type` picks the logo. When a brand doesn’t have that type, you get the one it has.
+
+```tsx
+<SlackLogo />
+<SlackLogo type="wordmark" size={24} />
+```
+
+## Props
+
+Any other SVG attribute, and `ref`, goes to the `<svg>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `number \| string` | `32` |
+| `type` | `"icon" \| "wordmark"` | `"icon"` |
+| `mono` | `boolean` | `false` |
+| `title` | `string` | Brand name |
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  Each logo gets `role="img"` and the brand name as its title. Pass `title=""` when the name is already next to the logo: it then gets `aria-hidden`.
+</Callout>

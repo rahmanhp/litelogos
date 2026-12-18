@@ -1,0 +1,32 @@
+## Size
+
+`size` sets the height. A number is in pixels and also sets the width from the logo’s proportions; a CSS length such as `"2rem"` sets only the height.
+
+```tsx
+<GithubLogo size={24} />
+<GithubLogo type="wordmark" size="1.5rem" />
+```
+
+Icons read well from 16px. Wordmarks need a little more room: 20px or higher keeps the name legible.
+
+## Color
+
+Logos keep their brand colors. They don’t follow `currentColor` unless you turn on `mono`.
+
+## Mono
+
+`mono` draws the logo in one color, the text color around it (`currentColor`). Use it on photos, on colored surfaces, or when a row of logos should look calm.
+
+```tsx
+<span className="text-fg-muted">
+  <VercelLogo type="wordmark" mono size={24} />
+</span>
+```
+
+<Callout title="Not every logo has a mono version">
+  Mono is only offered when the brand allows a one-color logo. For other logos `mono` does nothing, and `logos.json` lists them with `mono: false`.
+</Callout>
+
+## Dark mode
+
+Logos drawn in black or white only, such as GitHub or Vercel, look best in mono: they then follow your text color in Light and Dark. The site shows them that way.
