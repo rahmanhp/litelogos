@@ -1,6 +1,6 @@
 {
   "name": "@liteds/logos-astro",
-  "version": "0.0.0-next.0",
+  "version": "0.0.0",
   "description": "1,981 brand logos as Astro components, rendered to plain SVG with no client JavaScript.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
@@ -36,7 +36,6 @@
     "astro": ">=4"
   },
   "publishConfig": {
-    "access": "public",
-    "tag": "next"
+    "access": "public"
   }
 }

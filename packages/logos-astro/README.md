@@ -3,7 +3,7 @@
 Brand logos as Astro components, rendered to plain SVG with no client JavaScript. 1,981 brands, 2,516 logos (icon and wordmark). Browse and search them at **[litelogos.vercel.app](https://litelogos.vercel.app)**.
 
 ```bash
-npm install @liteds/logos-astro@next
+npm install @liteds/logos-astro
 ```
 
 ## Usage

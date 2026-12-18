@@ -1,6 +1,6 @@
 {
   "name": "@liteds/logos-react-native",
-  "version": "0.0.0-next.0",
+  "version": "0.0.0",
   "description": "1,981 brand logos as React Native components on react-native-svg, icon and wordmark.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
@@ -44,7 +44,6 @@
     "react-native-svg": ">=15"
   },
   "publishConfig": {
-    "access": "public",
-    "tag": "next"
+    "access": "public"
   }
 }

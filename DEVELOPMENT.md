@@ -168,8 +168,7 @@ are committed; `dist/` and the core's SVG folders are generated. `npm run packag
 published. `tests/unit/package.test.ts` and `frameworks.test.ts` build every package, render it, `require()` it,
 type-check it and check tree-shaking.
 
-- Until the 0.0.0 release they are prereleases `0.0.0-next.N` with `publishConfig.tag` `next`, published from
-  `dev`; from 0.0.0 on, `release` moves the package versions with the site (`.versionrc.js`) and publishing goes
+- They were prereleases `0.0.0-next.N` (dist-tag `next`) until 0.0.0 (18 Dec 2026), which is on `latest`; from now on, `release` moves the package versions with the site (`.versionrc.js`) and publishing goes
   back to `main` after the deploy.
 - Publish only after Rahman's go, by dispatching "Publish npm packages" (`.github/workflows/publish-npm.yml`, copied
   from Lite Icons), dry run first:

@@ -3,7 +3,7 @@
 Brand logos for Angular: a standalone `<lite-logo>` component plus logo data. 1,981 brands, 2,516 logos (icon and wordmark). Browse and search them at **[litelogos.vercel.app](https://litelogos.vercel.app)**.
 
 ```bash
-npm install @liteds/logos-angular@next
+npm install @liteds/logos-angular
 ```
 
 ## Usage

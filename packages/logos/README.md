@@ -3,7 +3,7 @@
 Brand logos as clean SVGs for any JavaScript app. 1,981 brands, 2,516 logos (icon and wordmark). Browse and search them at **[litelogos.vercel.app](https://litelogos.vercel.app)**.
 
 ```bash
-npm install @liteds/logos@next
+npm install @liteds/logos
 ```
 
 ## Usage
@@ -27,7 +27,7 @@ type is `{ width, height, body }`. Only the logos you import end up in your bund
 Every logo is also a plain SVG file: `@liteds/logos/icon/github.svg` and `@liteds/logos/wordmark/github.svg`.
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/@liteds/logos@next/icon/github.svg" alt="GitHub" height="32" />
+<img src="https://cdn.jsdelivr.net/npm/@liteds/logos/icon/github.svg" alt="GitHub" height="32" />
 ```
 
 `@liteds/logos/logos.json` lists every brand: name, slug, category, types, mono, website and its export name.

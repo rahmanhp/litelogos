@@ -3,7 +3,7 @@
 Brand logos as React Native components, drawn with [react-native-svg](https://github.com/software-mansion/react-native-svg). 1,981 brands, 2,516 logos (icon and wordmark). Browse and search them at **[litelogos.vercel.app](https://litelogos.vercel.app)**.
 
 ```bash
-npm install @liteds/logos-react-native@next
+npm install @liteds/logos-react-native
 ```
 
 Install `react-native-svg` 15 or later too.

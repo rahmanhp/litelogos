@@ -1,6 +1,6 @@
 {
   "name": "@liteds/logos-vue",
-  "version": "0.0.0-next.0",
+  "version": "0.0.0",
   "description": "1,981 brand logos as Vue 3 components, icon and wordmark, with size, mono and accessible titles.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
@@ -43,7 +43,6 @@
     "vue": ">=3.3"
   },
   "publishConfig": {
-    "access": "public",
-    "tag": "next"
+    "access": "public"
   }
 }
