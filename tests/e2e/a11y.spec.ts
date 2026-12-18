@@ -14,6 +14,8 @@ for (const theme of ["light", "dark"] as const) {
 
     for (const url of PAGES) {
       test(`${url} has no WCAG A/AA violations`, async ({ page }) => {
+        // The browser renders all 2,516 tiles, which axe needs more than 30 s for on a CI runner.
+        if (/^\/logos(\?|$)/.test(url)) test.slow();
         await openPage(page, url);
         const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         expect(summary(violations)).toEqual([]);
