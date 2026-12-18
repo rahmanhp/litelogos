@@ -22,6 +22,9 @@ const eslintConfig = defineConfig([
     "deploy.js",
     // Figma plugin snippets (top-level await and return), run with the Figma MCP use_figma tool.
     "scripts/figma/**",
+    // Generated npm package output (npm run package:build).
+    "packages/*/dist/**",
+    "packages/*/.build/**",
   ]),
 ]);
 

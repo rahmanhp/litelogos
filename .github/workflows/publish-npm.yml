@@ -1,0 +1,66 @@
+name: Publish npm packages
+
+# Manual only: Actions → "Publish npm packages" → Run workflow. Publishes every package in PACKAGES, core first.
+# Uses npm Trusted Publishing (OIDC): no token. Each package lists this repo and this workflow file
+# (publish-npm.yml) as its trusted publisher on npmjs.com (package → Settings → Trusted publishing).
+# The repository is private, so npm publishes without a provenance statement.
+# A brand-new package can't have a trusted publisher until it exists on npm, so its first publish uses the NPM_TOKEN
+# secret as a fallback; npm prefers Trusted Publishing whenever it is set up for the package.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (build, test and pack, but don't publish)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write # lets npm verify this workflow (Trusted Publishing)
+
+env:
+  PACKAGES: logos logos-react logos-vue logos-react-native logos-svelte logos-astro logos-angular
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11.21.2
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:build
+      # Publishes only what isn't on npm yet, so a run that stopped halfway can simply be run again.
+      - name: List the packages to publish
+        id: todo
+        run: |
+          todo=""
+          for dir in $PACKAGES; do
+            name=$(node -p "require('./packages/$dir/package.json').name")
+            version=$(node -p "require('./packages/$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "::notice::$name@$version is already on npm, skipping."
+            else
+              todo="$todo $dir"
+            fi
+          done
+          if [ -z "$todo" ]; then echo "::error::Every package is already published at this version. Bump the versions first."; exit 1; fi
+          echo "Will publish:$todo"
+          echo "packages=$todo" >> "$GITHUB_OUTPUT"
+      - name: Pack (dry run)
+        if: ${{ inputs.dry_run }}
+        run: |
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
+      - name: Publish
+        if: ${{ !inputs.dry_run }}
+        run: |
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

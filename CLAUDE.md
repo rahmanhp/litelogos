@@ -70,7 +70,7 @@ the first 0.0.0 until that release.
   Lite Logos is in 0.0.x, always pass the target version.
 - `release` bumps `package.json`, the lockfile and `src/lib/site.ts` (`version`, and `releaseDate` set to today in
   Asia/Jakarta by `scripts/version-file.js`). `releaseDate` must equal the day of the push to `main`; it also dates
-  every sitemap URL. Once `packages/*` exist, `.versionrc.js` bumps them too (as in Lite Icons).
+  every sitemap URL. `.versionrc.js` bumps the seven `packages/*/package.json` too (as in Lite Icons).
 - `npm run deploy` merges `staging` into `main` with a merge commit; `main` content should always equal `dev` right
   after a deploy.
 - npm packages are published separately, from GitHub Actions → "Publish npm packages" (dry run first). Until 0.0.0

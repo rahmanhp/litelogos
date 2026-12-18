@@ -46,3 +46,11 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# npm package build output (npm run package:build)
+/packages/*/dist
+/packages/*/.build
+/packages/*/LICENSE
+!/packages/LICENSE
+/packages/logos/icon/
+/packages/logos/wordmark/

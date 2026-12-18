@@ -46,7 +46,7 @@ src/app/         # Routes, sitemap, robots, manifest, OG image, 404
 src/components/  # Site pieces
 src/lib/         # Site facts (site.ts), SEO / JSON-LD
 logos/           # Logo source: icon/<slug>.svg, wordmark/<slug>.svg, manifest.json (full release)
-packages/        # @liteds/logos* npm packages, generated from logos/ (full release)
+packages/        # @liteds/logos* npm packages, generated from logos/ (npm run package:build)
 scripts/         # Release tooling; logo extraction, data, downloads and package builds (full release)
 tests/           # Vitest unit tests and Playwright e2e/accessibility tests
 docs/            # Plan and decisions, release checklist, SEO notes, archived notes

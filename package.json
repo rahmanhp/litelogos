@@ -10,6 +10,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "logos:extract": "tsx scripts/extract-logos.ts",
+    "package:build": "tsx scripts/build-package.ts",
+    "package:pack": "npm run package:build && for d in packages/*/; do (cd \"$d\" && npm pack --dry-run 2>&1 | tail -4); done",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -28,6 +30,10 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@angular/compiler": "21.2.26",
+    "@angular/compiler-cli": "21.2.26",
+    "@angular/core": "21.2.26",
+    "@astrojs/compiler": "4.0.0",
     "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.2.2",
     "@commitlint/config-conventional": "21.2.2",
@@ -41,11 +47,14 @@
     "eslint": "10.15.0",
     "eslint-config-next": "16.4.6",
     "husky": "9.1.7",
+    "rxjs": "7.8.2",
+    "svelte": "5.57.3",
     "svgo": "4.1.0",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
     "typescript": "~6.0.3",
     "vercel": "65.16.0",
-    "vitest": "5.1.0"
+    "vitest": "5.1.0",
+    "vue": "3.5.45"
   }
 }

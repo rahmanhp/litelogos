@@ -37,18 +37,20 @@ session; PRD.md holds the product requirements.
 | 0.0.0 (Dec 6, 2026) | Coming-soon page, SEO basics, tooling, CI, IndexNow |
 | D1–D3 (design) | Working file aligned with Lite Icons: Application pages (Home, Logos, Logos scrolled, brand page, Docs per package, Packages, legal, Search, 404; Light and Dark, desktop, laptop, tablet, mobile), Plugin, Local Components, Community. Community file: descriptions, Get Started (Overview, Brand), Logos overview with the manifest fields and the seven packages |
 | C2 (Dec 17, 2026) | `logos/`: 2,516 SVGs (1,421 icons, 1,095 wordmarks) and `manifest.json` for 1,981 brands in 23 categories, extracted 1:1 from the Community file by `npm run logos:extract` (Figma MCP export, no token; snippets in `scripts/figma/`); `tests/unit/logos.test.ts` |
+| C3 packages (Dec 18, 2026) | Seven `@liteds/logos*` packages at `0.0.0-next.0` generated from `logos/` (`npm run package:build`): core data + `toSvg` + SVG files, React, Vue, React Native, Svelte, Astro, Angular; one export per brand with `type`, `size`, `mono`, `title`; `packages/LICENSE` (trademark notice, code free to use); `publish-npm.yml`; `tests/unit/package.test.ts` and `frameworks.test.ts`. Not published yet |
 | Logo fixes (Dec 17, 2026) | Icons of Antigravity, Meta AI and Million re-imported in the Community file from the CC0 sources (they were blank); the DJP Online icon mark redrawn from the official DJP vector; footer of the Figma Application pages says "Every logo is a trademark of its owner."; re-extracted (filter result names no longer carry the export page's ID) |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
 
 ## Next (stage C, on `dev`, no release)
 
-1. **C3 — packages:** seven packages at `0.0.0-next.0` generated from `logos/`; `publish-npm.yml` from Lite Icons;
-   first publish with `NPM_TOKEN` (dry run first, after Rahman's go), then Trusted Publishing, then delete the
-   `lite-publish` token and the `NPM_TOKEN` secrets in `lite`, `liteicons` and `litelogos` and set "disallow bypass
-   2fa tokens" on every package.
-2. **C4 — site:** rebuild on the Lite Icons shell from the Figma Application pages: Home, `/logos` (sticky,
-   details, bundle, Download all, no results), `/logos/<slug>` (1,981 static pages), `/docs` with the seven package
-   pages, `/packages`, Request a logo, Trademarks, License, Terms, Privacy, `/changelog`, search, 404.
+1. **C3 — first publish:** after Rahman's go (and his OK on `packages/LICENSE`), dispatch `publish-npm.yml` as a dry
+   run, then for real with `NPM_TOKEN`; then Trusted Publishing, delete the `lite-publish` token and the
+   `NPM_TOKEN` secrets in `lite`, `liteicons` and `litelogos`, and set "disallow bypass 2fa tokens" on every package.
+2. **C4 — site:** first clean up the credit copy in the Figma Application pages to match the license decision (the
+   "Free to use with credit…" band, the card "Use the logos… with credit", the bundle dialog and the download
+   footer), then rebuild on the Lite Icons shell from those pages: Home, `/logos` (sticky, details, bundle, Download
+   all, no results), `/logos/<slug>` (1,981 static pages), `/docs` with the seven package pages, `/packages`, Request
+   a logo, Trademarks, License, Terms, Privacy, `/changelog`, search, 404.
 3. **C5 — tests and checks:** unit, e2e and axe (TESTING.md), CHANGELOG 0.0.0 written by hand, every check, push
    `dev`, CI green, then Rahman reviews the preview.
 

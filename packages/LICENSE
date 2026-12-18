@@ -1,0 +1,25 @@
+Lite Logos — License and Trademark Notice
+
+Copyright (c) 2026 Rahman HP (code only)
+
+1. The logos are not ours. Every logo in this package is a trademark of its owner. Lite Logos
+   (https://litelogos.vercel.app) does not own the logos and grants no rights to them. Including a
+   logo here implies no affiliation with, or endorsement by, its owner. Use a logo only to refer to
+   its brand, and follow that brand's own guidelines. Owners can ask for a logo to be removed at
+   https://github.com/rahmanhp/litefeedback.
+
+2. Sources. Logos marked "SVG Logos collection" in logos.json come from the SVG Logos collection
+   under CC0 1.0. Logos marked "Lite Indonesian logo collection" were prepared by Lite Logos from each
+   brand's published logo and carry no license from Lite Logos. Either way, CC0 or not, the
+   trademark rights of the owner still apply.
+
+3. The code. The code in this package (the helpers and components that render the logos) may be
+   used, copied and modified free of charge in personal and commercial projects. No credit is
+   required.
+
+4. No warranty. THE PACKAGE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE PACKAGE OR ITS USE, INCLUDING ANY USE OF A LOGO.
+
+This notice covers the npm packages only. The source code of the Lite Logos website is not covered
+by it and is not licensed for reuse.

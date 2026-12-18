@@ -19,6 +19,14 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
   categories; unique slugs and code names; every manifest entry has its SVG files and the other way round; clean,
   self-contained SVGs (no scripts, handlers, external refs or layer names; ids prefixed per file) at 48×48 or 32 tall;
   source, license and valid colors; `raster` and `mono` agree with the files.
+- **`tests/unit/package.test.ts`**: builds `@liteds/logos` and `@liteds/logos-react` into `node_modules/.cache`:
+  export names match the manifest's code; one export per brand; the rendered paths equal the source SVG (icon and
+  wordmark, fallback to the type a brand has); the brand name as title, `title=""` decorative, size by height;
+  mono only on logos that allow it; unique ids per render; every kind of logo (filter, mask, gradients, image,
+  pattern, use) renders without React warnings; `require()`, TypeScript and tree-shaking (two logos stay under 40 KB).
+- **`tests/unit/frameworks.test.ts`**: builds the Vue, React Native (against a stand-in react-native-svg), Svelte,
+  Astro and Angular packages: they render (or compile, for every Astro and Svelte file) with the same props, titles
+  and unique ids, work with `require()` where they ship CommonJS, and type-check.
 
 ## End-to-end tests — `tests/e2e`
 
@@ -37,13 +45,12 @@ npm run test:e2e
 Each test runs on a desktop (1440×900) and a mobile (Pixel 7) viewport. Traces are off locally; to debug a failure,
 run it again with `--trace on` and open the trace with `npx playwright show-trace`.
 
-## With the full site (stages C3–C5)
+## With the full site (stages C4–C5)
 
 Same layers and layout as Lite and Lite Icons; each new route or flow gets its test with it:
 
 | Area | File (planned) | What it covers |
 | ---- | -------------- | -------------- |
-| Packages | `tests/unit/package.test.ts`, `frameworks.test.ts` | Build every `@liteds/logos*` package, render it, require() it, type-check it, tree-shaking |
 | Docs nav | `tests/unit/docs-nav.test.ts` | Nav tree, `ready` flags and MDX files agree; pager; pages not ready are never linked |
 | Components | `tests/unit/components/*.test.tsx` (jsdom) | Browser filters and Mono toggle, details panel, bundle, search, theme toggle |
 | Routes | `tests/e2e/pages.spec.ts` | Every route in `ROUTES` (`tests/e2e/helpers.ts`): title, one H1, canonical, description, OG image, JSON-LD, no page errors; brand pages; 404 |

@@ -133,10 +133,11 @@ node deploy.js preview [target-version]
   node deploy.js release "chore: release 0.0.1" 0.0.1
   ```
 
-- `release` bumps `package.json`, `package-lock.json` and `src/lib/site.ts`, where `scripts/version-file.js` also
-  sets `releaseDate` to today in Asia/Jakarta. `releaseDate` is the day of the push to `main` (and the sitemap's
+- `release` bumps `package.json`, `package-lock.json`, the seven `packages/*/package.json` and `src/lib/site.ts`,
+  where `scripts/version-file.js` also sets `releaseDate` to today in Asia/Jakarta. `releaseDate` is the day of the push to `main` (and the sitemap's
   `lastModified`); if `deploy` runs on another day, fix it first.
-- **First release (0.0.0):** `package.json` is already at 0.0.0, so there is nothing to bump. Set `releaseDate` in
+- **First release (0.0.0):** `package.json` is already at 0.0.0, so there is nothing to bump; set the seven
+  `packages/*/package.json` from `0.0.0-next.N` to `0.0.0` by hand and drop their `publishConfig.tag`. Set `releaseDate` in
   `src/lib/site.ts` to the deploy day, then commit `chore(release): 0.0.0` by hand (`git commit --allow-empty` if
   nothing else changed) and run `deploy`. The "Tag releases" workflow tags it `v0.0.0`.
 - Git tags: cloud sessions can't push tags, so `release` creates none (`skip.tag` in `.versionrc.js`). After
@@ -148,10 +149,17 @@ node deploy.js preview [target-version]
 
 ## npm packages (`packages/*`)
 
-Seven packages, all generated from `logos/` (stage C3, same setup as Lite Icons): `@liteds/logos` (core: data, SVG
-strings, `toSvg`, `createSvgElement`, `logos.json` and every SVG under `icon/` and `wordmark/`),
-`@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native` and `-angular`. Unit tests build every package,
-render it and type-check it.
+Seven packages, all generated from `logos/` by `npm run package:build` (`scripts/build-package.ts` for the core and
+React, `scripts/build-frameworks.ts` for the rest; same setup as Lite Icons): `@liteds/logos` (core: one data object
+per brand such as `githubLogo`, `toSvg`, `createSvgElement`, `logos.json` and every SVG under `icon/` and
+`wordmark/`), `@liteds/logos-react`, `-vue`, `-react-native`, `-svelte`, `-astro` (`GithubLogo` components) and
+`-angular` (`<lite-logo [logo]="githubLogo">` plus the data). One export per brand holds every type it has; the props
+are the same everywhere: `type` (`"icon"` default, falls back to the type the brand has), `size` (the height,
+default 32), `mono` (only for logos with `mono: true`) and `title` (the brand name by default; `""` makes the logo
+decorative). Only `packages/*/package.json`, the READMEs and `packages/LICENSE` (copied into each package at build)
+are committed; `dist/` and the core's SVG folders are generated. `npm run package:pack` shows what would be
+published. `tests/unit/package.test.ts` and `frameworks.test.ts` build every package, render it, `require()` it,
+type-check it and check tree-shaking.
 
 - Until the 0.0.0 release they are prereleases `0.0.0-next.N` with `publishConfig.tag` `next`, published from
   `dev`; from 0.0.0 on, `release` moves the package versions with the site (`.versionrc.js`) and publishing goes
