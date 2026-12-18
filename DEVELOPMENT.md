@@ -172,11 +172,14 @@ type-check it and check tree-shaking.
   from Lite Icons), dry run first:
   `gh api -X POST repos/rahmanhp/litelogos/actions/workflows/publish-npm.yml/dispatches -f ref=dev -f 'inputs[dry_run]=false'`.
   It skips versions already on npm, so a run that stopped halfway can simply run again.
-- The first publish uses the `NPM_TOKEN` secret (the `lite-publish` token, scope `@liteds`), because a trusted
-  publisher can only be added once a package exists. Right after it, add the trusted publisher on npmjs.com for each
-  package (GitHub Actions, `rahmanhp/litelogos`, `publish-npm.yml`), then set Publishing access to "disallow bypass
-  2fa tokens" and delete the `lite-publish` token and the `NPM_TOKEN` secrets in `lite`, `liteicons` and
-  `litelogos`. The repository is private, so packages are published without provenance.
+- Publishing uses npm Trusted Publishing (OIDC) only: every package lists GitHub Actions · `rahmanhp/litelogos` ·
+  `publish-npm.yml` as its trusted publisher (publish and dist-tag allowed), and its Publishing access is "disallow
+  bypass 2fa tokens". There is no npm token and no `NPM_TOKEN` secret (removed 18 Dec 2026). A brand-new package can
+  only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
+  and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
+  run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
+  brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
+  packages are published without provenance.
 - npm never accepts the same version twice: bump every `packages/*/package.json` before publishing again.
 
 ## Vercel

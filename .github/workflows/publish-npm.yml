@@ -3,9 +3,8 @@ name: Publish npm packages
 # Manual only: Actions → "Publish npm packages" → Run workflow. Publishes every package in PACKAGES, core first.
 # Uses npm Trusted Publishing (OIDC): no token. Each package lists this repo and this workflow file
 # (publish-npm.yml) as its trusted publisher on npmjs.com (package → Settings → Trusted publishing).
+# A brand-new package can only get a trusted publisher once it exists on npm: see DEVELOPMENT.md for its first publish.
 # The repository is private, so npm publishes without a provenance statement.
-# A brand-new package can't have a trusted publisher until it exists on npm, so its first publish uses the NPM_TOKEN
-# secret as a fallback; npm prefers Trusted Publishing whenever it is set up for the package.
 on:
   workflow_dispatch:
     inputs:
@@ -62,5 +61,3 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: |
           for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
