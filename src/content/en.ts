@@ -125,7 +125,7 @@ export const en = {
       title: "Fresh from the changelog.",
       link: "Read the changelog",
       items: [
-        { tag: "Release", date: "2026-12-06", title: "Lite Logos 0.0.0", text: "The first release: 2,516 logos from 1,981 brands, with docs and packages for seven frameworks." },
+        { tag: "Release", date: "2026-12-18", title: "Lite Logos 0.0.0", text: "The first release: 2,516 logos from 1,981 brands, with docs and packages for seven frameworks." },
         { tag: "Plugin", date: null, title: "Lite Logos for Figma", text: "Search every logo and place it on the canvas as clean vectors." },
         { tag: "Package", date: null, title: "@liteds/logos-react", text: "One React component per logo, with a mono option." },
       ],
