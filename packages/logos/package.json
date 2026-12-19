@@ -1,6 +1,6 @@
 {
   "name": "@liteds/logos",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "2,516 brand logos from 1,981 brands as clean SVGs for any JavaScript app: logo data, toSvg() and every SVG file, icon and wordmark.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
