@@ -2,7 +2,7 @@ import { LinkStrokeIcon } from "@liteds/icons-react";
 import { Kbd } from "@liteds/react/kbd";
 import type { MDXComponents } from "mdx/types";
 import NextLink from "next/link";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Callout } from "@/components/docs/callout";
 import { CardGrid, DocCard } from "@/components/docs/cards";
 import { CategoryList } from "@/components/docs/categories";
@@ -31,6 +31,12 @@ function A({ href = "", children, className, ...props }: ComponentProps<"a">) {
       {children}
     </NextLink>
   );
+}
+
+/** Inline code text with a line-break chance (`<wbr>`) before each dot and after each slash. */
+function withBreaks(text: string): ReactNode {
+  const parts = text.split(/(?<=\/)|(?<=.)(?=\.)/);
+  return parts.length < 2 ? text : parts.flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
 }
 
 /** Typography of docs and legal pages (Figma Application docs frames), applied to the Markdown in every MDX file. */
@@ -71,8 +77,12 @@ const components: MDXComponents = {
   ),
   a: A,
   strong: ({ className, ...props }) => <strong className={cn("font-semibold text-fg", className)} {...props} />,
-  code: ({ className, ...props }) => (
-    <code className={cn("rounded-sm bg-muted px-1 py-0.5 font-mono text-code break-words text-fg", className)} {...props} />
+  // Inline code wraps instead of widening the page or a table on small screens: it may break before a dot or after a
+  // slash (`Widget.Material3.Button`, `@liteds/icons-react`), and anywhere when a part is still too long.
+  code: ({ className, children, ...props }) => (
+    <code className={cn("rounded-sm bg-muted box-decoration-clone px-1 py-0.5 font-mono text-code wrap-anywhere text-fg", className)} {...props}>
+      {typeof children === "string" ? withBreaks(children) : children}
+    </code>
   ),
   pre: DocCode,
   table: ({ className, ...props }) => (
