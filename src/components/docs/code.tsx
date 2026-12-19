@@ -2,6 +2,8 @@ import { CodeBlock } from "@liteds/react/code-block";
 import { isValidElement, type ReactNode } from "react";
 import { en as copy } from "@/content/en";
 import { highlight, isCodeLanguage } from "@/lib/highlight";
+import { isInstallCommand, PACKAGE_MANAGERS, toPackageManager, type PackageManager } from "@/lib/package-manager";
+import { InstallCommand, type InstallVariant } from "./install-command";
 
 const LANGUAGES = copy.docs.code.languages;
 
@@ -19,8 +21,12 @@ export async function DocCode({ children }: { children?: ReactNode }) {
   return <Code code={text} language={language} className="mt-5" />;
 }
 
-/** The same Code Block outside MDX (Packages, icon pages, Home). */
+/**
+ * The same Code Block outside MDX (Packages, logo pages, Home). A bash block of only `npm install` / `npx` lines gets
+ * npm, pnpm, yarn and bun tabs.
+ */
 export async function Code({ code, language, title, className }: { code: string; language?: string; title?: string; className?: string }) {
+  if (language === "bash" && !title && isInstallCommand(code)) return <InstallCode command={code} className={className} />;
   const name = title ?? (language && language in LANGUAGES ? LANGUAGES[language as keyof typeof LANGUAGES] : undefined);
   const colorAs = language && language in ALIAS ? ALIAS[language] : language;
   const colored = isCodeLanguage(colorAs) ? await highlight(code, colorAs) : undefined;
@@ -28,5 +34,27 @@ export async function Code({ code, language, title, className }: { code: string;
     <CodeBlock code={code} title={name} copyLabel={copy.docs.code.copy} copiedLabel={copy.docs.code.copied} className={className}>
       {colored}
     </CodeBlock>
+  );
+}
+
+/** An npm command shown for every package manager, each colored at build time. */
+export async function InstallCode({ command, className }: { command: string; className?: string }) {
+  const entries = await Promise.all(
+    PACKAGE_MANAGERS.map(async (pm) => {
+      const code = toPackageManager(command, pm);
+      return [pm, { code, colored: await highlight(code, "bash") }] as const;
+    }),
+  );
+  const variants = Object.fromEntries(entries) as Record<PackageManager, InstallVariant>;
+  const t = copy.docs.code;
+  return (
+    <InstallCommand
+      variants={variants}
+      label={t.packageManager}
+      names={t.packageManagers}
+      copyLabel={t.copy}
+      copiedLabel={t.copied}
+      className={className}
+    />
   );
 }

@@ -78,6 +78,9 @@ export const en = {
       copy: "Copy code",
       copied: "Copied",
       languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", "react-native": "React Native", angular: "Angular", text: "Text", css: "CSS", svg: "SVG" },
+      /** Tabs on an install command; the pick is remembered for every page. */
+      packageManager: "Package manager",
+      packageManagers: { npm: "npm", pnpm: "pnpm", yarn: "yarn", bun: "bun" },
     },
   },
   home: {
