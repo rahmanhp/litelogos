@@ -3,7 +3,20 @@
 All notable changes to Lite Logos. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.0**. The date is the push to `main` (Asia/Jakarta).
+The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
+
+## [0.0.1] — 2026-12-19
+
+### Added
+
+- Logos show a placeholder while they load, so grids and lists keep their shape.
+
+### Fixed
+
+- On phones, search and the menu no longer open the keyboard by themselves, keyboard shortcut hints are hidden, and
+  search results with a second line no longer overlap.
+- The npm package descriptions count both the logos and the brands: 2,516 logos from 1,981 brands. They show on npm
+  with the next package release.
 
 ## [0.0.0] — 2026-12-18
 
