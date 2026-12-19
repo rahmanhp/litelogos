@@ -5,6 +5,23 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
 
+## [0.0.2] — Unreleased
+
+### Added
+
+- Install commands in the docs come in tabs for npm, pnpm, yarn and bun, and remember the one you pick.
+- Every docs page has Give feedback, which opens the Lite Feedback forms, and Ask in Discussions beside it.
+
+### Changed
+
+- Request a logo opens the Logo request form on Lite Feedback with the brand, website, guidelines and notes filled
+  in.
+
+### Fixed
+
+- Logo placeholders need no JavaScript per logo, so pages with thousands of logos, like `/logos`, load lighter.
+- Inline code in the docs wraps on small screens instead of running off the page.
+
 ## [0.0.1] — 2026-12-19
 
 ### Added
