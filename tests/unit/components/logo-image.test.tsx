@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-import { LogoImage } from "@/components/logo-image";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { LOGO_LOADING_SCRIPT, LogoImage } from "@/components/logo-image";
 import { BRANDS, logoOf } from "@/lib/logos";
 
 afterEach(cleanup);
@@ -9,6 +9,11 @@ afterEach(cleanup);
 const color = BRANDS.find((brand) => !brand.mono && !logoOf(brand).ink && !logoOf(brand).darkText)!;
 
 describe("LogoImage", () => {
+  // The inline <head> script of the layout, which drops the skeletons for the whole page.
+  beforeAll(() => {
+    new Function(LOGO_LOADING_SCRIPT)();
+  });
+
   it("shows a skeleton until a color logo has loaded", () => {
     const { container } = render(<LogoImage logo={logoOf(color)} height={24} />);
     const img = container.querySelector("img")!;

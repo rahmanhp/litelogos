@@ -9,6 +9,7 @@ import { Footer } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { Toaster } from "@/components/toast";
 import { en as copy } from "@/content/en";
+import { LOGO_LOADING_SCRIPT } from "@/components/logo-image";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard";
 import { SITE } from "@/lib/site";
 import { FAVICON_SCRIPT, THEME_SCRIPT } from "@/lib/theme";
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // The theme script may set `data-theme` before React hydrates, hence suppressHydrationWarning on <html> only.
     <html lang={SITE.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT + ";" + FAVICON_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT + ";" + FAVICON_SCRIPT + ";" + LOGO_LOADING_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg text-body text-fg antialiased">
         <Toaster>

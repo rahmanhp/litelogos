@@ -1,6 +1,4 @@
-"use client";
-
-import { memo, type SyntheticEvent } from "react";
+import { memo } from "react";
 import { cn } from "@/lib/cn";
 import { svgDarkPath, svgPath, widthFor, type Logo } from "@/lib/logos";
 
@@ -9,23 +7,17 @@ import { svgDarkPath, svgPath, widthFor, type Logo } from "@/lib/logos";
  * file as an <img>, so ids never clash and the browser can lazy-load them. Mono logos, and one-color black or white
  * logos ("ink"), are drawn through a mask in the text color, so they show in Light and Dark. Wordmarks with black
  * lettering beside a colored mark (Slack) switch to a copy with white lettering in Dark. Until an <img> has loaded, its
- * box shows a skeleton (`data-loading`), so the grid keeps its shape while logos come in.
+ * box shows a skeleton (`data-loading`), so the grid keeps its shape while logos come in. One document-wide listener
+ * (`LOGO_LOADING_SCRIPT`) drops it, so a page of thousands of logos adds no JavaScript per logo.
  */
-/**
- * Drops the skeleton once the file has loaded (or failed), also when it finished before hydration. The skeleton sits
- * on the <img> itself, or on the masked logo's box (`data-loading` on the parent) for a hidden <img> that only tracks
- * the file.
- */
-const owner = (img: HTMLImageElement) => (img.dataset.track === undefined ? img : img.parentElement);
-function settle(img: HTMLImageElement | null) {
-  const el = img?.complete ? owner(img) : null;
-  if (el) delete el.dataset.loading;
-}
-const onSettled = (event: SyntheticEvent<HTMLImageElement>) => {
-  const el = owner(event.currentTarget);
-  if (el) delete el.dataset.loading;
-};
 const SKELETON = "data-loading:animate-pulse data-loading:rounded-sm data-loading:bg-muted";
+
+/**
+ * Runs inline in <head>, before any logo is parsed: `load` and `error` don't bubble, so a capturing listener on the
+ * document sees every <img>, from the server render or added later by React. The skeleton sits on the <img> itself, or
+ * on the masked logo's box for a hidden <img> (`data-track`) that only tracks the mask file.
+ */
+export const LOGO_LOADING_SCRIPT = `(function(){var f=function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var o=t.hasAttribute("data-track")?t.parentElement:t;if(o)o.removeAttribute("data-loading")};document.addEventListener("load",f,true);document.addEventListener("error",f,true)})()`;
 
 export const LogoImage = memo(function LogoImage({
   logo,
@@ -51,7 +43,7 @@ export const LogoImage = memo(function LogoImage({
   const src = svgPath(logo);
   if ((mono && logo.brand.mono) || logo.ink) {
     return (
-      <span aria-hidden="true" data-loading="" className={cn("relative inline-block shrink-0", SKELETON, className)} style={{ width: w, height: h }}>
+      <span aria-hidden="true" data-loading="" suppressHydrationWarning className={cn("relative inline-block shrink-0", SKELETON, className)} style={{ width: w, height: h }}>
         <span
           className="absolute inset-0 bg-current"
           style={{ mask: `url(${src}) center / contain no-repeat`, WebkitMask: `url(${src}) center / contain no-repeat` }}
@@ -63,9 +55,6 @@ export const LogoImage = memo(function LogoImage({
           loading={eager ? "eager" : "lazy"}
           decoding="async"
           data-track=""
-          ref={settle}
-          onLoad={onSettled}
-          onError={onSettled}
           className="absolute inset-0 size-full opacity-0"
         />
       </span>
@@ -82,9 +71,7 @@ export const LogoImage = memo(function LogoImage({
       decoding="async"
       draggable={false}
       data-loading=""
-      ref={settle}
-      onLoad={onSettled}
-      onError={onSettled}
+      suppressHydrationWarning
       className={cn("shrink-0", SKELETON, theme, className)}
     />
   );
