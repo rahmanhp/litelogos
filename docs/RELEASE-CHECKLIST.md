@@ -32,5 +32,5 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 
 ## Later
 
-- [ ] Figma plugin code (separate stage after the site)
+- [x] Figma plugin code (`figma-plugin/`, built on `dev`; first publish after the site is live on `main`)
 - [ ] More logos in batches (target about 15,000)

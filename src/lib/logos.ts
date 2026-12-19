@@ -1,5 +1,8 @@
 import { BRAND_ROWS, CATEGORY_NAMES, type LogoArt } from "@/generated/brands";
+import { FEATURED } from "./featured";
 import { SITE } from "./site";
+
+export { FEATURED };
 
 export const TYPES = ["icon", "wordmark"] as const;
 export type LogoType = (typeof TYPES)[number];
@@ -52,14 +55,6 @@ export type Logo = {
   darkText: boolean;
 };
 
-/** Brands shown first when browsing everything (the order of the Figma Logos page), then A–Z. */
-export const FEATURED = [
-  "github", "figma", "slack", "notion", "spotify", "google", "vercel", "discord", "react", "nextjs", "vue", "svelte",
-  "angular", "tailwindcss", "typescript", "javascript", "python", "docker", "kubernetes", "netlify", "supabase",
-  "firebase", "postgresql", "mongodb", "redis", "cloudflare", "openai", "anthropic", "claude", "apple", "android",
-  "linux-tux", "chrome", "firefox", "instagram", "linkedin", "whatsapp", "telegram", "paypal", "mastercard", "shopify",
-  "dribbble",
-];
 const RANK = new Map(FEATURED.map((slug, i) => [slug, i]));
 const byRank = (a: Brand, b: Brand) =>
   (RANK.get(a.slug) ?? Infinity) - (RANK.get(b.slug) ?? Infinity) || a.name.localeCompare(b.name, "en");

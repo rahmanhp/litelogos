@@ -59,6 +59,7 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run logos:data` | `src/generated/` (brand data for the site), `public/data/*.json` and `public/svg/` from `logos/`; run by `predev` and `prebuild` |
 | `npm run logos:downloads` | The three Download all ZIPs and `manifest.json` in `public/downloads/`, cached in `.next/cache` by logo files and version; run by `prebuild` |
 | `npm run package:build` / `package:pack` | The `@liteds/logos*` packages |
+| `npm run plugin:build` | The Figma plugin panel, `figma-plugin/ui.html`, from `figma-plugin/src/ui.html` |
 
 `src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. The manual CI
 run (`ci.yml`) runs `logos:data` before lint and tests, caches `.next/cache` and hands the generated public files to the e2e job.
@@ -183,6 +184,14 @@ type-check it and check tree-shaking.
   brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
   packages are published without provenance.
 - npm never accepts the same version twice: bump every `packages/*/package.json` before publishing again.
+
+## Figma plugin (`figma-plugin/`)
+
+- `manifest.json`, `code.js` and the panel, `ui.html`, built from `src/ui.html` by `npm run plugin:build`
+  (`scripts/build-plugin-ui.tsx` inlines the Lite tokens, Manrope, the logo and the UI icons; a unit test fails when
+  `ui.html` is stale). It fetches `/data/logos.json` and the logo files from https://litelogos.vercel.app, so
+  publish it only after the full site is live on `main`.
+- Test and publish steps are in `figma-plugin/README.md`.
 
 ## Vercel
 

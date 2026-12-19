@@ -24,7 +24,8 @@
     "prepare": "husky",
     "checkpoint": "git push origin dev && git checkout staging && git pull origin staging && git merge dev --no-edit && git push origin staging && git checkout dev",
     "deploy": "npm run checkpoint && git checkout main && git pull origin main && git merge staging --no-edit && git push origin main && git checkout dev",
-    "release": "commit-and-tag-version && git push origin dev"
+    "release": "commit-and-tag-version && git push origin dev",
+    "plugin:build": "tsx scripts/build-plugin-ui.tsx"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.1",

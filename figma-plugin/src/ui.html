@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- @generated-note -->
+    <style>
+      /* @font */
+      /* @tokens */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--color-bg);
+        color: var(--color-fg);
+        font: 400 12px/16px var(--font-sans);
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 1px;
+      }
+      .fill-fg {
+        fill: var(--color-fg);
+      }
+      .fill-bg {
+        fill: var(--color-bg);
+      }
+      .fill-primary {
+        fill: var(--color-primary);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      /* Title bar */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--color-line);
+      }
+      header .chip {
+        margin-left: auto;
+      }
+      header svg {
+        display: block;
+        width: auto;
+        height: 20px;
+      }
+      .chip {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--color-muted);
+        color: var(--color-fg-muted);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      /* Controls */
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 16px;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        background: var(--color-surface);
+        color: var(--color-fg-muted);
+      }
+      .search:focus-within {
+        border-color: var(--color-primary);
+      }
+      .search svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--color-fg);
+        font-size: 14px;
+        line-height: 20px;
+        outline: none;
+      }
+      .search input::placeholder {
+        color: var(--color-fg-subtle);
+      }
+      .search input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .seg {
+        display: flex;
+        gap: 2px;
+        padding: 2px;
+        border-radius: 8px;
+        background: var(--color-muted);
+      }
+      .seg button {
+        flex: 1;
+        padding: 5px 0;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--color-fg-muted);
+        font-weight: 500;
+      }
+      .seg button:hover {
+        color: var(--color-fg);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--color-bg);
+        color: var(--color-fg);
+      }
+      .select {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .select select {
+        width: 100%;
+        padding: 7px 28px 7px 10px;
+        border: 1px solid var(--color-line);
+        border-radius: 6px;
+        background: var(--color-bg);
+        font-weight: 500;
+        appearance: none;
+        cursor: pointer;
+      }
+      .select svg {
+        position: absolute;
+        right: 10px;
+        width: 12px;
+        height: 12px;
+        color: var(--color-fg-muted);
+        pointer-events: none;
+      }
+
+      /* Grid: 4 tiles of 77 × 78 per row */
+      #grid {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(4, 77px);
+        grid-auto-rows: 78px;
+        gap: 6px;
+        align-content: start;
+        padding: 4px 16px 16px;
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 0;
+        padding: 0 4px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--color-fg);
+        cursor: grab;
+      }
+      .cell:hover {
+        background: var(--color-muted);
+      }
+      .cell[aria-selected="true"] {
+        border-color: var(--color-primary);
+        background: var(--color-primary-subtle);
+      }
+      .cell .art {
+        flex: none;
+        max-width: 100%;
+        height: 32px;
+        object-fit: contain;
+      }
+      /* One-color black or white logos are drawn in the text color, as on the site, so they show in Light and Dark. */
+      .cell .ink {
+        background: var(--color-fg);
+        -webkit-mask: var(--src) center / contain no-repeat;
+        mask: var(--src) center / contain no-repeat;
+      }
+      .cell span {
+        max-width: 100%;
+        overflow: hidden;
+        color: var(--color-fg-muted);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .state {
+        grid-column: 1 / -1;
+        padding: 32px 8px;
+        color: var(--color-fg-muted);
+        text-align: center;
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 7px 10px;
+        border: 1px solid var(--color-line);
+        border-radius: 6px;
+        background: var(--color-bg);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--color-muted);
+      }
+      .btn-primary {
+        padding: 8px 14px;
+        border: 0;
+        background: var(--color-primary);
+        color: var(--color-primary-fg);
+        font-weight: 600;
+      }
+      .btn-primary:hover {
+        background: var(--color-primary-hover, var(--color-primary));
+      }
+      .btn-primary:disabled {
+        background: var(--color-muted);
+        color: var(--color-fg-subtle);
+        cursor: default;
+      }
+
+      /* Detail bar and footer */
+      .detail,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-top: 1px solid var(--color-line);
+      }
+      .detail {
+        min-height: 53px;
+        padding: 10px 16px;
+      }
+      .detail .hint {
+        color: var(--color-fg-muted);
+      }
+      .detail strong {
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .detail .chip {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .spacer {
+        flex: 1;
+      }
+      footer {
+        padding: 12px 16px;
+      }
+      footer .select select {
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <!-- @logo -->
+      <span class="chip" id="total">1,981</span>
+    </header>
+
+    <div class="controls">
+      <label class="search">
+        <!-- @icon-search -->
+        <input id="q" type="search" placeholder="Search 1,981 brands" aria-label="Search logos" autocomplete="off" autofocus />
+      </label>
+      <div class="seg" role="group" aria-label="Type">
+        <button type="button" data-type="" aria-pressed="false">All</button>
+        <button type="button" data-type="icon" aria-pressed="true">Icon</button>
+        <button type="button" data-type="wordmark" aria-pressed="false">Wordmark</button>
+      </div>
+    </div>
+
+    <div id="grid" role="listbox" aria-label="Logos"></div>
+    <p class="sr-only" id="status" role="status"></p>
+
+    <div class="detail" id="detail">
+      <p class="hint">Select a logo to insert it, or drag it onto the canvas.</p>
+    </div>
+
+    <footer>
+      <div class="select">
+        <select id="size" aria-label="Height">
+          <option value="24">24 px</option>
+          <option value="32">32 px</option>
+          <option value="48" selected>48 px</option>
+          <option value="64">64 px</option>
+          <option value="96">96 px</option>
+          <option value="128">128 px</option>
+        </select>
+        <!-- @icon-chevron -->
+      </div>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-primary" id="insert" disabled>Insert</button>
+    </footer>
+
+    <script>
+      const BASE = "https://litelogos.vercel.app";
+      const TYPES = ["icon", "wordmark"];
+      const LABEL = { icon: "Icon", wordmark: "Wordmark" };
+      const PAGE = 120;
+      const state = { brands: [], logos: [], type: "icon", size: 48, query: "", shown: PAGE, selected: null };
+      const svgs = new Map();
+      const $ = (id) => document.getElementById(id);
+      const grid = $("grid");
+      const fmt = (n) => n.toLocaleString("en-US");
+      const esc = (s) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]);
+      const dark = () => document.documentElement.classList.contains("figma-dark");
+
+      /** `github` → `GithubLogo`, the component name in the packages. */
+      const codeName = (slug) =>
+        slug
+          .split("-")
+          .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+          .join("") + "Logo";
+
+      /** Where a logo file is served: /svg/<type>/<slug>.svg, or its white-lettering copy for Dark. */
+      const fileUrl = (logo, forDark = false) => `${BASE}/${forDark ? "svg-dark" : "svg"}/${logo.type}/${logo.brand.slug}.svg`;
+
+      async function getJson(path) {
+        const res = await fetch(BASE + path);
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      }
+
+      /** Loads one logo file (brand colors, as in the packages); each is fetched once. */
+      function loadSvg(logo) {
+        let pending = svgs.get(logo.id);
+        if (!pending) {
+          pending = fetch(fileUrl(logo)).then((res) => {
+            if (!res.ok) throw new Error(res.status);
+            return res.text();
+          });
+          pending.catch(() => svgs.delete(logo.id));
+          svgs.set(logo.id, pending);
+        }
+        return pending;
+      }
+
+      /** Brands whose name, slug, group or category matches; name matches first. */
+      function search() {
+        const q = state.query.trim().toLowerCase();
+        const pool = state.type ? state.logos.filter((l) => l.type === state.type) : state.logos;
+        if (!q) return pool;
+        const scored = [];
+        for (const l of pool) {
+          const name = l.brand.name.toLowerCase();
+          const words = [l.brand.name, l.brand.slug, l.brand.group || "", l.brand.category].join(" ").toLowerCase().split(/[\s\-&/.]+/);
+          let s = 0;
+          if (name === q) s = 100;
+          else if (name.startsWith(q)) s = 80;
+          else if (name.includes(q)) s = 60;
+          else if (words.some((w) => w.startsWith(q))) s = 40;
+          if (s) scored.push([s, l]);
+        }
+        return scored.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+      }
+
+      function render() {
+        const results = search();
+        grid.innerHTML = "";
+        $("status").textContent = `${fmt(results.length)} ${results.length === 1 ? "logo" : "logos"}`;
+        if (!results.length) {
+          grid.innerHTML = `<p class="state">No logos match “${esc(state.query.trim())}”.</p>`;
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        for (const logo of results.slice(0, state.shown)) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cell";
+          b.title = `${logo.brand.name} (${LABEL[logo.type]})`;
+          b.draggable = true;
+          b.dataset.id = logo.id;
+          b.setAttribute("role", "option");
+          b.setAttribute("aria-label", state.type ? logo.brand.name : `${logo.brand.name} ${LABEL[logo.type]}`);
+          b.setAttribute("aria-selected", String(logo.id === state.selected));
+          const width = Math.min(61, Math.round((32 * logo.width) / logo.height));
+          let art;
+          if (logo.ink) {
+            art = document.createElement("span");
+            art.style.setProperty("--src", `url("${fileUrl(logo)}")`);
+            art.style.width = `${width}px`;
+          } else {
+            art = document.createElement("img");
+            art.alt = "";
+            art.loading = "lazy";
+            art.draggable = false;
+            art.width = width;
+            art.height = 32;
+            art.src = fileUrl(logo, logo.darkText && dark());
+          }
+          art.className = logo.ink ? "art ink" : "art";
+          const name = document.createElement("span");
+          name.textContent = logo.brand.name;
+          b.append(art, name);
+          frag.appendChild(b);
+        }
+        grid.appendChild(frag);
+        if (results.length > state.shown) {
+          const more = document.createElement("p");
+          more.className = "state";
+          more.textContent = "Scroll for more";
+          grid.appendChild(more);
+          new IntersectionObserver(
+            (entries, obs) => {
+              if (entries[0].isIntersecting) {
+                obs.disconnect();
+                state.shown += PAGE;
+                const top = grid.scrollTop;
+                render();
+                grid.scrollTop = top;
+              }
+            },
+            { root: grid },
+          ).observe(more);
+        }
+      }
+
+      const logoById = (id) => state.logos.find((l) => l.id === id);
+
+      /** The detail bar and the Insert button follow the selected logo. */
+      function renderDetail() {
+        const logo = logoById(state.selected);
+        const insert = $("insert");
+        insert.disabled = !logo;
+        insert.textContent = logo ? `Insert ${logo.brand.name}` : "Insert";
+        $("detail").innerHTML = logo
+          ? `<strong>${esc(logo.brand.name)}</strong><span class="chip" id="code">${codeName(logo.brand.slug)}</span><span class="spacer"></span><button type="button" class="btn" id="copy">Copy name</button>`
+          : '<p class="hint">Select a logo to insert it, or drag it onto the canvas.</p>';
+        if (logo) $("copy").addEventListener("click", () => copy(codeName(logo.brand.slug)));
+      }
+
+      function select(id) {
+        state.selected = id;
+        grid.querySelectorAll(".cell").forEach((c) => c.setAttribute("aria-selected", String(c.dataset.id === id)));
+        renderDetail();
+        loadSvg(logoById(id)).catch(() => {});
+      }
+
+      /** The file at the chosen height (the width follows), named like `GitHub / Icon`. */
+      async function payload(id) {
+        const logo = logoById(id);
+        const svg = await loadSvg(logo);
+        const width = Math.round((state.size * logo.width * 100) / logo.height) / 100;
+        return {
+          svg: svg.replace(/^<svg([^>]*?)\swidth="[^"]*"\sheight="[^"]*"/, `<svg$1 width="${width}" height="${state.size}"`),
+          name: `${logo.brand.name} / ${LABEL[logo.type]}`,
+        };
+      }
+
+      const send = (msg) => parent.postMessage({ pluginMessage: msg }, "*");
+      const failed = () => send({ type: "notify", text: "Couldn’t load the logo. Check your connection.", error: true });
+      async function insert(id) {
+        try {
+          send({ type: "insert", ...(await payload(id)) });
+        } catch {
+          failed();
+        }
+      }
+
+      /** The plugin iframe has no Clipboard API permission: copy through a hidden field. */
+      function copy(text) {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+          ok = false;
+        }
+        field.remove();
+        send({ type: "notify", text: ok ? `Copied ${text}` : "Couldn’t copy the name.", error: !ok });
+      }
+
+      grid.addEventListener("click", (e) => {
+        const b = e.target.closest(".cell");
+        if (b) select(b.dataset.id);
+      });
+      grid.addEventListener("dblclick", (e) => {
+        const b = e.target.closest(".cell");
+        if (b) insert(b.dataset.id);
+      });
+      grid.addEventListener("keydown", (e) => {
+        const b = e.target.closest(".cell");
+        if (!b) return;
+        const cells = [...grid.querySelectorAll(".cell")];
+        const i = cells.indexOf(b);
+        const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key];
+        if (step) {
+          e.preventDefault();
+          const next = cells[Math.min(cells.length - 1, Math.max(0, i + step))];
+          next.focus();
+          select(next.dataset.id);
+        } else if (e.key === "Enter" && state.selected === b.dataset.id) {
+          e.preventDefault();
+          insert(b.dataset.id);
+        }
+      });
+      // Start loading the file as the drag starts, so it is ready when the logo is dropped.
+      grid.addEventListener("dragstart", (e) => {
+        const b = e.target.closest(".cell");
+        if (b) loadSvg(logoById(b.dataset.id)).catch(() => {});
+      });
+      grid.addEventListener("dragend", async (e) => {
+        const b = e.target.closest(".cell");
+        if (!b || e.view.length === 0) return;
+        const { clientX, clientY } = e;
+        try {
+          parent.postMessage({ pluginDrop: { clientX, clientY, items: [], dropMetadata: await payload(b.dataset.id) } }, "*");
+        } catch {
+          failed();
+        }
+      });
+      $("insert").addEventListener("click", () => state.selected && insert(state.selected));
+
+      $("q").addEventListener("input", (e) => {
+        state.query = e.target.value;
+        state.shown = PAGE;
+        render();
+        grid.scrollTop = 0;
+      });
+      document.querySelectorAll(".seg button").forEach((b) =>
+        b.addEventListener("click", () => {
+          state.type = b.dataset.type;
+          document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          state.shown = PAGE;
+          render();
+          grid.scrollTop = 0;
+        }),
+      );
+      $("size").addEventListener("change", (e) => (state.size = Number(e.target.value)));
+
+      // Figma switches the theme class while the plugin is open: swap the Dark copies of wordmarks with it.
+      new MutationObserver(() => state.logos.length && render()).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+      function showError() {
+        grid.innerHTML = '<div class="state">Couldn’t load the logos. Check your connection.<br /><br /><button type="button" class="btn" id="retry">Try again</button></div>';
+        $("retry").addEventListener("click", start);
+      }
+
+      async function start() {
+        grid.innerHTML = '<p class="state">Loading logos…</p>';
+        try {
+          state.brands = await getJson("/data/logos.json");
+          // Every logo: all icons, then all wordmarks, each in the site's browse order.
+          state.logos = TYPES.flatMap((type) =>
+            state.brands
+              .filter((brand) => brand[type])
+              .map((brand) => {
+                const [width, height, ink] = brand[type];
+                return { id: `${brand.slug}:${type}`, brand, type, width, height, ink: ink === 1, darkText: ink === 2 };
+              }),
+          );
+          const total = fmt(state.brands.length);
+          $("total").textContent = total;
+          $("q").placeholder = `Search ${total} brands`;
+          render();
+        } catch {
+          showError();
+        }
+      }
+      start();
+    </script>
+  </body>
+</html>

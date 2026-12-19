@@ -146,7 +146,7 @@ and honours removal requests.
 - **Phase 0 — coming soon (released 0.0.0, Dec 6, 2026):** one page at `/` to get the domain indexed early.
 - **Full release:** everything in section 5 except the plugin code, shipped as a re-released 0.0.0 with the
   `@liteds/logos*` packages at 0.0.0. Build stages are tracked in [docs/LITE-LOGOS.md](docs/LITE-LOGOS.md).
-- **Later:** Figma plugin code, more logos in batches (target about 15,000).
+- **Later:** the Figma plugin's first publish (code in `figma-plugin/`), more logos in batches (target about 15,000).
 
 ## 9. Versioning
 

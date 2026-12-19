@@ -53,6 +53,8 @@ PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace o
 - **`browser.spec.ts`**: search, no results, type and category filters, details panel (sheet on phones), copy SVG,
   the "/" shortcut, Download all.
 - **`bundle.spec.ts`**: adds logos in Color and Mono and checks the ZIP's files.
+- **`figma-plugin.spec.ts`**: the Figma plugin panel (`figma-plugin/ui.html`): loads the list, type switch, select,
+  detail bar, Insert, Copy name, no results.
 - **`site.spec.ts`**: search finds logos, categories, pages and offers a request; header links; favicon follows the
   site theme; "Find a page" and the Lite ecosystem links in the sidebar and drawer; theme toggle.
 - **`layout.spec.ts`**: no route scrolls sideways at 1440, 1024, 768 or 375px (desktop project).

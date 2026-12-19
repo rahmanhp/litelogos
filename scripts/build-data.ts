@@ -2,7 +2,8 @@
  * Generates the static data the site serves and reads from logos/:
  *   public/svg/<type>/<slug>.svg   the logo files, for <img>, copy and download (same paths as the CDN)
  *   public/svg-dark/wordmark/<slug>.svg  wordmarks with near-black text, that text in white, shown in Dark only
- *   public/data/logos.json         [{ slug, name, category, types, mono }]  (Figma plugin)
+ *   public/data/logos.json         [{ slug, name, category, group?, types, mono, icon?, wordmark? }], featured brands
+ *                                  first, then A–Z; icon / wordmark are [width, height, ink] (Figma plugin)
  *   src/generated/brands.ts        a compact brand list for the site (name, category, types, mono, each logo's size and
  *                                  whether it is drawn in the text color on screen); the full manifest stays server-side
  *   src/generated/license.ts       packages/LICENSE, for bundle ZIPs built in the browser
@@ -10,6 +11,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { FEATURED } from "../src/lib/featured";
 
 const root = path.resolve(__dirname, "..");
 const TYPES = ["icon", "wordmark"] as const;
@@ -69,11 +71,6 @@ export function toDarkText(svg: string) {
 function main() {
   const dataDir = path.join(root, "public/data");
   fs.mkdirSync(dataDir, { recursive: true });
-  fs.writeFileSync(
-    path.join(dataDir, "logos.json"),
-    JSON.stringify(manifest.map(({ slug, name, category, types, mono }) => ({ slug, name, category, types, mono }))),
-  );
-
   // ink: 1 drawn in the text color, 2 has a Dark copy (white text), 0 shown as is.
   type Art = [width: number, height: number, ink: 0 | 1 | 2];
   const art: Record<string, Partial<Record<(typeof TYPES)[number], Art>>> = {};
@@ -96,6 +93,18 @@ function main() {
       (art[logo.slug] ??= {})[type] = [Number(box[1]), Number(box[2]), ink ? 1 : darkText ? 2 : 0];
     }
   }
+
+  // The Figma plugin's list: what its grid, search, detail bar and Dark view need, in the site's browse order.
+  const rank = new Map(FEATURED.map((slug, i) => [slug, i]));
+  const ordered = [...manifest].sort(
+    (a, b) => (rank.get(a.slug) ?? Infinity) - (rank.get(b.slug) ?? Infinity) || a.name.localeCompare(b.name, "en"),
+  );
+  fs.writeFileSync(
+    path.join(dataDir, "logos.json"),
+    JSON.stringify(
+      ordered.map(({ slug, name, category, group, types, mono }) => ({ slug, name, category, ...(group ? { group } : {}), types, mono, ...art[slug] })),
+    ),
+  );
 
   // Compact rows keep the client bundle small: [slug, name, category index, group, mono, icon, wordmark], where a
   // logo is [width, height, ink] or 0 when the brand has no logo of that type.

@@ -27,7 +27,7 @@ session; PRD.md holds the product requirements.
 - **Packages:** `@liteds/logos`, `-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular`; props `size`,
   `type`, `mono`, `title`; CDN through jsDelivr. Prereleases `0.0.0-next.N` (dist-tag `next`) from `dev`, then 0.0.0
   with the site.
-- **Figma plugin code:** a separate stage after the site.
+- **Figma plugin code:** built on `dev` (20 Dec 2026) from `Plugin / Design` in the Lite Logos Figma file: `figma-plugin/` (see its README); published after the full site is live.
 - **Content pages:** MDX at build time, static routes, one typed nav tree with a `ready` flag (ecosystem standard).
 - **Release:** the full site ships as a re-released 0.0.0 (Reset version in DEVELOPMENT.md).
 
