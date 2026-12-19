@@ -71,6 +71,7 @@ export const en = {
     breadcrumb: "Breadcrumb",
     onThisPage: "On this page",
     feedback: "Give feedback",
+    discussions: "Ask in Discussions",
     anchor: "Link to section",
     pager: { label: "Pages", prev: "Previous", next: "Next" },
     nav: "Docs",
@@ -274,17 +275,14 @@ export const en = {
     submit: "Open request on GitHub",
     submitHint: "Each request becomes a GitHub issue you can follow.",
     required: "Enter the brand name.",
-    issueTitle: (name: string) => `Logo request: ${name}`,
-    issueBody: (fields: { name: string; website: string; category: string; variants: string; guidelines: string; notes: string }) =>
-      [
-        `**Brand:** ${fields.name}`,
-        `**Website:** ${fields.website || "—"}`,
-        `**Category:** ${fields.category || "—"}`,
-        `**Variants:** ${fields.variants || "—"}`,
-        `**Brand guidelines:** ${fields.guidelines || "—"}`,
-        "",
-        fields.notes || "",
-      ].join("\n"),
+    /** Same title as the Request a logo form on Lite Feedback. */
+    issueTitle: (name: string) => `[Logo]: ${name}`,
+    /**
+     * The form's Notes field. GitHub fills in text fields from the URL but not dropdowns or checkboxes, so the
+     * category and variants picked here are written out at the top.
+     */
+    issueNotes: (fields: { category: string; variants: string; notes: string }) =>
+      [`Category: ${fields.category || "Not sure"}`, `Variants: ${fields.variants || "—"}`, ...(fields.notes ? ["", fields.notes] : [])].join("\n"),
   },
   packages: {
     title: "Packages & tools",

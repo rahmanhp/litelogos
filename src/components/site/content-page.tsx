@@ -103,8 +103,12 @@ export async function ContentPage({ entry, children }: { entry: NavEntry; childr
           <div className="wide:sticky wide:top-28 wide:flex wide:flex-col wide:gap-4">
             <PageNav items={headings} label={copy.docs.onThisPage} />
             <div className="hidden flex-col items-start gap-2 wide:flex">
-              <a href={SITE.feedback} target="_blank" rel="noopener" className="rounded-sm text-small text-link hover:underline">
+              <a href={SITE.feedback.issues} target="_blank" rel="noopener" className="rounded-sm text-small text-link hover:underline">
                 {copy.docs.feedback}
+                <span className="sr-only"> {copy.newTab}</span>
+              </a>
+              <a href={SITE.feedback.discussions} target="_blank" rel="noopener" className="rounded-sm text-small text-link hover:underline">
+                {copy.docs.discussions}
                 <span className="sr-only"> {copy.newTab}</span>
               </a>
             </div>

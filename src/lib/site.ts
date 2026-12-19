@@ -11,8 +11,16 @@ export const SITE = {
   releaseDate: "2026-12-19",
   /** "Support" link (PayPal.me, so no email address is published). */
   supportUrl: "https://paypal.me/rahmanhape",
-  /** Where "Give feedback", logo requests and removal requests go: the public feedback repo (the code repo is private). */
-  feedback: "https://github.com/rahmanhp/litefeedback/issues/new",
+  /**
+   * Lite Feedback, the public feedback repo for the whole ecosystem (the code repo is private). `issues` opens the
+   * form picker (bug, suggestion, requests); `discussions` is for questions, ideas and brand owners' requests;
+   * `logoRequest` is the Request a logo form (prefilled by `/request-a-logo`).
+   */
+  feedback: {
+    issues: "https://github.com/rahmanhp/litefeedback/issues/new/choose",
+    discussions: "https://github.com/rahmanhp/litefeedback/discussions",
+    logoRequest: "https://github.com/rahmanhp/litefeedback/issues/new?template=logo-request.yml",
+  },
   /** The Lite Logos plugin on Figma Community; `null` until it is published. */
   figmaPluginUrl: null as string | null,
   /** Every logo as Figma components (Type variant), on Figma Community; `null` until it is published. */

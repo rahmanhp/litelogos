@@ -15,10 +15,16 @@ import { SITE } from "@/lib/site";
 
 const copy = en.request;
 
-/** The GitHub "new issue" link on Lite Feedback, prefilled with the request. */
+/**
+ * The Request a logo form on Lite Feedback, prefilled with the request. Query keys are the form's field ids
+ * (`brand`, `website`, `guidelines`, `notes`); empty fields are left out so GitHub keeps their placeholders.
+ */
 export function requestUrl(fields: { name: string; website: string; category: string; variants: string; guidelines: string; notes: string }) {
-  const params = new URLSearchParams({ title: copy.issueTitle(fields.name), body: copy.issueBody(fields) });
-  return `${SITE.feedback}?${params.toString()}`;
+  const params = new URLSearchParams({ title: copy.issueTitle(fields.name), brand: fields.name });
+  if (fields.website) params.set("website", fields.website);
+  if (fields.guidelines) params.set("guidelines", fields.guidelines);
+  params.set("notes", copy.issueNotes(fields));
+  return `${SITE.feedback.logoRequest}&${params.toString()}`;
 }
 
 /**
