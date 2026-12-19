@@ -60,9 +60,11 @@ pages, packages), and win where they are more specific.
   browser at 1440, 1024, 768 and 375, Light and Dark. No page may scroll sideways at any width.
 - A new route gets an e2e test and its entry in `ROUTES`. Axe findings are fixed, not silenced; an entry in
   `KNOWN_ISSUES` needs Rahman's OK.
-- Actions minutes are limited (private repos): CI runs lint, typecheck, unit tests and build on `dev`, and e2e only on
-  `staging` (and on manual runs); `main` gets no run; docs-only pushes start none. So run the full e2e before pushing
-  `dev`, and bundle commits into one push. After a push, wait for CI to be green before reporting done.
+- Checks run in the sandbox, not in GitHub Actions (minutes are limited on private repos): CI (`ci.yml`) starts only
+  by hand, as a backup. So run the full suite above before every push to `dev` and before `release`, say what passed
+  when you push, and bundle commits into one push. After a push, wait for the Vercel preview to be Ready and check
+  the change there before reporting done. Actions still runs "Tag releases", "IndexNow", "Publish npm packages" and
+  Dependabot.
 - Dependabot opens monthly grouped updates on `dev`; test each in the sandbox, then squash-merge it.
 
 ## Design

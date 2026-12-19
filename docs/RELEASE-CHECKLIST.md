@@ -24,7 +24,7 @@ its part of this file to `docs/history/RELEASE-<version>.md` and remove it here.
 
 ## 0.0.0 again — full release (re-released 0.0.0)
 
-- [ ] C2–C5 done on `dev` (see [LITE-LOGOS.md](LITE-LOGOS.md)), CI green, Rahman reviewed the preview
+- [ ] C2–C5 done on `dev` (see [LITE-LOGOS.md](LITE-LOGOS.md)), every check passes in the cloud session, Rahman reviewed the preview
 - [ ] `@liteds/logos*` at 0.0.0 published after the deploy; Trusted Publishing on every package, token removed
 - [ ] CHANGELOG 0.0.0 rewritten by hand; Reset version (DEVELOPMENT.md), `retag` 0.0.0
 - [ ] Sitemap lists every ready page and brand page; IndexNow run green; Search Console sitemap resubmitted

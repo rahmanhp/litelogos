@@ -37,7 +37,8 @@ npm test
 npm run build && npm run test:e2e
 ```
 
-CI runs lint, typecheck, unit tests and build on `dev`, and everything including e2e on `staging` (see TESTING.md).
+Every check, e2e included, runs in the cloud session before each push; CI in GitHub Actions runs only by hand (see
+TESTING.md).
 
 ## Project Structure
 

@@ -47,10 +47,10 @@ the first 0.0.0 until that release.
 - A new flow or route gets an e2e test in `tests/e2e/` (and its path in `ROUTES` in `tests/e2e/helpers.ts` once that
   file exists). Accessibility issues found by axe are fixed, not silenced; a `KNOWN_ISSUES` entry in
   `tests/e2e/a11y.spec.ts` needs Rahman's OK and comes out once fixed.
-- After a push, wait for CI to be green before reporting the work as done.
-- Actions minutes are limited (private repos): CI runs e2e only on `staging`, so always run the full e2e suite in
-  the sandbox before pushing `dev`; bundle commits into one push when no preview is needed right away; docs-only
-  pushes start no CI.
+- After a push, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
+- Checks run only in the sandbox: CI (`ci.yml`) starts only by hand (a backup), so run every check above, the full
+  e2e suite included, before each push to `dev` and before `release`, and report what passed; bundle commits into
+  one push when no preview is needed right away.
 - Figma files: remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
   "__claude-temp (boleh dihapus)", deleted afterwards. Designs that are no longer valid move to the **Trash** page
   with an "(old)" suffix. Figma copy is always English.

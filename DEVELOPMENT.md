@@ -60,8 +60,8 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run logos:downloads` | The three Download all ZIPs and `manifest.json` in `public/downloads/`, cached in `.next/cache` by logo files and version; run by `prebuild` |
 | `npm run package:build` / `package:pack` | The `@liteds/logos*` packages |
 
-`src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. CI runs
-`logos:data` before lint and tests, caches `.next/cache` and hands the generated public files to the e2e job.
+`src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. The manual CI
+run (`ci.yml`) runs `logos:data` before lint and tests, caches `.next/cache` and hands the generated public files to the e2e job.
 
 ## Adding or changing logos
 

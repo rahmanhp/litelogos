@@ -1,20 +1,12 @@
 name: CI
 
-# Saves Actions minutes (the repo is private):
-# - dev pushes and pull requests run the check job only; the full e2e suite runs in the cloud session before every
-#   push to dev, and here on staging (every release passes through it) or by hand (workflow_dispatch).
-# - main gets no run: `npm run deploy` gives it the same content staging was just tested with.
-# - Changes to docs alone (Markdown, docs/) start no run.
+# Manual only (Actions → CI → Run workflow, or dispatched from a cloud session): lint, typecheck, unit tests, build
+# and the full e2e suite. Every check runs in the cloud session (sandbox) before each push to `dev` and before each
+# release, so pushes start no run here and save Actions minutes (the repo is private).
 on:
-  push:
-    branches: [dev, staging]
-    paths-ignore: ["**/*.md", "docs/**"]
-  pull_request:
-    branches: [dev]
-    paths-ignore: ["**/*.md", "docs/**"]
   workflow_dispatch:
 
-# A newer push to the same branch cancels the run still in progress.
+# A newer run on the same branch cancels the one still in progress.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -46,8 +38,7 @@ jobs:
           restore-keys: next-cache-
       - run: npm run build
       # Hands the production build and the generated public files to the e2e job so they are not built twice.
-      - if: github.ref == 'refs/heads/staging' || github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: |
@@ -63,7 +54,6 @@ jobs:
   e2e:
     name: End-to-end (Playwright)
     needs: check
-    if: github.ref == 'refs/heads/staging' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
