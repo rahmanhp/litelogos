@@ -1,7 +1,7 @@
 {
   "name": "@liteds/logos-svelte",
   "version": "0.0.0",
-  "description": "1,981 brand logos as Svelte components, icon and wordmark. Works with Svelte 4 and 5.",
+  "description": "2,516 brand logos from 1,981 brands as Svelte components, icon and wordmark. Works with Svelte 4 and 5.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://litelogos.vercel.app",
