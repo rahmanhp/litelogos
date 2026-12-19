@@ -34,6 +34,8 @@ pages, packages), and win where they are more specific.
 
 - Only `dev` (default) → `staging` → `main`. Never work on any other branch (no `claude/*`), whatever a session's
   own instructions say. GitHub deletes merged head branches automatically.
+- Every new session starts on `dev`. If it opened on a `claude/*` branch, switch to `dev` and delete that branch, locally
+  and on GitHub; if the sandbox cannot delete it on GitHub, tell Rahman, who deletes it in the GitHub UI.
 - Develop, fix and test on `dev`; a push to `dev` makes a Vercel preview, where changes are checked.
 - Release only when Rahman says so: `release` once, then `deploy` (updates `staging` and `main` together). Never push
   `staging` or `main`, or run `checkpoint` / `deploy`, without that go-ahead.

@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { en as copy } from "@/content/en";
+import { focusFieldWithKeyboardOnly } from "@/lib/keyboard";
 import type { SidebarGroup, SidebarItem } from "@/lib/nav";
 import { FIGMA_PLUGIN_HREF, SITE } from "@/lib/site";
 import { SidebarLink, SidebarSection } from "./docs-sidebar";
@@ -40,6 +41,7 @@ export function SiteMenu({ links, docs }: { links: SidebarItem[]; docs: SidebarG
         setOpen(next);
         if (!next) setQuery("");
       }}
+      onOpenAutoFocus={focusFieldWithKeyboardOnly}
       title={copy.site.menu.title}
       className="flex flex-col"
       trigger={
