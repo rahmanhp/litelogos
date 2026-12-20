@@ -19,7 +19,8 @@ The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
 
 ### Fixed
 
-- Logo placeholders need no JavaScript per logo, so pages with thousands of logos, like `/logos`, load lighter.
+- Logo placeholders stay still instead of pulsing and need no JavaScript per logo, so pages with thousands of
+  logos, like `/logos`, load lighter.
 - Inline code in the docs wraps on small screens instead of running off the page.
 
 ## [0.0.1] — 2026-12-19

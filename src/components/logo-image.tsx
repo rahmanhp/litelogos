@@ -7,10 +7,11 @@ import { svgDarkPath, svgPath, widthFor, type Logo } from "@/lib/logos";
  * file as an <img>, so ids never clash and the browser can lazy-load them. Mono logos, and one-color black or white
  * logos ("ink"), are drawn through a mask in the text color, so they show in Light and Dark. Wordmarks with black
  * lettering beside a colored mark (Slack) switch to a copy with white lettering in Dark. Until an <img> has loaded, its
- * box shows a skeleton (`data-loading`), so the grid keeps its shape while logos come in. One document-wide listener
- * (`LOGO_LOADING_SCRIPT`) drops it, so a page of thousands of logos adds no JavaScript per logo.
+ * box shows a still skeleton (`data-loading`), so the grid keeps its shape while logos come in. It doesn't pulse:
+ * thousands of animated boxes cost style work. One document-wide listener (`LOGO_LOADING_SCRIPT`) drops it, so a page
+ * of thousands of logos adds no JavaScript per logo.
  */
-const SKELETON = "data-loading:animate-pulse data-loading:rounded-sm data-loading:bg-muted";
+const SKELETON = "data-loading:rounded-sm data-loading:bg-muted";
 
 /**
  * Runs inline in <head>, before any logo is parsed: `load` and `error` don't bubble, so a capturing listener on the
