@@ -33,7 +33,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: copy.meta.ogTitle, description: copy.meta.ogDescription },
   // One SVG favicon; FAVICON_SCRIPT points it at the mark for the site's theme (picked, or the system's).
-  icons: { icon: [{ url: "/favicon-light.svg", type: "image/svg+xml" }] },
+  // `apple` is the home screen and Safari icon (iOS takes no SVG icon); `public/favicon.ico` is for older browsers.
+  icons: {
+    icon: [{ url: "/favicon-light.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };

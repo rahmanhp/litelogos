@@ -46,6 +46,21 @@ test.describe("site shell", () => {
     await expect.poll(() => activeIcon(page)).toEqual(["/favicon-dark.svg"]);
   });
 
+  test("browsers without SVG icons get the PNG icons and favicon.ico", async ({ page, request }) => {
+    await openPage(page, "/");
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", "/apple-touch-icon.png");
+    const manifest = await (await request.get("/manifest.webmanifest")).json();
+    expect(manifest.icons.map((icon: { src: string }) => icon.src)).toEqual([
+      "/favicon-light.svg",
+      "/icon-192.png",
+      "/icon-512.png",
+      "/icon-maskable-512.png",
+    ]);
+    for (const path of ["/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]) {
+      expect((await request.get(path)).ok(), path).toBe(true);
+    }
+  });
+
   test("the sidebar finds a page and ends with the Lite ecosystem", async ({ page, isMobile }) => {
     await openPage(page, "/docs");
     let scope = page.getByRole("navigation", { name: "Docs" });
