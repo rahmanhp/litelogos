@@ -73,7 +73,9 @@ export function InstallCommand({ variants, label, names, copyLabel, copiedLabel,
     <Tabs value={manager} onValueChange={(value) => setPackageManager(value as PackageManager)} asChild>
       <figure data-slot="install-command" className={cn("relative w-full overflow-hidden rounded-md border border-line bg-surface", className)}>
         <figcaption className="flex h-10 items-center justify-between gap-2 border-b border-line pr-3">
-          <TabsList aria-label={label} className="w-auto border-b-0 px-1">
+          {/* The four short tabs always fit, so the list does not scroll: the selected tab's underline sits 1px over the
+              header's border, which made a scrolling list show both scrollbars on Windows. */}
+          <TabsList aria-label={label} className="w-auto overflow-visible border-b-0 px-1">
             {PACKAGE_MANAGERS.map((pm) => (
               <TabsTrigger key={pm} value={pm} className="text-caption">
                 {names[pm]}
