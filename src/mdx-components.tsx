@@ -13,6 +13,7 @@ import { RequestForm } from "@/components/pages/request-form";
 import { SourcesTable } from "@/components/pages/sources-table";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
+import { codeHref } from "@/lib/code-links";
 import { headingId, textOf } from "@/lib/docs";
 
 /** A link that leaves the site opens in a new tab and says so to screen readers. */
@@ -31,6 +32,28 @@ function A({ href = "", children, className, ...props }: ComponentProps<"a">) {
       {children}
     </NextLink>
   );
+}
+
+/**
+ * Inline code. It wraps instead of widening the page or a table on small screens: it may break before a dot or after a
+ * slash (`Widget.Material3.Button`, `@liteds/icons-react`), and anywhere when a part is still too long. A package or
+ * export name links to its docs page (`codeHref`), except on that page itself (`currentHref`).
+ */
+export function InlineCode({ className, children, currentHref, ...props }: ComponentProps<"code"> & { currentHref?: string }) {
+  const href = !className && typeof children === "string" ? codeHref(children, currentHref) : null;
+  const code = (
+    <code
+      className={cn(
+        "rounded-sm bg-muted box-decoration-clone px-1 py-0.5 font-mono text-code wrap-anywhere",
+        href ? "text-link" : "text-fg",
+        className,
+      )}
+      {...props}
+    >
+      {typeof children === "string" ? withBreaks(children) : children}
+    </code>
+  );
+  return href ? <A href={href}>{code}</A> : code;
 }
 
 /** Inline code text with a line-break chance (`<wbr>`) before each dot and after each slash. */
@@ -77,13 +100,7 @@ const components: MDXComponents = {
   ),
   a: A,
   strong: ({ className, ...props }) => <strong className={cn("font-semibold text-fg", className)} {...props} />,
-  // Inline code wraps instead of widening the page or a table on small screens: it may break before a dot or after a
-  // slash (`Widget.Material3.Button`, `@liteds/icons-react`), and anywhere when a part is still too long.
-  code: ({ className, children, ...props }) => (
-    <code className={cn("rounded-sm bg-muted box-decoration-clone px-1 py-0.5 font-mono text-code wrap-anywhere text-fg", className)} {...props}>
-      {typeof children === "string" ? withBreaks(children) : children}
-    </code>
-  ),
+  code: (props) => <InlineCode {...props} />,
   pre: DocCode,
   table: ({ className, ...props }) => (
     // Focusable so keyboard users can scroll a wide table sideways on small screens.

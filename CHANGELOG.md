@@ -11,6 +11,7 @@ The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
 
 - Install commands in the docs come in tabs for npm, pnpm, yarn and bun, and remember the one you pick.
 - Every docs page has Give feedback, which opens the Lite Feedback forms, and Ask in Discussions beside it.
+- Package names and the logo data in the docs link to the page that explains them.
 
 ### Changed
 
@@ -22,6 +23,8 @@ The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
 - Logo placeholders stay still instead of pulsing and need no JavaScript per logo, so pages with thousands of
   logos, like `/logos`, load lighter.
 - Inline code in the docs wraps on small screens instead of running off the page.
+- The npm, pnpm, yarn and bun tabs no longer show scrollbars on Windows.
+- Safari on iPhone and iPad, home screens and older browsers show the Lite Logos icon instead of an old or blank one.
 
 ## [0.0.1] — 2026-12-19
 

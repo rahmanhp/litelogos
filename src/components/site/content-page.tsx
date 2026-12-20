@@ -10,12 +10,13 @@ import {
 import { PageNav } from "@liteds/react/page-nav";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { CONTENT } from "@/content";
 import { en as copy } from "@/content/en";
 import { getHeadings } from "@/lib/docs";
 import { type NavEntry, getPager } from "@/lib/nav";
 import { SITE } from "@/lib/site";
+import { InlineCode } from "@/mdx-components";
 
 /** Figma docs Pager: a `line` card per direction with a caption and the page name in `link`. */
 function PagerLink({ entry, direction, alone }: { entry: NavEntry; direction: "prev" | "next"; alone: boolean }) {
@@ -86,7 +87,8 @@ export async function ContentPage({ entry, children }: { entry: NavEntry; childr
         </header>
 
         <div className="mt-12">
-          <Content />
+          {/* Inline code links to its docs page, but never to the page it is on. */}
+          <Content components={{ code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} /> }} />
           {children}
         </div>
 
