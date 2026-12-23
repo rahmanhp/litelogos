@@ -5,7 +5,7 @@
 Lite Logos is a free library of brand logos as clean SVGs — 2,516 logos of 1,981 brands in 23 categories — with a
 website to browse, copy and download them, npm packages for seven frameworks, a Figma plugin and a Figma Community
 file. It is part of the Lite ecosystem with Lite (Lite Design System) and Lite Icons: same author, same quality bar,
-same tooling, built on Lite tokens and components. Closed source, single author (Rahman HP).
+same tooling, built on Lite tokens and components. Public repo, not open source, single author (Rahman HP).
 
 Benchmark: https://logos.lndev.me (search, category filter, copy/download SVG). Lite Logos differs by curation and
 consistency: every logo is cleaned the same way, named the way the brand writes its name, and ships the same in
@@ -104,12 +104,12 @@ and honours removal requests.
   color, SVG), Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro and Angular), Brands
   (Categories, Request a logo, Trademarks), More (Accessibility, FAQ, Changelog); Changelog at `/changelog`.
 - **Request a logo:** a form (name, category, website, variants, guidelines, notes) that opens a prefilled issue in
-  `rahmanhp/litefeedback`. Built in the browser; no server, no database.
+  `rahmanhp/litelogos`. Built in the browser; no server, no database.
 - **Trademarks:** every logo is a trademark of its owner, provided for identification only, no endorsement implied;
-  check the brand's guidelines before use; how owners ask for a removal (through `litefeedback`). Removed brands are
+  check the brand's guidelines before use; how owners ask for a removal (through the repo's Issues). Removed brands are
   left out at build time. A short trademark note sits in the footer of every page.
 - License (`/license`, like logos.lndev.me): no credit required; the logos are their owners' trademarks and Lite
-  Logos grants no rights to them; sources and their licenses; the site code stays closed source. Terms of use,
+  Logos grants no rights to them; sources and their licenses; the packages may not be resold; the site code is public to read only. Terms of use,
   Privacy & cookies.
 
 ### 5.8 Site chrome

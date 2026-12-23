@@ -50,8 +50,8 @@ test.describe("request a logo", () => {
     await context.route("https://github.com/**", (route) => route.fulfill({ status: 200, body: "ok" }));
     const [popup] = await Promise.all([context.waitForEvent("page"), page.getByRole("button", { name: /Open request on GitHub/ }).click()]);
     const url = new URL(popup.url());
-    // The Request a logo form on Lite Feedback, its fields filled in by id.
-    expect(url.origin + url.pathname).toBe("https://github.com/rahmanhp/litefeedback/issues/new");
+    // The Request a logo form on GitHub, its fields filled in by id.
+    expect(url.origin + url.pathname).toBe("https://github.com/rahmanhp/litelogos/issues/new");
     expect(url.searchParams.get("template")).toBe("logo-request.yml");
     expect(url.searchParams.get("title")).toBe("[Logo]: Raycast");
     expect(url.searchParams.get("brand")).toBe("Raycast");

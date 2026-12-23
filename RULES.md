@@ -15,8 +15,13 @@ pages, packages), and win where they are more specific.
 
 ## Repos and privacy
 
-- `lite`, `liteicons` and `litelogos` stay private forever; never link them from any site. Feedback (Discussions
-  and Issues for the whole ecosystem) goes to the public `rahmanhp/litefeedback`.
+- `lite`, `liteicons` and `litelogos` are public (Rahman's decision, 23 Dec 2026). Feedback goes to the Issues and
+  Discussions of the product's own repo; `rahmanhp/litefeedback` is retired and deleted once 0.0.2 is live.
+- Public is not open source: anyone may use the products in personal and commercial work, nobody may resell them, and
+  the site code is there to read only. Each repo's `LICENSE` says so; keep the license pages, READMEs and packages in
+  line with it, and never put a package under MIT or another open-source license.
+- Everything pushed is public at once, on every branch: no secrets, personal data or private notes in files, commit
+  messages, issues or Actions logs. Workflows never use `pull_request_target` or give secrets to pull requests.
 - Rahman's email and other personal details never go to an outside service. Secrets are never asked for or pasted
   in chat; they are saved in the service's own settings.
 - In a session on one repo, the other two are references only unless Rahman says otherwise.
@@ -63,7 +68,7 @@ pages, packages), and win where they are more specific.
   `KNOWN_ISSUES` needs Rahman's OK.
 - E2e runs in GitHub Actions (`ci.yml`), not in the sandbox, to save tokens: a push to `dev` runs the smoke set (tests
   tagged `@smoke`), a push to `staging` runs the full suite. Tag a test `@smoke` only when it guards a main flow:
-  Actions minutes are limited on private repos, so bundle commits into one push. After a push, wait for a green CI
+  keep the smoke set small and bundle commits into one push. After a push, wait for a green CI
   run and a Ready Vercel preview, and check the change there before reporting done.
 - When Actions can't run (billing or quota; expected until 1 Jan 2027), run `npm run test:e2e:smoke` in the sandbox
   before a push to `dev` and `npm run test:e2e` before `checkpoint`, and say so.

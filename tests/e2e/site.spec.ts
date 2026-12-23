@@ -105,11 +105,11 @@ test.describe("site shell", () => {
     await expect(scope.getByText("No pages match.")).toBeVisible();
   });
 
-  test("a docs page links to Give feedback and Discussions on Lite Feedback", async ({ page, isMobile }) => {
+  test("a docs page links to Give feedback and Discussions on GitHub", async ({ page, isMobile }) => {
     test.skip(isMobile, "the links sit beside On this page above 1024px");
     await openPage(page, "/docs");
-    await expect(page.getByRole("link", { name: /^Give feedback/ })).toHaveAttribute("href", "https://github.com/rahmanhp/litefeedback/issues/new/choose");
-    await expect(page.getByRole("link", { name: /^Ask in Discussions/ })).toHaveAttribute("href", "https://github.com/rahmanhp/litefeedback/discussions");
+    await expect(page.getByRole("link", { name: /^Give feedback/ })).toHaveAttribute("href", "https://github.com/rahmanhp/litelogos/issues/new/choose");
+    await expect(page.getByRole("link", { name: /^Ask in Discussions/ })).toHaveAttribute("href", "https://github.com/rahmanhp/litelogos/discussions");
   });
 
   test("the theme toggle saves the choice", { tag: "@smoke" }, async ({ page }) => {

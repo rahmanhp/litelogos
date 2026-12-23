@@ -4,7 +4,7 @@ Lite Logos is a free library of brand logos as clean SVGs — 2,516 logos of 1,9
 **Icon** or a **Wordmark** in the brand's own colors — with a website to browse, copy and download them, npm packages
 for seven frameworks, a Figma plugin and a Figma Community file. Part of the Lite ecosystem with Lite (Lite Design
 System, `rahmanhp/lite`) and Lite Icons (`rahmanhp/liteicons`): same author, same tooling and standards, built on
-Lite tokens and components. Closed source, single author (Rahman HP). Logos are trademarks of their owners: Lite
+Lite tokens and components. Public repo, not open source, single author (Rahman HP). Logos are trademarks of their owners: Lite
 Logos never claims or licenses them.
 
 Content pages across the ecosystem (docs, guides, legal, catalog pages) are built the same way, for speed: MDX
@@ -34,9 +34,9 @@ sitemap (pages not ready are never linked), and client JS only for interactive i
 - Lite Logos, a free brand-logo library and its website (litelogos.vercel.app), npm packages, Figma plugin and
   Figma Community file. Repo: rahmanhp/litelogos (GitHub). Every new name uses the prefix `liteds` (npm
   `@liteds/*`, storage keys `liteds:`). Benchmark: https://logos.lndev.me.
-- Repos `rahmanhp/lite`, `rahmanhp/liteicons` and `rahmanhp/litelogos` stay private forever; only
-  `rahmanhp/litefeedback` is public (Discussions and Issues for the whole ecosystem). Never link to the private
-  repos from any site; feedback and logo requests always go to `litefeedback`.
+- Repos `rahmanhp/lite`, `rahmanhp/liteicons` and `rahmanhp/litelogos` are public to read, not open source (see
+  `LICENSE` and RULES.md). Feedback and logo requests go to the Issues and Discussions of this repo;
+  `rahmanhp/litefeedback` is retired.
 - Versions: Lite, Lite Icons and Lite Logos all start at 0.0.0, then each moves on its own. A major change in Lite
   means Lite Icons and Lite Logos adapt. Every major, minor or patch bump is discussed with Rahman first.
 - Design files: Lite Logos (website and docs, the working file) and Lite Logos (Community). The Figma file is the

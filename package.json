@@ -2,7 +2,7 @@
   "name": "lite-logos",
   "version": "0.0.2",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "logos:data": "tsx scripts/build-data.ts",
     "logos:downloads": "tsx scripts/build-downloads.ts",

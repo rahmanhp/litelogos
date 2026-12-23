@@ -3,7 +3,7 @@ name: CI
 # - Push to `dev`: lint, typecheck, unit tests, build and the smoke e2e set (tests tagged @smoke), in one job.
 # - Push to `staging`: the same checks and the full e2e suite. It must be green before `main` is updated.
 # - By hand (Actions → CI → Run workflow, or dispatched from a cloud session): the full suite on any branch.
-# Pushes that change only notes start no run, to save Actions minutes (the repo is private).
+# Pushes that change only notes start no run, to save Actions time.
 on:
   push:
     branches: [dev, staging]

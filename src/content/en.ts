@@ -275,7 +275,7 @@ export const en = {
     submit: "Open request on GitHub",
     submitHint: "Each request becomes a GitHub issue you can follow.",
     required: "Enter the brand name.",
-    /** Same title as the Request a logo form on Lite Feedback. */
+    /** Same title as the Request a logo form on GitHub. */
     issueTitle: (name: string) => `[Logo]: ${name}`,
     /**
      * The form's Notes field. GitHub fills in text fields from the URL but not dropdowns or checkboxes, so the

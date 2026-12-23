@@ -6,20 +6,25 @@ Copyright (c) 2026 Rahman HP (code only)
    (https://litelogos.vercel.app) does not own the logos and grants no rights to them. Including a
    logo here implies no affiliation with, or endorsement by, its owner. Use a logo only to refer to
    its brand, and follow that brand's own guidelines. Owners can ask for a logo to be removed at
-   https://github.com/rahmanhp/litefeedback.
+   https://github.com/rahmanhp/litelogos/issues.
 
 2. Sources. Logos marked "SVG Logos collection" in logos.json come from the SVG Logos collection
    under CC0 1.0. Logos marked "Lite Indonesian logo collection" were prepared by Lite Logos from each
    brand's published logo and carry no license from Lite Logos. Either way, CC0 or not, the
    trademark rights of the owner still apply.
 
-3. The code. The code in this package (the helpers and components that render the logos) may be
-   used, copied and modified free of charge in personal and commercial projects. No credit is
-   required.
+3. The code. The code in the @liteds/logos* packages (the helpers and components that render the logos) may be used,
+   copied and modified free of charge in personal and commercial projects. No credit is required.
 
-4. No warranty. THE PACKAGE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+4. No reselling. You may not sell, rent, license or sublicense the packages or their code, modified or not, on their own
+   or as a logo pack, logo library or similar product, or publish them as your own. Using them inside a larger work that
+   you sell (an app, a website, a client project) is allowed under section 3. This section covers the code and the
+   packages as a whole. It claims nothing over the logos themselves and does not limit rights you have in files that
+   are under CC0 1.0, or in an earlier version released under other terms.
+
+5. No warranty. THE PACKAGE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
    IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM,
    OUT OF OR IN CONNECTION WITH THE PACKAGE OR ITS USE, INCLUDING ANY USE OF A LOGO.
 
-This notice covers the npm packages only. The source code of the Lite Logos website is not covered
-by it and is not licensed for reuse.
+This notice covers the npm packages and the logo files. The rest of the Lite Logos repository (the website, the Figma
+plugin, the scripts and the documents) is public to read only and is not licensed for reuse.

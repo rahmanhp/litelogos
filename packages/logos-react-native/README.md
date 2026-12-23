@@ -35,3 +35,6 @@ depend on what your react-native-svg version supports.
 Every logo is a trademark of its owner. Lite Logos doesn't own the logos and grants no rights to them, and showing
 a logo implies no affiliation or endorsement. Use a logo only to refer to its brand and follow the brand's
 guidelines. See [LICENSE](./LICENSE) and the [Trademarks page](https://litelogos.vercel.app/trademarks).
+
+The packages are free to use in personal and commercial projects. They may not be sold or published as a logo library of
+your own.

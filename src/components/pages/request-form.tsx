@@ -16,7 +16,7 @@ import { SITE } from "@/lib/site";
 const copy = en.request;
 
 /**
- * The Request a logo form on Lite Feedback, prefilled with the request. Query keys are the form's field ids
+ * The Request a logo form on GitHub, prefilled with the request. Query keys are the form's field ids
  * (`brand`, `website`, `guidelines`, `notes`); empty fields are left out so GitHub keeps their placeholders.
  */
 export function requestUrl(fields: { name: string; website: string; category: string; variants: string; guidelines: string; notes: string }) {

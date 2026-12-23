@@ -4,7 +4,7 @@ name: Publish npm packages
 # Uses npm Trusted Publishing (OIDC): no token. Each package lists this repo and this workflow file
 # (publish-npm.yml) as its trusted publisher on npmjs.com (package → Settings → Trusted publishing).
 # A brand-new package can only get a trusted publisher once it exists on npm: see DEVELOPMENT.md for its first publish.
-# The repository is private, so npm publishes without a provenance statement.
+# The repository is public, so npm adds a provenance statement.
 on:
   workflow_dispatch:
     inputs:
@@ -12,6 +12,10 @@ on:
         description: "Dry run (build, test and pack, but don't publish)"
         type: boolean
         default: true
+      source:
+        description: "Tag or commit to publish from (empty: the branch the workflow runs on). Only for an older release, e.g. v0.0.1"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -26,6 +30,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.source || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -36,6 +42,16 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run package:build
+      # The license and the repository links of this branch, also on an older source (npm checks repository.url).
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .release-tools
+          sparse-checkout: |
+            /scripts/stamp-packages.js
+            /packages/LICENSE
+          sparse-checkout-cone-mode: false
+      - run: node .release-tools/scripts/stamp-packages.js . .release-tools/packages/LICENSE $PACKAGES
       # Publishes only what isn't on npm yet, so a run that stopped halfway can simply be run again.
       - name: List the packages to publish
         id: todo

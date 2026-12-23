@@ -5,6 +5,14 @@
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://litelogos.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/litelogos.git",
+    "directory": "packages/logos-angular"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/litelogos/issues"
+  },
   "keywords": [
     "logos",
     "brand-logos",

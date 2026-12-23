@@ -1,7 +1,7 @@
 # Development
 
-Lite Logos is a closed-source project with a single author, Rahman HP. The repository is private and every change
-comes from the author; outside contributions are not accepted. Every commit is authored by Rahman (`rahmanhp`).
+Lite Logos has a single author, Rahman HP. The repository is public to read, not open source (see
+[LICENSE](LICENSE)); nothing is merged without the author's review. Every commit is authored by Rahman (`rahmanhp`).
 Cloud sessions are the single source of truth: development, releases, deploys and tags run only in Claude Code
 cloud sessions. The logos themselves are trademarks of their owners and are not licensed by Lite Logos. Part of
 the Lite ecosystem: tooling and docs follow Lite (`rahmanhp/lite`); the logo pipeline and packages follow Lite Icons
@@ -185,8 +185,11 @@ type-check it and check tree-shaking.
   only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
   and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
   run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
-  brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
-  packages are published without provenance.
+  brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is
+  public, so npm adds a provenance statement and checks that `repository.url` in every `packages/*/package.json` is this
+  repo. The workflow stamps the license and those links after the build (`scripts/stamp-packages.js`).
+- To publish an older release, dispatch from `dev` with that release as the source (`-f 'inputs[source]=<tag or commit>'`),
+  always oldest first: each publish takes the `latest` dist-tag.
 - npm never accepts the same version twice: bump every `packages/*/package.json` before publishing again.
 
 ## Figma plugin (`figma-plugin/`)

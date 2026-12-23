@@ -68,4 +68,13 @@ docs/            # Plan and decisions, release checklist, SEO notes, archived no
 | [`docs/SEO.md`](./docs/SEO.md) | Metadata, structured data, sitemap, IndexNow, Search Console |
 | `CLAUDE.md`, `NOTES.md` | Working rules for Claude |
 
-© Rahman HP. Closed source; the site code and tooling are not licensed for reuse.
+## Feedback
+
+[Request a logo](https://litelogos.vercel.app/request-a-logo), or [open an issue](https://github.com/rahmanhp/litelogos/issues/new/choose)
+to report a bug, make a suggestion or ask for the removal of a logo you own. Questions and ideas go to [Discussions](https://github.com/rahmanhp/litelogos/discussions).
+
+## License
+
+Every logo is a trademark of its owner; Lite Logos grants no rights to it. The code of the npm packages is free to use
+in personal and commercial projects, and may not be resold. The website code is public to read, not to reuse. See
+[LICENSE](LICENSE), © Rahman HP, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -56,7 +56,7 @@ PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace o
 
 - **`pages.spec.ts`**: every route in `ROUTES` (`helpers.ts`) has one H1, a description and the canonical URL; 404
   for unknown pages and brands; the brand page (types, downloads, usage tabs); Request a logo (required name, the
-  prefilled `litefeedback` issue); Packages (names, Figma library, ZIPs); sitemap with every brand page, robots,
+  prefilled GitHub issue); Packages (names, Figma library, ZIPs); sitemap with every brand page, robots,
   IndexNow key; the version chip.
 - **`browser.spec.ts`**: search, no results, type and category filters, details panel (sheet on phones), copy SVG,
   the "/" shortcut, Download all.

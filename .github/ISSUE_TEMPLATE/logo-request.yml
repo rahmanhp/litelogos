@@ -1,0 +1,73 @@
+name: Request a logo
+description: Ask for a brand logo to be added to Lite Logos.
+title: "[Logo]: "
+labels: ["logo request", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [search Lite Logos](https://litelogos.vercel.app) and [open requests](https://github.com/rahmanhp/litelogos/issues?q=is%3Aissue+label%3A%22logo+request%22) first. One brand per issue.
+  - type: input
+    id: brand
+    attributes:
+      label: Brand name
+      description: As the brand writes it.
+      placeholder: "GitHub"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - AI
+        - Browser
+        - Cloud
+        - Database
+        - Design
+        - Dev tools
+        - E-commerce
+        - Education
+        - Finance & Bank
+        - Framework
+        - Gaming
+        - Insurance
+        - Language
+        - Media
+        - Messaging
+        - OS
+        - Payments
+        - Productivity
+        - Public services
+        - Retail
+        - Social
+        - Telco
+        - Transport & logistics
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: "https://github.com"
+    validations:
+      required: true
+  - type: checkboxes
+    id: variants
+    attributes:
+      label: Variants
+      options:
+        - label: Icon (the mark on its own)
+        - label: Wordmark (the name, with or without the mark)
+  - type: input
+    id: guidelines
+    attributes:
+      label: Brand guidelines or press kit
+      description: A link to the brand's official logo files, if there is one.
+      placeholder: "https://brand.github.com"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else, like a recent rebrand or a version you need.

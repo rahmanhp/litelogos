@@ -12,8 +12,8 @@ session; PRD.md holds the product requirements.
   `@liteds/icons-react` for UI icons, Manrope and JetBrains Mono, Light and Dark. Inter, `lite-icons-react` and the
   local `globals.css` tokens of the coming-soon page go away.
 - **No database:** no Upstash, no `/stats`, nothing stored on a server. Request a logo is a form that opens a
-  prefilled issue in `rahmanhp/litefeedback` (the browser builds the URL); removal requests go through
-  `litefeedback` too. Bundle and theme live in
+  prefilled issue in `rahmanhp/litelogos` (the browser builds the URL); removal requests go through
+  its Issues too. Bundle and theme live in
   LocalStorage (`liteds:logos-bundle`, `liteds:theme`).
 - **Logos:** 1,981 brands, 2,516 logos, 23 categories, from the Lite Logos (Community) file. One style (the brand's
   colors); each logo is an Icon or a Wordmark. Sources: the SVG Logos collection (CC0 1.0) and the Lite Indonesian
@@ -40,7 +40,7 @@ session; PRD.md holds the product requirements.
 | C2 (Dec 17, 2026) | `logos/`: 2,516 SVGs (1,421 icons, 1,095 wordmarks) and `manifest.json` for 1,981 brands in 23 categories, extracted 1:1 from the Community file by `npm run logos:extract` (Figma MCP export, no token; snippets in `scripts/figma/`); `tests/unit/logos.test.ts` |
 | C3 packages (Dec 18, 2026) | Seven `@liteds/logos*` packages at `0.0.0-next.0` generated from `logos/` (`npm run package:build`): core data + `toSvg` + SVG files, React, Vue, React Native, Svelte, Astro, Angular; one export per brand with `type`, `size`, `mono`, `title`; `packages/LICENSE` (trademark notice, code free to use); `publish-npm.yml`; `tests/unit/package.test.ts` and `frameworks.test.ts`. Published Dec 18, 2026 (`next` and `latest` → `0.0.0-next.0`; npm staged publishing, approved by Rahman with 2FA); since then Trusted Publishing only, no token |
 | Logo fixes (Dec 17, 2026) | Icons of Antigravity, Meta AI and Million re-imported in the Community file from the CC0 sources (they were blank); the DJP Online icon mark redrawn from the official DJP vector; footer of the Figma Application pages says "Every logo is a trademark of its owner."; re-extracted (filter result names no longer carry the export page's ID) |
-| C4 site (Dec 18, 2026) | The full site on the Lite Icons shell, on `dev`: Home, `/logos` (filters, search, Color/Mono, grid/list, details panel and sheet, bundle, Download all, no results), 1,981 `/logos/<slug>` pages, `/docs` (15 MDX pages, one per package), `/packages`, Request a logo (form → prefilled `litefeedback` issue), Trademarks, License (sources table), Terms, Privacy, `/changelog`, search (logos, categories, pages, request), 404, sitemap with every brand. Data from `logos/` by `npm run logos:data` (`src/generated/`, `public/svg`, `public/data`). Unit, jsdom and e2e/axe tests rewritten |
+| C4 site (Dec 18, 2026) | The full site on the Lite Icons shell, on `dev`: Home, `/logos` (filters, search, Color/Mono, grid/list, details panel and sheet, bundle, Download all, no results), 1,981 `/logos/<slug>` pages, `/docs` (15 MDX pages, one per package), `/packages`, Request a logo (form → prefilled GitHub issue), Trademarks, License (sources table), Terms, Privacy, `/changelog`, search (logos, categories, pages, request), 404, sitemap with every brand. Data from `logos/` by `npm run logos:data` (`src/generated/`, `public/svg`, `public/data`). Unit, jsdom and e2e/axe tests rewritten |
 | C5 (Dec 18, 2026) | CHANGELOG 0.0.0 and `/changelog` written by hand; every check (lint, types, 72 unit, build, 210 e2e/axe on desktop and mobile); Dependabot PR #1 merged after a full test run |
 | Review fixes (Dec 18, 2026) | Favicon is the Lite mark and follows the site theme; "Find a page" in the menu drawer (like the Lite sidebar) and Lite ecosystem links in the docs sidebar and drawer; On this page marks only the current section (`@liteds/react` 0.0.0-next.3); wordmarks with black lettering get a white-lettering copy in Dark (`public/svg-dark`, 290 wordmarks, e.g. Slack); e2e checks every route for horizontal scroll at 1440, 1024, 768 and 375 |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
@@ -57,11 +57,11 @@ and Lite Logos and their release.
 
 - **License, like logos.lndev.me (the benchmark):** no license and no credit required for the logos. They stay
   trademarks of their owners; Lite Logos grants no rights to them and implies no affiliation or endorsement; check
-  each brand's guidelines before use. The site code and tooling stay closed source (© Rahman HP). `/license` and the
+  each brand's guidelines before use. The packages may not be resold; the site code and tooling are public to read only (© Rahman HP). `/license` and the
   footer say this; the footer line "Free to use with credit" in the Figma Application pages is now the trademark
   note.
-- **Requests and removals:** through `rahmanhp/litefeedback` (Discussions for logo requests; owners ask for a
-  removal there too) for now.
+- **Requests and removals:** through the Issues of `rahmanhp/litelogos` (the Request a logo form; owners ask for a
+  removal there too).
 
 ## Open
 
