@@ -70,7 +70,7 @@ pages, packages), and win where they are more specific.
   tagged `@smoke`), a push to `staging` runs the full suite. Tag a test `@smoke` only when it guards a main flow:
   keep the smoke set small and bundle commits into one push. After a push, wait for a green CI
   run and a Ready Vercel preview, and check the change there before reporting done.
-- When Actions can't run (billing or quota; expected until 1 Jan 2027), run `npm run test:e2e:smoke` in the sandbox
+- When Actions can't run (billing or quota), run `npm run test:e2e:smoke` in the sandbox
   before a push to `dev` and `npm run test:e2e` before `checkpoint`, and say so.
 - Dependabot opens monthly grouped updates on `dev`; run CI by hand on its branch, then squash-merge it once green.
 
