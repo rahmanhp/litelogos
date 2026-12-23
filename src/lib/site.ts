@@ -8,7 +8,7 @@ export const SITE = {
   lang: "en",
   version: "0.0.2",
   /** Date of the latest push to `main` (YYYY-MM-DD, Asia/Jakarta). Updated on every release; see DEVELOPMENT.md. */
-  releaseDate: "2026-12-23",
+  releaseDate: "2026-12-24",
   /** "Support" link (PayPal.me, so no email address is published). */
   supportUrl: "https://paypal.me/rahmanhape",
   /**

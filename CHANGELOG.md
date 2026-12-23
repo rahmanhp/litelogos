@@ -3,9 +3,9 @@
 All notable changes to Lite Logos. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
+The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
 
-## [0.0.2] — Unreleased
+## [0.0.2] — 2026-12-24
 
 ### Added
 
