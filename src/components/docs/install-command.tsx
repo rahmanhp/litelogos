@@ -77,7 +77,7 @@ export function InstallCommand({ variants, label, names, copyLabel, copiedLabel,
               header's border, which made a scrolling list show both scrollbars on Windows. */}
           <TabsList aria-label={label} className="w-auto overflow-visible border-b-0 px-1">
             {PACKAGE_MANAGERS.map((pm) => (
-              <TabsTrigger key={pm} value={pm} className="text-caption">
+              <TabsTrigger key={pm} value={pm} className="rounded-t-sm text-caption">
                 {names[pm]}
               </TabsTrigger>
             ))}
