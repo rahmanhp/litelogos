@@ -56,6 +56,8 @@ jobs:
           while read -r sha _ version; do
             if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then continue; fi
             if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then continue; fi
+            # Only releases that reached main: a run from dev must not tag a release still on staging.
+            if ! git merge-base --is-ancestor "$sha" origin/main; then continue; fi
             git tag -a "v$version" -m "chore(release): $version" "$sha"
             git push origin "v$version"
             echo "Tagged v$version at $sha"
