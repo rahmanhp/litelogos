@@ -24,7 +24,7 @@ export const SITE = {
   /** The Lite Logos plugin on Figma Community; `null` until it is published. */
   figmaPluginUrl: null as string | null,
   /** Every logo as Figma components (Type variant), on Figma Community; `null` until it is published. */
-  figmaFileUrl: null as string | null,
+  figmaFileUrl: "https://www.figma.com/community/file/1715973647923027196" as string | null,
   /** The other members of the Lite ecosystem. */
   ecosystem: {
     lite: "https://litedesignsystem.vercel.app",
