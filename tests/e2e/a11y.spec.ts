@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ROUTES, openPage, useTheme } from "./helpers";
+import { ROUTES, openPage, smokeTag, useTheme } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const PAGES = [...ROUTES, "/logos?logo=github:icon", "/logos?q=zzqqxx", "/logos?view=list&mono=1", "/not-a-page"];
@@ -13,7 +13,7 @@ for (const theme of ["light", "dark"] as const) {
     test.beforeEach(async ({ page }) => useTheme(page, theme));
 
     for (const url of PAGES) {
-      test(`${url} has no WCAG A/AA violations`, async ({ page }) => {
+      test(`${url} has no WCAG A/AA violations`, { tag: smokeTag(url) }, async ({ page }) => {
         // The browser renders all 2,516 tiles, which axe needs more than 30 s for on a CI runner.
         if (/^\/logos(\?|$)/.test(url)) test.slow();
         await openPage(page, url);

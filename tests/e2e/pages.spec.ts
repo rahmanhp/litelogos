@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { ROUTES, openPage } from "./helpers";
+import { ROUTES, openPage, smokeTag } from "./helpers";
 
 test.describe("every page", () => {
   for (const path of ROUTES) {
-    test(`${path} renders one h1, a description and a canonical URL`, async ({ page }) => {
+    test(`${path} renders one h1, a description and a canonical URL`, { tag: smokeTag(path) }, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
@@ -13,7 +13,7 @@ test.describe("every page", () => {
     });
   }
 
-  test("an unknown page or brand answers 404 with ways on", async ({ page }) => {
+  test("an unknown page or brand answers 404 with ways on", { tag: "@smoke" }, async ({ page }) => {
     expect((await page.goto("/logos/not-a-real-brand"))?.status()).toBe(404);
     const res = await page.goto("/not-a-page");
     expect(res?.status()).toBe(404);
@@ -38,7 +38,7 @@ test.describe("brand page", () => {
 });
 
 test.describe("request a logo", () => {
-  test("needs a name, then opens a prefilled GitHub issue", async ({ page, context }) => {
+  test("needs a name, then opens a prefilled GitHub issue", { tag: "@smoke" }, async ({ page, context }) => {
     await openPage(page, "/request-a-logo?name=Raycast");
     const name = page.getByRole("textbox", { name: /Brand name/ });
     await expect(name).toHaveValue("Raycast");
@@ -79,7 +79,7 @@ test.describe("packages", () => {
 });
 
 test.describe("SEO files", () => {
-  test("the sitemap lists the pages and every brand page", async ({ request }) => {
+  test("the sitemap lists the pages and every brand page", { tag: "@smoke" }, async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://litelogos.vercel.app/logos</loc>");
     expect(xml).toContain("<loc>https://litelogos.vercel.app/docs/react</loc>");

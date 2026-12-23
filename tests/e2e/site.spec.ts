@@ -8,7 +8,7 @@ const activeIcon = (page: import("@playwright/test").Page) =>
   ).then((hrefs) => [...new Set(hrefs)]);
 
 test.describe("site shell", () => {
-  test("search finds logos, categories, pages and offers a request", async ({ page }) => {
+  test("search finds logos, categories, pages and offers a request", { tag: "@smoke" }, async ({ page }) => {
     await openPage(page, "/");
     await page.getByRole("button", { name: "Search logos" }).first().click();
     const dialog = page.getByRole("dialog", { name: "Search" });
@@ -24,7 +24,7 @@ test.describe("site shell", () => {
     await expect(page).toHaveURL(/\/trademarks$/);
   });
 
-  test("the header leads to every section", async ({ page, isMobile }) => {
+  test("the header leads to every section", { tag: "@smoke" }, async ({ page, isMobile }) => {
     await openPage(page, "/");
     if (isMobile) {
       await page.getByRole("button", { name: "Open menu" }).click();
@@ -88,7 +88,7 @@ test.describe("site shell", () => {
     await expect(page.getByRole("link", { name: /^Ask in Discussions/ })).toHaveAttribute("href", "https://github.com/rahmanhp/litefeedback/discussions");
   });
 
-  test("the theme toggle saves the choice", async ({ page }) => {
+  test("the theme toggle saves the choice", { tag: "@smoke" }, async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await openPage(page, "/");
     await page.getByRole("button", { name: "Switch to dark theme" }).first().click();

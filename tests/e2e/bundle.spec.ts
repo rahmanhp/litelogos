@@ -4,7 +4,7 @@ import { unzipSync } from "fflate";
 import { openPage } from "./helpers";
 
 test.describe("bundle", () => {
-  test("adds logos in color or mono, then downloads one ZIP", async ({ page }) => {
+  test("adds logos in color or mono, then downloads one ZIP", { tag: "@smoke" }, async ({ page }) => {
     await openPage(page, "/logos?logo=github:icon");
     const add = page.getByRole("button", { name: "Add to bundle" }).first();
     await add.click();

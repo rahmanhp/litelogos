@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { openPage } from "./helpers";
 
 test.describe("logo browser", () => {
-  test("searches by name and keeps the view in the URL", async ({ page }) => {
+  test("searches by name and keeps the view in the URL", { tag: "@smoke" }, async ({ page }) => {
     await openPage(page, "/logos");
     await expect(page.getByRole("heading", { level: 1, name: "2,516 brand logos" })).toBeVisible();
     await expect(page.locator('[data-id="github:icon"]')).toBeAttached();
@@ -35,7 +35,7 @@ test.describe("logo browser", () => {
     await expect(page.getByText(/Social logos/).first()).toBeVisible();
   });
 
-  test("opens a logo's panel and closes it with Escape", async ({ page, isMobile }) => {
+  test("opens a logo's panel and closes it with Escape", { tag: "@smoke" }, async ({ page, isMobile }) => {
     test.skip(isMobile, "the panel is a bottom sheet on phones (covered below)");
     await openPage(page, "/logos?q=github");
     await page.locator('[data-id="github:icon"]').click();
@@ -50,7 +50,7 @@ test.describe("logo browser", () => {
     await expect(panel).toBeHidden();
   });
 
-  test("on phones the panel is a sheet", async ({ page, isMobile }) => {
+  test("on phones the panel is a sheet", { tag: "@smoke" }, async ({ page, isMobile }) => {
     test.skip(!isMobile, "phones only");
     await openPage(page, "/logos?logo=github:icon");
     const sheet = page.getByRole("dialog", { name: "GitHub" });
@@ -60,7 +60,7 @@ test.describe("logo browser", () => {
     await expect(page).toHaveURL(/\/logos$/);
   });
 
-  test("copies the SVG", async ({ page, context, isMobile }) => {
+  test("copies the SVG", { tag: "@smoke" }, async ({ page, context, isMobile }) => {
     test.skip(isMobile, "clipboard permissions are desktop-only in this setup");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openPage(page, "/logos?logo=github:icon&mono=1");

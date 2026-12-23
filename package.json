@@ -21,9 +21,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --grep @smoke",
     "prepare": "husky",
     "checkpoint": "git push origin dev && git checkout staging && git pull origin staging && git merge dev --no-edit && git push origin staging && git checkout dev",
-    "deploy": "npm run checkpoint && git checkout main && git pull origin main && git merge staging --no-edit && git push origin main && git checkout dev",
+    "deploy": "git fetch origin && git checkout main && git pull origin main && git merge origin/staging --no-edit && git push origin main && git checkout dev",
     "release": "commit-and-tag-version && git push origin dev",
     "plugin:build": "tsx scripts/build-plugin-ui.tsx"
   },
