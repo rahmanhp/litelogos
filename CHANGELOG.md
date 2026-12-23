@@ -24,8 +24,7 @@ The current version is **0.0.1**. The date is the push to `main` (Asia/Jakarta).
   logos, like `/logos`, load lighter.
 - Inline code in the docs wraps on small screens instead of running off the page.
 - The npm, pnpm, yarn and bun tabs no longer show scrollbars on Windows.
-- Tabs and the search field no longer draw a blue ring when focused; tabs show a light tint or thin gray outline
-  for the keyboard instead.
+- Tabs and the search field no longer draw a blue ring or a gray tint when clicked or focused.
 - Safari on iPhone and iPad, home screens and older browsers show the Lite Logos icon instead of an old or blank one.
 
 ## [0.0.1] — 2026-12-19
