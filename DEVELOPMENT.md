@@ -151,7 +151,7 @@ node deploy.js preview [target-version]
   `src/lib/site.ts` to the deploy day, then commit `chore(release): 0.0.0` by hand (`git commit --allow-empty` if
   nothing else changed) and run `deploy`. The "Tag releases" workflow tags it `v0.0.0`.
 - Git tags: cloud sessions can't push tags, so `release` creates none (`skip.tag` in `.versionrc.js`). After
-  `deploy` pushes `main`, `.github/workflows/tag.yml` tags every new `chore(release): X.Y.Z` commit as `vX.Y.Z`. To
+  `deploy` pushes `main`, `.github/workflows/tag.yml` tags every new `chore(release): X.Y.Z` commit as `vX.Y.Z`. It then gives every tag without one a GitHub Release, with that version's notes from the site's changelog (`scripts/release-notes.js`). To
   re-run it: `gh api -X POST repos/rahmanhp/litelogos/actions/workflows/tag.yml/dispatches -f ref=main`.
 - `checkpoint` merges `dev` into `staging` and pushes it: CI runs the full e2e suite there. Fix any error on `dev` and
   run `checkpoint` again. Once CI is green, Rahman reviews `staging`.
