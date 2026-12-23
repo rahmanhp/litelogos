@@ -2,14 +2,13 @@
  * Builds the Figma plugin panel, figma-plugin/ui.html, from figma-plugin/src/ui.html. Figma loads the panel as one
  * file with no network access to anything but litelogos.vercel.app, so the build inlines what the page needs from
  * Lite: the color and type tokens (@liteds/tokens, Dark when Figma is dark), Manrope (latin, as a data URL), the
- * Lite Logos logo (the site's) and the UI icons (@liteds/icons-react).
+ * UI icons (@liteds/icons-react).
  * Run: npm run plugin:build. A unit test fails when figma-plugin/ui.html is out of date.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ChevronDownStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
-import { SiteLogo } from "../src/components/site/site-logo";
 
 const root = path.resolve(__dirname, "..");
 const read = (p: string) => fs.readFileSync(path.join(root, p));
@@ -36,7 +35,6 @@ export function buildPluginUi() {
     .replace("<!-- @generated-note -->", `<!-- Generated from ${SOURCE} by scripts/build-plugin-ui.tsx. Do not edit by hand: run \`npm run plugin:build\`. -->`)
     .replace("/* @font */", font())
     .replace("/* @tokens */", tokens())
-    .replace("<!-- @logo -->", renderToStaticMarkup(<SiteLogo className="logo" />))
     .replace("<!-- @icon-search -->", renderToStaticMarkup(<MagnifyingStrokeIcon aria-hidden />))
     .replaceAll("<!-- @icon-chevron -->", renderToStaticMarkup(<ChevronDownStrokeIcon aria-hidden />));
   const left = out.match(/<!-- @[\w-]+ -->|\/\* @\w+ \*\//);

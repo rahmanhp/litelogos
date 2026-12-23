@@ -299,7 +299,7 @@
         cursor: pointer;
       }
       :focus-visible {
-        outline: 2px solid var(--color-primary);
+        outline: 2px solid var(--color-ring);
         outline-offset: 1px;
       }
       .fill-fg {
@@ -320,25 +320,32 @@
         white-space: nowrap;
       }
 
-      /* Title bar */
+      /* Header: plugin icon, name and what it holds (the same header as every Lite plugin) */
       header {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 12px 16px;
+        gap: 10px;
+        padding: 14px 16px;
         border-bottom: 1px solid var(--color-line);
       }
-      header .chip {
-        margin-left: auto;
-      }
       header svg {
-        display: block;
-        width: auto;
-        height: 20px;
+        flex: none;
+        width: 24px;
+        height: 24px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+      }
+      header p {
+        margin: 0;
+        color: var(--color-fg-muted);
       }
       .chip {
         padding: 2px 8px;
-        border-radius: 999px;
+        border-radius: 9999px;
         background: var(--color-muted);
         color: var(--color-fg-muted);
         font-weight: 500;
@@ -349,31 +356,34 @@
       .controls {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        padding: 12px 16px;
+        gap: 8px;
+        padding: 16px 16px 12px;
       }
-      .search {
+      .search,
+      .select {
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 0 10px;
+        padding: 0 12px;
         border: 1px solid var(--color-line);
         border-radius: 8px;
-        background: var(--color-surface);
+        background: var(--color-bg);
         color: var(--color-fg-muted);
       }
-      .search:focus-within {
-        border-color: var(--color-primary);
+      .search:focus-within,
+      .select:focus-within {
+        border-color: var(--color-ring);
       }
       .search svg {
         flex: none;
         width: 16px;
         height: 16px;
       }
-      .search input {
+      .search input,
+      .select select {
         flex: 1;
         min-width: 0;
-        height: 34px;
+        height: 36px;
         padding: 0;
         border: 0;
         background: transparent;
@@ -381,12 +391,22 @@
         font-size: 14px;
         line-height: 20px;
         outline: none;
+        appearance: none;
       }
       .search input::placeholder {
         color: var(--color-fg-subtle);
       }
       .search input::-webkit-search-cancel-button {
         display: none;
+      }
+      .select select {
+        cursor: pointer;
+      }
+      .select svg {
+        flex: none;
+        width: 12px;
+        height: 12px;
+        pointer-events: none;
       }
       .seg {
         display: flex;
@@ -397,12 +417,11 @@
       }
       .seg button {
         flex: 1;
-        padding: 5px 0;
-        border: 1px solid transparent;
+        padding: 6px 0;
+        border: 0;
         border-radius: 6px;
         background: transparent;
         color: var(--color-fg-muted);
-        font-weight: 500;
       }
       .seg button:hover {
         color: var(--color-fg);
@@ -410,29 +429,8 @@
       .seg button[aria-pressed="true"] {
         background: var(--color-bg);
         color: var(--color-fg);
-      }
-      .select {
-        position: relative;
-        display: flex;
-        align-items: center;
-      }
-      .select select {
-        width: 100%;
-        padding: 7px 28px 7px 10px;
-        border: 1px solid var(--color-line);
-        border-radius: 6px;
-        background: var(--color-bg);
         font-weight: 500;
-        appearance: none;
-        cursor: pointer;
-      }
-      .select svg {
-        position: absolute;
-        right: 10px;
-        width: 12px;
-        height: 12px;
-        color: var(--color-fg-muted);
-        pointer-events: none;
+        box-shadow: 0 1px 2px #0000000d;
       }
 
       /* Grid: 4 tiles of 77 × 78 per row */
@@ -445,7 +443,7 @@
         grid-auto-rows: 78px;
         gap: 6px;
         align-content: start;
-        padding: 4px 16px 16px;
+        padding: 4px 16px 12px;
       }
       .cell {
         display: flex;
@@ -494,31 +492,31 @@
         text-align: center;
       }
 
-      /* Buttons */
+      /* Buttons (the same as every Lite plugin) */
       .btn {
-        padding: 7px 10px;
+        padding: 7px 14px;
         border: 1px solid var(--color-line);
-        border-radius: 6px;
+        border-radius: 8px;
         background: var(--color-bg);
+        font-size: 14px;
+        line-height: 20px;
         font-weight: 500;
         white-space: nowrap;
       }
-      .btn:hover {
-        background: var(--color-muted);
+      .btn:hover:not(:disabled) {
+        background: var(--color-surface);
       }
       .btn-primary {
-        padding: 8px 14px;
-        border: 0;
+        border-color: var(--color-primary);
         background: var(--color-primary);
         color: var(--color-primary-fg);
-        font-weight: 600;
       }
-      .btn-primary:hover {
-        background: var(--color-primary-hover, var(--color-primary));
+      .btn-primary:hover:not(:disabled) {
+        border-color: var(--color-primary-hover);
+        background: var(--color-primary-hover);
       }
-      .btn-primary:disabled {
-        background: var(--color-muted);
-        color: var(--color-fg-subtle);
+      .btn:disabled {
+        opacity: 0.5;
         cursor: default;
       }
 
@@ -531,23 +529,35 @@
         border-top: 1px solid var(--color-line);
       }
       .detail {
-        min-height: 53px;
-        padding: 10px 16px;
+        min-height: 57px;
+        padding: 12px 16px;
       }
       .detail .hint {
         color: var(--color-fg-muted);
       }
       .detail strong {
         overflow: hidden;
-        font-size: 13px;
+        font-size: 14px;
         line-height: 20px;
-        font-weight: 600;
+        font-weight: 500;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
+      .detail strong {
+        flex: none;
+        max-width: 45%;
+      }
       .detail .chip {
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+      .detail .btn {
+        flex: none;
+        margin-left: auto;
+        padding: 5px 10px;
+        font-size: 12px;
+        line-height: 16px;
       }
       .spacer {
         flex: 1;
@@ -556,14 +566,23 @@
         padding: 12px 16px;
       }
       footer .select select {
+        flex: none;
         width: auto;
+        padding-right: 4px;
       }
     </style>
   </head>
   <body>
     <header>
-      <svg viewBox="0 0 106 24" role="img" aria-label="Lite Logos" class="logo"><rect width="24" height="24" rx="6" class="fill-fg"></rect><path d="M8.5 6V18L10.4236 16.1167V6H8.5Z" class="fill-bg"></path><path d="M15.5 18V16.1167H10.4236L8.5 18H15.5Z" class="fill-primary"></path><g class="fill-fg"><path d="M32 17.86V6.16H33.7V16.26H38.98V17.86H32Z"></path><path d="M40.2 7.65V6H41.89V7.65H40.2ZM40.2 17.86V9.09H41.89V17.86H40.2Z"></path><path d="M49.01 17.86C48.46 17.97 47.92 18.02 47.39 18C46.86 17.98 46.39 17.88 45.97 17.69C45.55 17.5 45.24 17.2 45.03 16.79C44.84 16.43 44.74 16.06 44.72 15.69C44.71 15.31 44.71 14.89 44.71 14.41V6.65H46.41V14.32C46.41 14.67 46.41 14.98 46.42 15.24C46.43 15.5 46.49 15.72 46.59 15.9C46.79 16.24 47.09 16.43 47.51 16.48C47.94 16.52 48.44 16.5 49.01 16.42V17.86ZM43.03 10.45V9.09H49.01V10.45H43.03Z"></path><path d="M54.01 18.1C53.14 18.1 52.37 17.91 51.71 17.53C51.06 17.15 50.55 16.61 50.18 15.93C49.82 15.24 49.64 14.44 49.64 13.54C49.64 12.58 49.81 11.75 50.17 11.05C50.53 10.35 51.04 9.8 51.68 9.42C52.32 9.04 53.08 8.84 53.93 8.84C54.82 8.84 55.58 9.05 56.21 9.47C56.84 9.88 57.3 10.47 57.61 11.23C57.92 11.99 58.05 12.9 57.98 13.95H56.29V13.33C56.28 12.31 56.08 11.57 55.7 11.08C55.33 10.59 54.76 10.34 53.99 10.34C53.14 10.34 52.51 10.61 52.08 11.15C51.65 11.69 51.44 12.46 51.44 13.47C51.44 14.43 51.65 15.18 52.08 15.71C52.51 16.24 53.12 16.5 53.93 16.5C54.46 16.5 54.92 16.38 55.3 16.14C55.69 15.9 55.99 15.56 56.21 15.11L57.87 15.63C57.53 16.42 57.01 17.03 56.32 17.46C55.63 17.89 54.86 18.1 54.01 18.1ZM50.89 13.95V12.63H57.14V13.95H50.89Z"></path><path d="M62.56 17.86V6.16H64.26V16.26H69.54V17.86H62.56Z"></path><path d="M74.4 18.1C73.52 18.1 72.76 17.91 72.12 17.51C71.48 17.11 70.98 16.57 70.63 15.88C70.28 15.18 70.11 14.37 70.11 13.46C70.11 12.54 70.29 11.74 70.65 11.05C71.01 10.35 71.51 9.81 72.15 9.43C72.79 9.04 73.54 8.84 74.4 8.84C75.28 8.84 76.04 9.04 76.68 9.44C77.32 9.84 77.82 10.38 78.17 11.07C78.52 11.76 78.7 12.56 78.7 13.46C78.7 14.38 78.52 15.18 78.16 15.88C77.81 16.57 77.31 17.12 76.67 17.52C76.03 17.91 75.27 18.1 74.4 18.1ZM74.4 16.5C75.24 16.5 75.86 16.22 76.27 15.66C76.69 15.09 76.9 14.35 76.9 13.46C76.9 12.54 76.69 11.82 76.27 11.27C75.85 10.72 75.23 10.44 74.4 10.44C73.83 10.44 73.37 10.57 73 10.83C72.63 11.08 72.36 11.44 72.18 11.9C72 12.35 71.91 12.86 71.91 13.46C71.91 14.38 72.12 15.12 72.54 15.67C72.96 16.22 73.58 16.5 74.4 16.5Z"></path><path d="M83.76 22C83.29 22 82.83 21.93 82.39 21.78C81.95 21.63 81.55 21.42 81.19 21.13C80.83 20.85 80.53 20.5 80.29 20.08L81.86 19.29C82.05 19.66 82.32 19.94 82.67 20.11C83.02 20.28 83.39 20.37 83.78 20.37C84.26 20.37 84.67 20.28 85.01 20.11C85.35 19.94 85.61 19.68 85.78 19.34C85.96 19 86.05 18.58 86.04 18.08V15.62H86.25V9.09H87.75V18.09C87.75 18.32 87.74 18.55 87.72 18.76C87.7 18.97 87.67 19.18 87.63 19.39C87.51 19.98 87.27 20.48 86.92 20.86C86.57 21.24 86.13 21.53 85.59 21.72C85.05 21.91 84.44 22 83.76 22ZM83.63 18.1C82.81 18.1 82.11 17.9 81.52 17.49C80.93 17.08 80.47 16.54 80.15 15.84C79.83 15.14 79.67 14.34 79.67 13.46C79.67 12.58 79.84 11.79 80.16 11.1C80.48 10.4 80.94 9.85 81.53 9.45C82.13 9.04 82.85 8.84 83.67 8.84C84.5 8.84 85.19 9.04 85.75 9.45C86.32 9.85 86.74 10.4 87.03 11.1C87.32 11.8 87.47 12.58 87.47 13.46C87.47 14.34 87.32 15.13 87.03 15.83C86.74 16.53 86.31 17.08 85.74 17.49C85.17 17.9 84.47 18.1 83.63 18.1ZM83.87 16.57C84.43 16.57 84.88 16.44 85.23 16.17C85.58 15.9 85.84 15.54 86 15.07C86.16 14.6 86.25 14.07 86.25 13.46C86.25 12.85 86.16 12.33 85.99 11.86C85.83 11.39 85.58 11.03 85.23 10.77C84.89 10.51 84.46 10.38 83.93 10.38C83.37 10.38 82.9 10.51 82.54 10.79C82.18 11.07 81.91 11.44 81.73 11.91C81.56 12.38 81.47 12.89 81.47 13.46C81.47 14.04 81.56 14.57 81.73 15.04C81.91 15.51 82.17 15.87 82.52 16.15C82.88 16.43 83.33 16.57 83.87 16.57Z"></path><path d="M93.5 18.1C92.62 18.1 91.86 17.91 91.22 17.51C90.58 17.11 90.08 16.57 89.73 15.88C89.38 15.18 89.21 14.37 89.21 13.46C89.21 12.54 89.39 11.74 89.75 11.05C90.11 10.35 90.61 9.81 91.25 9.43C91.89 9.04 92.64 8.84 93.5 8.84C94.38 8.84 95.14 9.04 95.78 9.44C96.42 9.84 96.92 10.38 97.27 11.07C97.62 11.76 97.8 12.56 97.8 13.46C97.8 14.38 97.62 15.18 97.26 15.88C96.91 16.57 96.41 17.12 95.77 17.52C95.13 17.91 94.37 18.1 93.5 18.1ZM93.5 16.5C94.34 16.5 94.97 16.22 95.38 15.66C95.8 15.09 96 14.35 96 13.46C96 12.54 95.79 11.82 95.37 11.27C94.95 10.72 94.33 10.44 93.5 10.44C92.93 10.44 92.47 10.57 92.1 10.83C91.73 11.08 91.46 11.44 91.28 11.9C91.1 12.35 91.01 12.86 91.01 13.46C91.01 14.38 91.23 15.12 91.65 15.67C92.07 16.22 92.68 16.5 93.5 16.5Z"></path><path d="M102.45 18.09C101.39 18.09 100.51 17.86 99.84 17.39C99.17 16.92 98.76 16.25 98.61 15.4L100.35 15.13C100.46 15.59 100.7 15.94 101.09 16.21C101.49 16.47 101.98 16.6 102.56 16.6C103.09 16.6 103.5 16.49 103.8 16.27C104.1 16.05 104.26 15.76 104.26 15.38C104.26 15.16 104.2 14.99 104.09 14.85C103.99 14.71 103.78 14.57 103.44 14.45C103.1 14.33 102.6 14.16 101.91 13.98C101.16 13.78 100.55 13.58 100.11 13.36C99.67 13.13 99.36 12.87 99.17 12.57C98.99 12.27 98.9 11.9 98.9 11.47C98.9 10.94 99.04 10.48 99.32 10.08C99.6 9.68 99.99 9.39 100.5 9.17C101.01 8.95 101.61 8.84 102.3 8.84C102.97 8.84 103.57 8.95 104.09 9.16C104.61 9.37 105.05 9.67 105.37 10.06C105.69 10.44 105.88 10.9 105.95 11.42L104.22 11.73C104.16 11.31 103.96 10.98 103.62 10.74C103.28 10.5 102.86 10.36 102.32 10.34C101.81 10.32 101.39 10.4 101.07 10.6C100.75 10.79 100.59 11.04 100.59 11.38C100.59 11.58 100.65 11.74 100.77 11.88C100.89 12.02 101.13 12.15 101.48 12.27C101.83 12.39 102.35 12.55 103.04 12.72C103.77 12.91 104.36 13.12 104.79 13.35C105.22 13.58 105.54 13.85 105.72 14.17C105.91 14.48 106 14.87 106 15.32C106 16.19 105.68 16.86 105.05 17.35C104.42 17.84 103.56 18.09 102.45 18.09Z"></path></g></svg>
-      <span class="chip" id="total">1,981</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="6" class="fill-fg" />
+        <path d="M8.5 6V18L10.4236 16.1167V6H8.5Z" class="fill-bg" />
+        <path d="M15.5 18V16.1167H10.4236L8.5 18H15.5Z" class="fill-primary" />
+      </svg>
+      <div>
+        <h1>Lite Logos</h1>
+        <p><span id="total">1,981</span> brands as Icons and Wordmarks</p>
+      </div>
     </header>
 
     <div class="controls">
