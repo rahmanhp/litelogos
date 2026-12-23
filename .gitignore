@@ -61,3 +61,6 @@ next-env.d.ts
 /public/data/
 /public/downloads/
 /src/generated/
+
+# Written by `next dev`
+AGENTS.md
