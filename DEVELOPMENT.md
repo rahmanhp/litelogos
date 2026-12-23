@@ -23,9 +23,9 @@ Vercel skips a preview build when the commits since the branch's last deployment
 `docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
 
 These are the only branches. Develop, fix and test only on `dev`; a push to `dev` only creates a Vercel preview,
-which is where changes get checked. `staging` and `main` are updated only by `deploy`, once Rahman confirms `dev`
-is bug-free and says to release. Fixes to a feature that has not reached production go into the pending release,
-not a separate patch version.
+which is where changes get checked. `staging` is
+updated only by `checkpoint` and `main` only by `deploy`, each after Rahman's go-ahead. Fixes to
+a feature that has not reached production go into the pending release, not a separate patch version.
 
 ## Setup
 
@@ -51,8 +51,9 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run typecheck` | Route types + `tsc --noEmit` |
 | `npm test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright end-to-end and accessibility tests (build first) |
+| `npm run test:e2e:smoke` | Only the tests tagged `@smoke`, as CI does on `dev` |
 | `npm run checkpoint` | Push `dev`, merge it into `staging`, push `staging` |
-| `npm run deploy` | `checkpoint`, then merge `staging` into `main` and push |
+| `npm run deploy` | After Rahman's OK on `staging`: merge `staging` into `main` and push |
 | `npm run release` | Bump the version (`commit-and-tag-version`) and push `dev` |
 
 | `npm run logos:extract` | Figma export → `logos/` (see below) |
@@ -61,8 +62,8 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run package:build` / `package:pack` | The `@liteds/logos*` packages |
 | `npm run plugin:build` | The Figma plugin panel, `figma-plugin/ui.html`, from `figma-plugin/src/ui.html` |
 
-`src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. The manual CI
-run (`ci.yml`) runs `logos:data` before lint and tests, caches `.next/cache` and hands the generated public files to the e2e job.
+`src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. CI
+(`ci.yml`) runs `logos:data` before lint and tests, caches `.next/cache` and hands the generated public files to the e2e job.
 
 ## Adding or changing logos
 
@@ -93,7 +94,7 @@ brand writes it ("GitHub"), the code name comes from the slug (`GithubLogo`, `gi
 
 ```bash
 npm run lint && npm run typecheck && npm test
-npm run build && npm run test:e2e
+npm run build && npx playwright test <file>   # only the e2e specs the change touches
 ```
 
 In the cloud sandbox, run e2e with the preinstalled browser:
@@ -117,9 +118,10 @@ Don't use `feat!` for changes that aren't breaking. The full site ships as a re-
 
 ## Release and deploy
 
-`release` and `deploy` are separate: `release` only bumps the version and commits `chore(release): x.y.z` on `dev`;
-`deploy` only syncs branches and ships to production. Run `release` once, then `deploy` on the same day, only after
-Rahman confirms `dev` is bug-free and says to release. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
+`release`, `checkpoint` and `deploy` are separate: `release` only bumps the version and commits
+`chore(release): X.Y.Z` on `dev`; `checkpoint` ships `dev` to `staging` for the full tests and Rahman's review;
+`deploy` ships `staging` to production. Run `release` once, only after Rahman confirms `dev` is bug-free and says to
+release, and `deploy` only after he approves `staging`, on the same day as `release`. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
 
 ```bash
 node deploy.js build
@@ -151,8 +153,10 @@ node deploy.js preview [target-version]
 - Git tags: cloud sessions can't push tags, so `release` creates none (`skip.tag` in `.versionrc.js`). After
   `deploy` pushes `main`, `.github/workflows/tag.yml` tags every new `chore(release): X.Y.Z` commit as `vX.Y.Z`. To
   re-run it: `gh api -X POST repos/rahmanhp/litelogos/actions/workflows/tag.yml/dispatches -f ref=main`.
-- `deploy` runs `checkpoint` (`dev` → `staging`), then merges `staging` into `main` with a merge commit and pushes
-  it; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
+- `checkpoint` merges `dev` into `staging` and pushes it: CI runs the full e2e suite there. Fix any error on `dev` and
+  run `checkpoint` again. Once CI is green, Rahman reviews `staging`.
+- `deploy` runs only after his OK: it merges the pushed `staging` into `main` with a merge commit and pushes it, so
+  only what was tested and reviewed ships; the push to `main` triggers Vercel. `main` content always equals `dev` right after a deploy. It then checks
   the Vercel CLI login and runs `vercel --yes`; that step is optional, because the push already deploys.
 
 ## npm packages (`packages/*`)
@@ -207,8 +211,8 @@ type-check it and check tree-shaking.
 from scratch for this dependency set. Keep `package-lock.json`, use `npm ci`, and add or update one package at a
 time (`npm install <pkg>@<version>`).
 
-**`deploy` fails at `git checkout main` or later.** `dev` and `staging` are already pushed and nothing needs
-cleaning up; re-run `deploy`.
+**`deploy` fails halfway.** `staging` is already pushed and nothing needs cleaning up; go back to `dev` and re-run
+`deploy`.
 
 **Version came out wrong.** `prebump.js` output always wins, so `--release-as` passed straight to
 `commit-and-tag-version` has no effect. Check `node deploy.js preview`, then pass the target with
@@ -236,6 +240,7 @@ moves the tag with its `retag` input:
 # rewrite the CHANGELOG 0.0.0 entry by hand, set releaseDate in src/lib/site.ts to the deploy day, commit, then:
 git commit --allow-empty -m "chore(release): 0.0.0"
 git push origin dev
+npm run checkpoint   # wait for green CI on staging and Rahman's OK, then:
 npm run deploy
 gh api -X POST repos/rahmanhp/litelogos/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
 ```

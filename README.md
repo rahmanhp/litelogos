@@ -37,8 +37,8 @@ npm test
 npm run build && npm run test:e2e
 ```
 
-Every check, e2e included, runs in the cloud session before each push; CI in GitHub Actions runs only by hand (see
-TESTING.md).
+CI in GitHub Actions runs these on every push to `dev` (e2e: the smoke set) and `staging` (the full suite); see
+TESTING.md.
 
 ## Project Structure
 

@@ -37,8 +37,9 @@ pages, packages), and win where they are more specific.
 - Every new session starts on `dev`. If it opened on a `claude/*` branch, switch to `dev` and delete that branch, locally
   and on GitHub; if the sandbox cannot delete it on GitHub, tell Rahman, who deletes it in the GitHub UI.
 - Develop, fix and test on `dev`; a push to `dev` makes a Vercel preview, where changes are checked.
-- Release only when Rahman says so: `release` once, then `deploy` (updates `staging` and `main` together). Never push
-  `staging` or `main`, or run `checkpoint` / `deploy`, without that go-ahead.
+- Release only when Rahman says so, in this order: `release` once; `checkpoint` (`dev` → `staging`), which starts the
+  full test suite; fix any error on `dev` and run `checkpoint` again until `staging` is green; Rahman reviews
+  `staging`; `deploy` (`staging` → `main`) only after his OK. Never push `staging` or `main` without these go-aheads.
 - Every version bump (major, minor, patch) is discussed with Rahman first. Fixes to work not yet in production go
   into the pending release.
 - `CHANGELOG.md` is written by hand, in user-facing language, before `release`.
@@ -55,17 +56,18 @@ pages, packages), and win where they are more specific.
 
 ## Checks and CI minutes
 
-- Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and the full
-  `npm run test:e2e` in the sandbox (`PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`), then a look in the
-  browser at 1440, 1024, 768 and 375, Light and Dark. No page may scroll sideways at any width.
+- Before a push to `dev`: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and only the e2e specs the
+  change touches (`npx playwright test <file>`, with `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`), then a
+  look in the browser at 1440, 1024, 768 and 375, Light and Dark. No page may scroll sideways at any width.
 - A new route gets an e2e test and its entry in `ROUTES`. Axe findings are fixed, not silenced; an entry in
   `KNOWN_ISSUES` needs Rahman's OK.
-- Checks run in the sandbox, not in GitHub Actions (minutes are limited on private repos): CI (`ci.yml`) starts only
-  by hand, as a backup. So run the full suite above before every push to `dev` and before `release`, say what passed
-  when you push, and bundle commits into one push. After a push, wait for the Vercel preview to be Ready and check
-  the change there before reporting done. Actions still runs "Tag releases", "IndexNow", "Publish npm packages" and
-  Dependabot.
-- Dependabot opens monthly grouped updates on `dev`; test each in the sandbox, then squash-merge it.
+- E2e runs in GitHub Actions (`ci.yml`), not in the sandbox, to save tokens: a push to `dev` runs the smoke set (tests
+  tagged `@smoke`), a push to `staging` runs the full suite. Tag a test `@smoke` only when it guards a main flow:
+  Actions minutes are limited on private repos, so bundle commits into one push. After a push, wait for a green CI
+  run and a Ready Vercel preview, and check the change there before reporting done.
+- When Actions can't run (billing or quota; expected until 1 Jan 2027), run `npm run test:e2e:smoke` in the sandbox
+  before a push to `dev` and `npm run test:e2e` before `checkpoint`, and say so.
+- Dependabot opens monthly grouped updates on `dev`; run CI by hand on its branch, then squash-merge it once green.
 
 ## Design
 

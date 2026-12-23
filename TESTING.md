@@ -7,10 +7,18 @@
 | Unit       | Vitest     | `npm test`          | Release tooling, SEO files, logo data, packages, site logic and components (jsdom) |
 | End-to-end | Playwright | `npm run test:e2e`  | Every route, the logo browser, bundle, search, SEO files, accessibility (desktop + mobile) |
 
-Checks run in the cloud session (sandbox), not in GitHub Actions: lint, typecheck, unit tests, build and the full
-Playwright suite run there before every push to `dev` and before every release. CI (`.github/workflows/ci.yml`)
-starts on no push or pull request; it stays as a backup that runs everything, e2e included, by hand (Actions → CI →
-Run workflow).
+E2e runs in GitHub Actions (`.github/workflows/ci.yml`), next to lint, typecheck, unit tests and build:
+
+| When | E2e tests |
+| ---- | --------- |
+| Push to `dev` | The smoke set, tests tagged `@smoke` (`npm run test:e2e:smoke`) |
+| Push to `staging` | The full suite; it must be green before `main` is updated |
+| By hand (Actions → CI → Run workflow) | The full suite, on any branch |
+
+Pushes that change only `*.md` files (except `CHANGELOG.md`) or `docs/` start no run. The smoke set covers one route
+per kind of page (`SMOKE_ROUTES` in `tests/e2e/helpers.ts`) and the main flows; keep it small. In the cloud session run
+only the specs a change touches. When Actions can't run (billing or quota), run the smoke set there before a push to
+`dev` and the full suite before `checkpoint`.
 
 ## Unit tests
 
