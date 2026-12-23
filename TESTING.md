@@ -64,7 +64,8 @@ PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace o
 - **`figma-plugin.spec.ts`**: the Figma plugin panel (`figma-plugin/ui.html`): loads the list, type switch, select,
   detail bar, Insert, Copy name, no results.
 - **`site.spec.ts`**: search finds logos, categories, pages and offers a request; header links; favicon follows the
-  site theme; "Find a page" and the Lite ecosystem links in the sidebar and drawer; theme toggle.
+  site theme; "Find a page", the sections that start open and the Lite ecosystem links in the sidebar and drawer; theme
+  toggle.
 - **`layout.spec.ts`**: no route scrolls sideways at 1440, 1024, 768 or 375px (desktop project).
 - **`a11y.spec.ts`**: axe-core WCAG A/AA on every route in Light and Dark, plus the open details panel, no results,
   list view with Mono and the 404 page.

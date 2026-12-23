@@ -28,7 +28,10 @@ export function SidebarLink({ item, current, inset = true }: { item: SidebarItem
   );
 }
 
-/** Figma `Site / Sidebar Group`: a 36px toggle with a chevron (down when open), then its items. */
+/**
+ * Figma `Site / Sidebar Group`: a 36px toggle with a chevron (down when open), then its items. Only the section of the
+ * current page and the Lite ecosystem start open; nothing is stored, so a reload goes back to that.
+ */
 export function SidebarSection({
   label,
   items,
@@ -44,7 +47,14 @@ export function SidebarSection({
   external?: boolean;
 }) {
   const id = useId();
-  const [open, setOpen] = useState(true);
+  const holdsCurrent = items.some((item) => item.href === pathname);
+  const [open, setOpen] = useState(external || holdsCurrent);
+  // A new page in another section opens that section (the sidebar stays mounted between docs pages).
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    if (holdsCurrent) setOpen(true);
+  }
   const expanded = forceOpen || open;
   const Chevron = expanded ? ChevronDownStrokeIcon : ChevronRightStrokeIcon;
   return (

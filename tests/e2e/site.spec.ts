@@ -61,6 +61,30 @@ test.describe("site shell", () => {
     }
   });
 
+  test("only the current section and the Lite ecosystem start open in the sidebar", async ({ page, isMobile }) => {
+    const openSidebar = async () => {
+      if (!isMobile) return page.getByRole("navigation", { name: "Docs" });
+      await page.getByRole("button", { name: "Open menu" }).click();
+      return page.getByRole("dialog");
+    };
+    const expectDefault = async (scope: Awaited<ReturnType<typeof openSidebar>>) => {
+      await expect(scope.getByRole("button", { expanded: true })).toHaveText(["Packages", "Lite ecosystem"]);
+      await expect(scope.getByRole("link", { name: "React", exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(scope.getByRole("link", { name: "FAQ", exact: true })).toBeHidden();
+    };
+    await openPage(page, "/docs/react");
+    const scope = await openSidebar();
+    await expectDefault(scope);
+
+    // Sections open and close by hand, and a reload goes back to the default.
+    await scope.getByRole("button", { name: "More", exact: true }).click();
+    await scope.getByRole("button", { name: "Packages", exact: true }).click();
+    await expect(scope.getByRole("link", { name: "FAQ", exact: true })).toBeVisible();
+    await expect(scope.getByRole("link", { name: "React", exact: true })).toBeHidden();
+    await page.reload();
+    await expectDefault(await openSidebar());
+  });
+
   test("the sidebar finds a page and ends with the Lite ecosystem", async ({ page, isMobile }) => {
     await openPage(page, "/docs");
     let scope = page.getByRole("navigation", { name: "Docs" });
