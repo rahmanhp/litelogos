@@ -6,9 +6,9 @@ export const SITE = {
   /** BCP 47 language of the site: English only for now. */
   locale: "en-US",
   lang: "en",
-  version: "0.0.1",
+  version: "0.0.2",
   /** Date of the latest push to `main` (YYYY-MM-DD, Asia/Jakarta). Updated on every release; see DEVELOPMENT.md. */
-  releaseDate: "2026-12-19",
+  releaseDate: "2026-12-23",
   /** "Support" link (PayPal.me, so no email address is published). */
   supportUrl: "https://paypal.me/rahmanhape",
   /**

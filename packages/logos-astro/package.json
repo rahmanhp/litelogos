@@ -1,6 +1,6 @@
 {
   "name": "@liteds/logos-astro",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "2,516 brand logos from 1,981 brands as Astro components, rendered to plain SVG with no client JavaScript.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",

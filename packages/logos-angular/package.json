@@ -1,6 +1,6 @@
 {
   "name": "@liteds/logos-angular",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "2,516 brand logos from 1,981 brands for Angular: a standalone <lite-logo> component plus logo data, icon and wordmark.",
   "author": "Rahman HP",
   "license": "SEE LICENSE IN LICENSE",
