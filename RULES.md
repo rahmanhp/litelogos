@@ -95,6 +95,9 @@ pages, packages), and win where they are more specific.
 
 - Lite, Lite Icons and Lite Logos start at 0.0.0, then each moves on its own. A major change in Lite means Icons and
   Logos adapt.
+- One version per repo: every npm package has the version of its own website, and `release` moves them together. When
+  only Lite goes up, only the packages in `lite` go up.
+- No release without a real change, counted per repo: one real change moves the site and all its packages.
 - npm packages publish from GitHub Actions with Trusted Publishing (OIDC): no npm token and no `NPM_TOKEN` secret.
   A first publish is staged and Rahman approves it on npmjs.com with 2FA. A brand-new package needs a one-time
   token for its first publish (see DEVELOPMENT.md), removed right after.
