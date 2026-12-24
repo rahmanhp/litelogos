@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { flattenGradients } from "../../scripts/flatten-gradients";
 
 /** Checks the logos written by `npm run logos:extract` (scripts/extract-logos.ts). */
 const ROOT = path.join(process.cwd(), "logos");
@@ -80,6 +81,12 @@ describe("logo files", () => {
         // ids are prefixed per file, so two logos inline on one page never clash.
         for (const [, id] of svg.matchAll(/\sid="([^"]+)"/g)) expect(id.startsWith(`${e.slug}-${type}-`), where).toBe(true);
       }
+  });
+
+  it("have no gradient squashed into a line, which browsers don't draw", () => {
+    const squashed = '<radialGradient id="a" gradientTransform="matrix(0 9 0 -5 1 2)"><stop stop-color="#111"/><stop offset="1" stop-color="#222" stop-opacity=".5"/></radialGradient>';
+    expect(flattenGradients(`${squashed}<path fill="url(#a)"/>`)).toContain('<path fill="#222" fill-opacity=".5"/>');
+    for (const e of manifest) for (const type of e.types) expect(flattenGradients(read(type, e.slug)) === read(type, e.slug), `${type}/${e.slug}.svg`).toBe(true);
   });
 
   it("flag raster images and keep mono to flat one-color logos", () => {

@@ -23,6 +23,7 @@ The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
 
 - Linear gradients are drawn as in the brand's artwork in the React, Vue and React Native packages. In 387 logos the
   gradient had the wrong direction and length.
+- The Million wordmark shows its symbol again, and the Obsidian icon its facets.
 
 ## [0.0.2] — 2026-12-24
 

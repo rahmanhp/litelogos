@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { optimize } from "svgo";
+import { flattenGradients } from "./flatten-gradients";
 
 /** Same values as scripts/figma/pack.js. */
 const PACK = { width: 4000, height: 4000, gap: 16, row: 48 };
@@ -234,7 +235,7 @@ function variantSvg(id: string, box: Box): string {
 const FILTER_RESULT_RE = /\b(effect\d+_[A-Za-z]+)_\d+_\d+\b/g;
 
 function clean(svg: string, prefix: string): string {
-  return optimize(svg.replace(FILTER_RESULT_RE, "$1"), {
+  return optimize(flattenGradients(svg.replace(FILTER_RESULT_RE, "$1")), {
     multipass: true,
     floatPrecision: 3,
     plugins: [

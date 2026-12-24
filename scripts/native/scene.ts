@@ -147,10 +147,7 @@ export function compileScene(art: Art): string {
     }
     if (tag !== "radialGradient") throw new Error(`Unsupported paint <${tag}>`);
     const r = Number(a.r);
-    const circle = multiply(m, [r, 0, 0, r, Number(a.cx ?? 0), Number(a.cy ?? 0)]);
-    // A circle squashed into a line (Million, Obsidian) paints its last color everywhere. Browsers leave it out.
-    if (scaleOf(circle) === 0) return stops(node, opacity).split(",").pop()!;
-    return `R${matrix(circle)}${stops(node, opacity)}`;
+    return `R${matrix(multiply(m, [r, 0, 0, r, Number(a.cx ?? 0), Number(a.cy ?? 0)]))}${stops(node, opacity)}`;
   }
 
   /** A mask of one path in one flat color is a clip (with an opacity when the color isn't full white / opaque). */
