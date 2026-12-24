@@ -32,9 +32,9 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource-variable/manrope": "5.3.2",
-    "@liteds/css": "0.0.0",
-    "@liteds/icons-react": "0.0.0",
-    "@liteds/react": "0.0.0",
+    "@liteds/css": "0.0.2",
+    "@liteds/icons-react": "0.0.2",
+    "@liteds/react": "0.0.2",
     "@mdx-js/loader": "3.1.1",
     "@mdx-js/react": "3.1.1",
     "@next/mdx": "16.5.2",

@@ -9,17 +9,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Focus, until a newer @liteds/css is published: its 0.0.0 focus ring sits outside a cascade layer, so it beats
-   `outline-none` and draws a blue ring around search fields and tabs. Lite fixes it at the source (ring in
-   `@layer base`); these rules do the same here. Tabs get no ring or tint, as on Lite: Radix focuses a tab on click
-   too, and the selected tab already marks where the keyboard is. Remove them once @liteds/css and @liteds/react are
-   updated. */
-.outline-none:focus-visible,
-.focus-visible\:outline-none:focus-visible,
-[data-slot="tabs-trigger"]:focus-visible {
-  outline: none;
-}
-
 /* Code highlighting (build time, `src/lib/highlight.tsx`): every token color is a Lite color token. */
 :root {
   --liteds-code-foreground: var(--color-fg);

@@ -3,9 +3,9 @@
 All notable changes to Lite Logos. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
+The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 
-## [0.0.3] — Unreleased
+## [0.0.3] — 2026-12-24
 
 ### Added
 
@@ -19,6 +19,7 @@ The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
 ### Changed
 
 - The license covers the code of the Swift, Android and Windows packages, like the npm ones.
+- The Lite Logos logo is drawn in Lite Sans.
 
 ### Fixed
 
