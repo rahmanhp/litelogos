@@ -29,9 +29,8 @@ public struct LiteLogoView: View {
   public var body: some View {
     Canvas { context, area in
       var context = context
-      let scale = area.height / scene.height
-      context.scaleBy(x: area.width / scene.width, y: scale)
-      ScenePlayer(mono: mono, scale: scale).play(scene.steps, in: context)
+      context.scaleBy(x: area.width / scene.width, y: area.height / scene.height)
+      ScenePlayer(mono: mono).play(scene.steps, in: context)
     }
     .frame(width: size * scene.width / scene.height, height: size)
     .accessibilityElement()

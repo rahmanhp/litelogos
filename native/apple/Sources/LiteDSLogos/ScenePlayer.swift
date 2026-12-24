@@ -6,11 +6,9 @@ import SwiftUI
 struct ScenePlayer {
   /// Draws every color in the foreground style of the view.
   let mono: Bool
-  /// Pixels of blur per unit are worked out from the size the logo is drawn at.
-  let scale: Double
 
-  func play(_ steps: [LogoScene.Step], in context: GraphicsContext, scale: Double? = nil) {
-    let scale = scale ?? self.scale
+  /// Blur radii are in the units of the logo: the canvas scales them with the rest.
+  func play(_ steps: [LogoScene.Step], in context: GraphicsContext) {
     for step in steps {
       switch step {
       case let .fill(outline, evenOdd, paint):
@@ -27,62 +25,62 @@ struct ScenePlayer {
       case let .transform(matrix, steps):
         var inner = context
         inner.concatenate(matrix.affine)
-        play(steps, in: inner, scale: scale * matrix.scale)
+        play(steps, in: inner)
       case let .clip(outline, evenOdd, steps):
         var inner = context
         inner.clip(to: outline.path, style: FillStyle(eoFill: evenOdd))
-        play(steps, in: inner, scale: scale)
+        play(steps, in: inner)
       case let .layer(opacity, blend, steps):
         var outer = context
         outer.opacity *= opacity
         outer.blendMode = [.normal, .multiply, .screen, .darken, .lighten, .softLight][blend]
-        outer.drawLayer { play(steps, in: $0, scale: scale) }
+        outer.drawLayer { play(steps, in: $0) }
       case let .blur(sigma, steps):
         var outer = context
-        outer.addFilter(.blur(radius: sigma * scale))
-        outer.drawLayer { play(steps, in: $0, scale: scale) }
+        outer.addFilter(.blur(radius: sigma))
+        outer.drawLayer { play(steps, in: $0) }
       case let .shadows(shadows, steps):
         for shadow in shadows {
-          silhouette(of: steps, shadow, in: context, scale: scale)
+          silhouette(of: steps, shadow, in: context)
         }
-        play(steps, in: context, scale: scale)
+        play(steps, in: context)
       case let .innerShadow(shadow, steps):
-        play(steps, in: context, scale: scale)
+        play(steps, in: context)
         // The color, kept inside the shape and cut by the shifted, blurred shape.
         var inside = context
-        inside.clipToLayer { play(steps, in: $0, scale: scale) }
+        inside.clipToLayer { play(steps, in: $0) }
         inside.drawLayer { layer in
           layer.fill(Path(CGRect(x: -1e4, y: -1e4, width: 2e4, height: 2e4)), with: .color(shadow.color.color))
           var cut = layer
           cut.blendMode = .destinationOut
           cut.translateBy(x: shadow.dx, y: shadow.dy)
-          cut.addFilter(.blur(radius: shadow.sigma * scale))
-          cut.drawLayer { play(steps, in: $0, scale: scale) }
+          cut.addFilter(.blur(radius: shadow.sigma))
+          cut.drawLayer { play(steps, in: $0) }
         }
       case let .mask(luminance, mask, steps):
         var masked = context
         masked.clipToLayer { layer in
-          let player = ScenePlayer(mono: false, scale: self.scale)
+          let player = ScenePlayer(mono: false)
           if luminance {
             var gray = layer
             gray.addFilter(.luminanceToAlpha)
-            gray.drawLayer { player.play(mask, in: $0, scale: scale) }
+            gray.drawLayer { player.play(mask, in: $0) }
           } else {
-            player.play(mask, in: layer, scale: scale)
+            player.play(mask, in: layer)
           }
         }
-        play(steps, in: masked, scale: scale)
+        play(steps, in: masked)
       }
     }
   }
 
   /// One drop shadow: the shape in the shadow's color, shifted and blurred.
-  private func silhouette(of steps: [LogoScene.Step], _ shadow: LogoScene.Shadow, in context: GraphicsContext, scale: Double) {
+  private func silhouette(of steps: [LogoScene.Step], _ shadow: LogoScene.Shadow, in context: GraphicsContext) {
     var outer = context
     outer.translateBy(x: shadow.dx, y: shadow.dy)
-    outer.addFilter(.blur(radius: shadow.sigma * scale))
+    outer.addFilter(.blur(radius: shadow.sigma))
     outer.drawLayer { layer in
-      layer.drawLayer { play(steps, in: $0, scale: scale) }
+      layer.drawLayer { play(steps, in: $0) }
       var tint = layer
       tint.blendMode = .sourceIn
       tint.fill(Path(CGRect(x: -1e4, y: -1e4, width: 2e4, height: 2e4)), with: .color(shadow.color.color))
@@ -104,7 +102,6 @@ struct ScenePlayer {
     case let .radial(matrix, stops):
       // The circle becomes an ellipse by drawing the path, brought back to the circle's space, under its matrix.
       let affine = matrix.affine
-      guard matrix.scale > 0 else { return context.fill(path, with: .color(stops[stops.count - 1].color.color), style: style) }
       var inner = context
       inner.concatenate(affine)
       inner.fill(
@@ -115,7 +112,6 @@ struct ScenePlayer {
 
 extension LogoScene.Matrix {
   var affine: CGAffineTransform { CGAffineTransform(a: a, b: b, c: c, d: d, tx: tx, ty: ty) }
-  var scale: Double { abs(a * d - b * c).squareRoot() }
 }
 
 extension LogoScene.Point {
