@@ -179,7 +179,7 @@ export function LogoBrowser() {
   const categoryList = [{ name: null as string | null, count: counts.total }, ...CATEGORIES.map((c) => ({ name: c.name, count: counts.map.get(c.name) ?? 0 }))];
 
   return (
-    <div className="flex flex-1">
+    <div data-ready={ready || undefined} className="flex flex-1">
       {/* Figma `Filters`: Type stays put; only the category list scrolls. */}
       <aside
         aria-label={t.filters}

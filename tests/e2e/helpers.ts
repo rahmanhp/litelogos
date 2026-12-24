@@ -51,6 +51,8 @@ export async function openPage(page: Page, path: string) {
   await page.route("**/_vercel/**", (route) => route.fulfill({ status: 204, body: "" }));
   await page.goto(path);
   await page.waitForLoadState("networkidle");
+  // The logo browser is large: on a slow machine a click or typed text gets lost before it is hydrated.
+  if (/^\/logos(\?|$)/.test(path)) await page.locator("[data-ready]").waitFor();
 }
 
 /** Saves a theme the way the header's toggle does, before the page loads. */
