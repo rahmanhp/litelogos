@@ -56,7 +56,7 @@ export function parseBody(body: string): Node[] {
       continue;
     }
     const attrs: Record<string, string> = {};
-    for (const a of rawAttrs.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)) attrs[a[1]] = a[2];
+    for (const a of rawAttrs.matchAll(/([a-zA-Z][a-zA-Z0-9:-]*)="([^"]*)"/g)) attrs[a[1]] = a[2];
     const node: Node = [tag, attrs];
     stack[stack.length - 1].push(node);
     if (!selfClosing) {

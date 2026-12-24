@@ -42,6 +42,10 @@ describe("package helpers", () => {
     for (const l of codes) expect(componentName(l.slug)).toBe(l.code);
   });
 
+  it("keeps attributes with digits in their name, like the ends of a linear gradient", () => {
+    expect(parseBody('<linearGradient id="a" x1="1" y1="2" x2="3" y2="4"/>')).toEqual([["linearGradient", { id: "a", x1: "1", y1: "2", x2: "3", y2: "4" }]]);
+  });
+
   it("parses SVG into nodes and renames attributes for React", () => {
     const nodes = parseBody('<path d="M0 0" fill-rule="evenodd" stop-color="#fff"/><mask style="mask-type:luminance"><g/></mask>');
     expect(nodes).toEqual([
