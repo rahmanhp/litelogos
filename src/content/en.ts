@@ -57,6 +57,7 @@ export const en = {
       support: "Support",
       lite: "Lite Design System",
       liteIcons: "Lite Icons",
+      liteFonts: "Lite Fonts",
       trademarks: "Trademarks",
       license: "License",
       terms: "Terms of use",
@@ -118,11 +119,12 @@ export const en = {
     ecosystem: {
       eyebrow: "The Lite ecosystem",
       title: "Part of the Lite Design System.",
-      lead: "Lite Logos, Lite Icons and Lite share one set of tokens, the same tooling and the same author. Use them together and everything lines up.",
+      lead: "Lite Logos, Lite Icons, Lite Fonts and Lite share one set of tokens, the same tooling and the same author. Use them together and everything lines up.",
       here: "You’re here",
       lite: { title: "Lite Design System", text: "Tokens, accessible React components, blocks and Figma kits for Web, iOS, macOS, Android and Windows.", link: "Visit Lite Design System" },
       icons: { title: "Lite Icons", text: "1,253 icons in Stroke, Solid and Twotone, on the same 24px grid as Lite.", link: "Visit Lite Icons" },
       logos: { title: "Lite Logos", text: "2,516 brand logos as icons and wordmarks, in color or mono, ready for Figma and React.", host: "litelogos.vercel.app" },
+      fonts: { title: "Lite Fonts", text: "Lite Sans, Lite Mono and Lite Serif: three open-source font families as variable fonts, for the web and for desktop.", link: "Visit Lite Fonts" },
     },
     news: {
       eyebrow: "What’s new",

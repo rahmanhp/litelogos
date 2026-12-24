@@ -29,6 +29,7 @@ export const SITE = {
   ecosystem: {
     lite: "https://litedesignsystem.vercel.app",
     liteIcons: "https://liteicons.vercel.app",
+    liteFonts: "https://litefonts.vercel.app",
   },
   npm: (name: string) => `https://www.npmjs.com/package/${name}`,
   /** The native packages: Swift Package Manager reads the repo itself, Android is on Maven Central, Windows on NuGet. */

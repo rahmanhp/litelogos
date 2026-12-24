@@ -93,7 +93,7 @@ test.describe("site shell", () => {
       await page.getByRole("button", { name: "Open menu" }).click();
       scope = page.getByRole("dialog");
     }
-    for (const [name, href] of [["Lite Design System", "https://litedesignsystem.vercel.app"], ["Lite Icons", "https://liteicons.vercel.app"]]) {
+    for (const [name, href] of [["Lite Design System", "https://litedesignsystem.vercel.app"], ["Lite Icons", "https://liteicons.vercel.app"], ["Lite Fonts", "https://litefonts.vercel.app"]]) {
       const link = scope.getByRole("link", { name: new RegExp(`^${name}`) });
       await expect(link).toHaveAttribute("href", href);
       await expect(link).toHaveAttribute("target", "_blank");

@@ -14,6 +14,7 @@ The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
 - Lite Logos for Android: a Jetpack Compose library on Maven Central (`io.github.rahmanhp:liteds-logos`).
 - Lite Logos for Windows: a WinUI 3 control on NuGet (`LiteDS.Logos`).
 - Docs pages for Swift, Android and Windows, and a card for each on Packages.
+- Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home.
 
 ### Changed
 
