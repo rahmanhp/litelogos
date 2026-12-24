@@ -1,0 +1,110 @@
+name: Native packages
+
+# Compiles and tests the Swift, Android and Windows packages, each on its own system, when their code or the logos
+# change, by hand, and before a publish (publish-native.yml). Publishes nothing.
+on:
+  push:
+    branches: [dev, staging]
+    paths:
+      - "native/**"
+      - "!native/**.md"
+      - "logos/**"
+      - "Package.swift"
+      - "scripts/build-native.ts"
+      - "scripts/build-package.ts"
+      - "scripts/native/**"
+      - ".github/workflows/native.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# The tests keep an image of every logo here, to compare with the SVG files (the renders-* artifacts).
+env:
+  LITEDS_RENDERS: ${{ github.workspace }}/renders
+
+jobs:
+  apple:
+    name: Swift (macOS, iOS)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: renders-apple
+          path: renders
+          retention-days: 7
+      - name: Test on an iOS simulator
+        run: |
+          device=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = [d["udid"] for runtime, list in sorted(devices.items()) if "SimRuntime.iOS" in runtime for d in list if d["name"].startswith("iPhone")]
+          print(ios[-1])')
+          xcodebuild test -quiet -scheme LiteDSLogos -destination "id=$device"
+
+  android:
+    name: Android (Compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run native:build
+      - run: ./gradlew testDebugUnitTest lintRelease publishToMavenLocal
+        working-directory: native/android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: renders-android
+          path: renders
+          retention-days: 7
+
+  windows:
+    name: Windows (WinUI 3)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: npm ci
+      - run: npm run native:build
+      - run: dotnet pack LiteDS.Logos -c Release -o artifacts
+        working-directory: native/windows
+      - name: Build an app with the package
+        run: dotnet build TestApp -c Release -p:Platform=x64 -o TestApp/out
+        working-directory: native/windows
+      - name: Draw every logo in the running app
+        working-directory: native/windows
+        run: |
+          $app = Start-Process TestApp/out/TestApp.exe -PassThru
+          if (-not $app.WaitForExit(300000)) { $app.Kill(); throw "The app did not finish in 5 minutes" }
+          if (Test-Path TestApp/out/result.txt) { Get-Content TestApp/out/result.txt }
+          if ($app.ExitCode -ne 0) { throw "Exit code $($app.ExitCode)" }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: renders-windows
+          path: renders
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nuget
+          path: native/windows/artifacts/*.nupkg
+          retention-days: 7

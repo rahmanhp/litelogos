@@ -1,4 +1,4 @@
-import { CodeStrokeIcon, DownloadSimpleStrokeIcon, FileCodeStrokeIcon, GlobeStrokeIcon, GridFourStrokeIcon, LayoutStrokeIcon } from "@liteds/icons-react";
+import { CodeStrokeIcon, DesktopStrokeIcon, DeviceMobileStrokeIcon, DownloadSimpleStrokeIcon, FileCodeStrokeIcon, GlobeStrokeIcon, GridFourStrokeIcon, LaptopStrokeIcon, LayoutStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import {
   Breadcrumb,
@@ -23,6 +23,13 @@ const entry = getPageEntry("packages")!;
 const CDN_EXAMPLE = `${SITE.cdn}/icon/github.svg`;
 const ZIPS = ["color", "mono-black", "mono-white"] as const;
 const zip = (variant: (typeof ZIPS)[number]) => `lite-logos-v${SITE.version}-${variant}.zip`;
+
+/** The native packages, each with the line that installs it. */
+const NATIVE = [
+  { ...t.native.swift, icon: <LaptopStrokeIcon />, code: `.package(url: "${SITE.swiftPackageUrl}", from: "${SITE.version}")`, language: "swift", href: SITE.swiftPackageUrl, link: t.viewSwift },
+  { ...t.native.android, icon: <DeviceMobileStrokeIcon />, code: `implementation("${SITE.mavenId}:${SITE.version}")`, language: "gradle", href: SITE.mavenUrl, link: t.viewMaven },
+  { ...t.native.windows, icon: <DesktopStrokeIcon />, code: `dotnet add package ${t.native.windows.name}`, language: "powershell", href: SITE.nugetUrl, link: t.viewNuget },
+];
 
 export const metadata = pageMeta(entry);
 
@@ -59,6 +66,17 @@ export default function PackagesPage() {
             <Actions>
               <Button variant="secondary" asChild>
                 <External href={SITE.npm(pkg.name)}>{t.viewNpm}</External>
+              </Button>
+              {hrefOf(pkg.docs) && <TextLink href={hrefOf(pkg.docs)!}>{t.readDocs}</TextLink>}
+            </Actions>
+          </Card>
+        ))}
+        {NATIVE.map(({ icon, code, language, href, link, ...pkg }) => (
+          <Card key={pkg.name} icon={icon} eyebrow={pkg.eyebrow} title={pkg.name} text={pkg.text}>
+            <Code code={code} language={language} />
+            <Actions>
+              <Button variant="secondary" asChild>
+                <External href={href}>{link}</External>
               </Button>
               {hrefOf(pkg.docs) && <TextLink href={hrefOf(pkg.docs)!}>{t.readDocs}</TextLink>}
             </Actions>
@@ -132,7 +150,7 @@ export default function PackagesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line border-t border-line">
-              {[...t.list.map((pkg) => pkg.name), t.versions.plugin].map((name) => (
+              {[...t.list.map((pkg) => pkg.name), ...NATIVE.map((pkg) => pkg.name), t.versions.plugin].map((name) => (
                 <tr key={name}>
                   <td className="px-4 py-3 text-fg">{name}</td>
                   <td className="px-4 py-3 text-fg-muted tabular-nums">{SITE.version}</td>

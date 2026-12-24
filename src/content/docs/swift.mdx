@@ -1,0 +1,68 @@
+## Installation
+
+Needs iOS 16, macOS 13, tvOS 16, watchOS 9 or visionOS 1 or later. In Xcode, choose **File → Add Package Dependencies** and paste the URL of the repository:
+
+```text
+https://github.com/rahmanhp/litelogos
+```
+
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+  .package(url: "https://github.com/rahmanhp/litelogos", from: "%VERSION%"),
+],
+targets: [
+  .target(name: "MyApp", dependencies: [
+    .product(name: "LiteDSLogos", package: "litelogos"),
+  ]),
+]
+```
+
+## Basic usage
+
+Pick a brand with `LiteLogo.` and show it with `LiteLogoView`.
+
+```swift
+import LiteDSLogos
+import SwiftUI
+
+struct Header: View {
+  var body: some View {
+    LiteLogoView(.github, type: .wordmark, size: 24)
+  }
+}
+```
+
+## Parameters
+
+`size` is the height in points; the width follows the logo’s proportions.
+
+| Parameter | Type | Default |
+| --- | --- | --- |
+| `logo` | `LiteLogo` | required |
+| `type` | `.icon` or `.wordmark` | `.icon` |
+| `size` | `Double` | `32` |
+| `mono` | `Bool` | `false` |
+| `title` | `String?` | Brand name |
+
+## Mono
+
+`mono` draws the logo in the foreground style around it, for brands that allow a one-color logo. Other logos keep their colors.
+
+```swift
+LiteLogoView(.vercel, mono: true)
+  .foregroundStyle(.secondary)
+```
+
+## Every logo
+
+`LiteLogo.all` lists every brand with its name, slug, types and whether it has a mono version, for a picker of your own. It keeps all logos in your app; without it, a release build can drop the logos you don’t use.
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  VoiceOver reads the brand name as an image. Pass `title: ""` when the name is already next to the logo: VoiceOver then skips it.
+</Callout>

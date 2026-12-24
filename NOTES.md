@@ -22,6 +22,7 @@ sitemap (pages not ready are never linked), and client JS only for interactive i
 - Storage: LocalStorage only (`liteds:logos-bundle`, `liteds:theme`); no database, no server store
 - Packages: `@liteds/logos`, `@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm),
   CDN through jsDelivr
+- Native packages: `LiteDSLogos` (Swift), `io.github.rahmanhp:liteds-logos` (Android), `LiteDS.Logos` (Windows)
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `litelogos`, domain litelogos.vercel.app)
 - Design: Figma

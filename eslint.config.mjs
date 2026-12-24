@@ -25,6 +25,7 @@ const eslintConfig = defineConfig([
     // Generated npm package output (npm run package:build).
     "packages/*/dist/**",
     "packages/*/.build/**",
+    "native/**",
   ]),
 ]);
 

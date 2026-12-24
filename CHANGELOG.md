@@ -5,6 +5,25 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 The current version is **0.0.2**. The date is the push to `main` (Asia/Jakarta).
 
+## [0.0.3] — Unreleased
+
+### Added
+
+- Lite Logos for Swift: a Swift package for iOS, iPadOS, macOS, tvOS, watchOS and visionOS, with `LiteLogoView` for
+  SwiftUI.
+- Lite Logos for Android: a Jetpack Compose library on Maven Central (`io.github.rahmanhp:liteds-logos`).
+- Lite Logos for Windows: a WinUI 3 control on NuGet (`LiteDS.Logos`).
+- Docs pages for Swift, Android and Windows, and a card for each on Packages.
+
+### Changed
+
+- The license covers the code of the Swift, Android and Windows packages, like the npm ones.
+
+### Fixed
+
+- Linear gradients are drawn as in the brand's artwork in the React, Vue and React Native packages. In 387 logos the
+  gradient had the wrong direction and length.
+
 ## [0.0.2] — 2026-12-24
 
 ### Added

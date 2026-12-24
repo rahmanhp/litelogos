@@ -90,6 +90,27 @@ export const DOCS: NavGroup[] = [
         description: "A standalone <lite-logo> component plus the logo data. Import only the logos you use.",
         ready: true,
       },
+      {
+        slug: "swift",
+        label: "Swift",
+        title: "Using Swift",
+        description: "A Swift package for iOS, iPadOS and macOS, with a SwiftUI view for every brand.",
+        ready: true,
+      },
+      {
+        slug: "android",
+        label: "Android",
+        title: "Using Android",
+        description: "A Jetpack Compose library with every brand, from Maven Central. It works with or without Material.",
+        ready: true,
+      },
+      {
+        slug: "windows",
+        label: "Windows",
+        title: "Using Windows",
+        description: "A WinUI 3 control for every brand, from NuGet.",
+        ready: true,
+      },
     ],
   },
   {

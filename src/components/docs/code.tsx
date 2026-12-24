@@ -1,14 +1,16 @@
 import { CodeBlock } from "@liteds/react/code-block";
 import { isValidElement, type ReactNode } from "react";
 import { en as copy } from "@/content/en";
+import { VERSION_MARK } from "@/lib/docs";
 import { highlight, isCodeLanguage } from "@/lib/highlight";
 import { isInstallCommand, PACKAGE_MANAGERS, toPackageManager, type PackageManager } from "@/lib/package-manager";
+import { SITE } from "@/lib/site";
 import { InstallCommand, type InstallVariant } from "./install-command";
 
 const LANGUAGES = copy.docs.code.languages;
 
-/** Fence names that only change the header: ```react-native is colored as tsx, ```angular as ts. */
-const ALIAS: Record<string, string> = { "react-native": "tsx", angular: "ts" };
+/** Fence names that only change the header: ```react-native is colored as tsx, ```angular as ts, ```xaml as xml. */
+const ALIAS: Record<string, string> = { "react-native": "tsx", angular: "ts", gradle: "kotlin", xaml: "xml", powershell: "bash" };
 
 /**
  * Fenced code in MDX (```tsx …```) as the Lite Code Block; the language names its header ("Terminal", "React") and,
@@ -16,7 +18,7 @@ const ALIAS: Record<string, string> = { "react-native": "tsx", angular: "ts" };
  */
 export async function DocCode({ children }: { children?: ReactNode }) {
   const code = isValidElement<{ className?: string; children?: ReactNode }>(children) ? children.props : null;
-  const text = typeof code?.children === "string" ? code.children.replace(/\n$/, "") : "";
+  const text = typeof code?.children === "string" ? code.children.replace(/\n$/, "").replaceAll(VERSION_MARK, SITE.version) : "";
   const language = code?.className?.replace("language-", "");
   return <Code code={text} language={language} className="mt-5" />;
 }

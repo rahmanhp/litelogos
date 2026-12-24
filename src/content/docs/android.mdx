@@ -1,0 +1,68 @@
+## Installation
+
+Needs Jetpack Compose 1.9 or later and Android 6.0 (API 23) or later. Add the package from Maven Central to your module’s `build.gradle.kts`:
+
+```gradle
+dependencies {
+    implementation("io.github.rahmanhp:liteds-logos:%VERSION%")
+}
+```
+
+## Basic usage
+
+Pick a brand from `LiteLogos` and show it with `LiteLogo`.
+
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import liteds.logos.LiteLogo
+import liteds.logos.LiteLogos
+import liteds.logos.LogoType
+
+@Composable
+fun Header() {
+    LiteLogo(LiteLogos.Github, type = LogoType.Wordmark, size = 24.dp)
+}
+```
+
+## Parameters
+
+`size` is the height; the width follows the logo’s proportions.
+
+| Parameter | Type | Default |
+| --- | --- | --- |
+| `logo` | `LiteLogoData` | required |
+| `modifier` | `Modifier` | `Modifier` |
+| `type` | `LogoType` | `LogoType.Icon` |
+| `size` | `Dp` | `32.dp` |
+| `mono` | `Boolean` | `false` |
+| `color` | `Color` | `Color.Black` |
+| `title` | `String` | Brand name |
+
+## Mono
+
+`mono` draws the logo in `color`, for brands that allow a one-color logo. Other logos keep their colors. With Material, pass `LocalContentColor.current` to follow the text around it, in Light and Dark.
+
+```kotlin
+LiteLogo(LiteLogos.Vercel, mono = true, color = LocalContentColor.current)
+```
+
+## With Image
+
+`rememberLogoPainter` gives the logo to anything that takes a `Painter`:
+
+```kotlin
+Image(rememberLogoPainter(LiteLogos.Slack), contentDescription = "Slack", Modifier.size(48.dp))
+```
+
+## Every logo
+
+`LiteLogos.all` lists every brand with its name, slug, types and whether it has a mono version, for a picker of your own. It keeps all logos in your app; without it, R8 drops the logos you don’t use.
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  TalkBack reads the brand name as an image. Pass `title = ""` when the name is already next to the logo: TalkBack then skips it.
+</Callout>

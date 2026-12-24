@@ -86,7 +86,7 @@ and honours removal requests.
 - Unique title and description, canonical, JSON-LD (`ImageObject` per type, `BreadcrumbList`), breadcrumbs.
 
 ### 5.5 Packages & tools (`/packages`)
-- Cards for the seven packages (install command, View on npm, Read the docs), CDN (jsDelivr), the Figma plugin,
+- Cards for the seven npm packages and the three native ones (install command, link to the registry, Read the docs), CDN (jsDelivr), the Figma plugin,
   the Figma library and Download all, plus a versions table. The Figma plugin card shows "Coming soon" until Figma
   has approved it.
 
@@ -99,9 +99,14 @@ and honours removal requests.
   typed, generated from `logos/` like the Lite Icons packages.
 - CDN: `https://cdn.jsdelivr.net/npm/@liteds/logos/<type>/<slug>.svg`.
 
-### 5.7 Documentation and legal
+### 5.7 Native packages
+- Swift (`LiteDSLogos`, Swift Package Manager), Android (`io.github.rahmanhp:liteds-logos`, Jetpack Compose) and Windows
+  (`LiteDS.Logos`, WinUI 3): the same names, options and defaults as npm (type, size, mono, title) and an `all` list
+  with metadata. Release builds on Apple and Android leave out the logos an app doesn't use.
+
+### 5.8 Documentation and legal
 - Docs (`/docs/…`, MDX with a sidebar, pager and search): Getting started (Overview, Icon and wordmark, Size and
-  color, SVG), Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro and Angular), Brands
+  color, SVG), Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro, Angular, Swift, Android and Windows), Brands
   (Categories, Request a logo, Trademarks), More (Accessibility, FAQ, Changelog); Changelog at `/changelog`.
 - **Request a logo:** a form (name, category, website, variants, guidelines, notes) that opens a prefilled issue in
   `rahmanhp/litelogos`. Built in the browser; no server, no database.
@@ -112,7 +117,7 @@ and honours removal requests.
   Logos grants no rights to them; sources and their licenses; the packages may not be resold; the site code is public to read only. Terms of use,
   Privacy & cookies.
 
-### 5.8 Site chrome
+### 5.9 Site chrome
 - Header (Lite Logos logo, version chip, Logos, Docs, Packages, License, search with `⌘K` / `Ctrl K`, Figma plugin,
   theme toggle) on Lite tokens and components; a menu below 1024px.
 - Footer: product, resources (Figma Community, Request a logo, Support), Lite ecosystem (Lite Design System, Lite
@@ -120,7 +125,7 @@ and honours removal requests.
   note.
 - Search dialog (`⌘K`) over pages and brands; a real 404.
 
-### 5.9 Figma
+### 5.10 Figma
 - Community file: every logo as a component with a Type variant (Icon, Wordmark), grouped by category, with a cover,
   Get Started (Overview, Brand) and a Logos overview (manifest fields, packages). Done (design stage D).
 - Plugin: search all logos, pick type and mono, click or drag to insert editable vectors. Its code is a separate
@@ -139,7 +144,7 @@ and honours removal requests.
 ## 7. Out of scope (for now)
 
 - User accounts, user-uploaded logos, paid tiers, a database, a logo or removal request form, `/stats`.
-- Animated logos, light/dark variants of a logo, non-npm packages.
+- Animated logos, light/dark variants of a logo, other packages (Flutter).
 
 ## 8. Phases
 
@@ -150,5 +155,5 @@ and honours removal requests.
 
 ## 9. Versioning
 
-- Website and npm packages share one version, Conventional Commits, release and deploy as in Lite and Lite Icons.
+- Website, npm and native packages share one version, Conventional Commits, release and deploy as in Lite and Lite Icons.
   See [CHANGELOG.md](CHANGELOG.md).

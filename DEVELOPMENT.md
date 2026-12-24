@@ -60,6 +60,7 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | `npm run logos:data` | `src/generated/` (brand data for the site), `public/data/*.json` and `public/svg/` from `logos/`; run by `predev` and `prebuild` |
 | `npm run logos:downloads` | The three Download all ZIPs and `manifest.json` in `public/downloads/`, cached in `.next/cache` by logo files and version; run by `prebuild` |
 | `npm run package:build` / `package:pack` | The `@liteds/logos*` packages |
+| `npm run native:build` | The logo data of the Swift, Android and Windows packages, from `logos/` (see [Native packages](#native-packages-native)) |
 | `npm run plugin:build` | The Figma plugin panel, `figma-plugin/ui.html`, from `figma-plugin/src/ui.html` |
 
 `src/generated/`, `public/svg/`, `public/data/` and `public/downloads/` are generated and git-ignored. CI
@@ -82,7 +83,7 @@ Figma MCP tools, with the snippets in `scripts/figma/` (see its README):
    `logos/wordmark/<slug>.svg` and `logos/manifest.json` (name, code, category, group, types, website, colors, mono,
    raster, source, license, `addedIn` / `addedAt`), optimized with SVGO and with ids prefixed per file. It lists the
    logos that hold a raster image or a filter, to check by hand.
-5. Run `npm test` (counts, unique slugs and code names, clean SVGs, mono check) and review the diff in `logos/`.
+5. Run `npm run native:build` (the Swift files are committed), then `npm test` (counts, unique slugs and code names, clean SVGs, mono check) and review the diff in `logos/`.
    New brands need their `addedIn` / `addedAt` in the script.
 6. Run `npm run build`: it regenerates the site data and the Download all ZIPs (both git-ignored).
 
@@ -191,6 +192,31 @@ type-check it and check tree-shaking.
 - To publish an older release, dispatch from `dev` with that release as the source (`-f 'inputs[source]=<tag or commit>'`),
   always oldest first: each publish takes the `latest` dist-tag.
 - npm never accepts the same version twice: bump every `packages/*/package.json` before publishing again.
+
+## Native packages (`native/`)
+
+| Package | Where | For |
+| ------- | ----- | --- |
+| `LiteDSLogos` | `Package.swift` (repo root), `native/apple` | SwiftUI |
+| `io.github.rahmanhp:liteds-logos` | `native/android/logos` | Jetpack Compose |
+| `LiteDS.Logos` | `native/windows/LiteDS.Logos` | WinUI 3, drawn with Win2D |
+
+- `npm run native:build` turns `logos/` into Swift, Kotlin and C# data (`scripts/build-native.ts`). None of these
+  platforms draws SVG by itself, so `scripts/native/scene.ts` compiles each logo into a short list of drawing steps (the
+  format is described at its top) and a small player per platform draws them: `ScenePlayer.swift`, `LogoScene.kt` and
+  `ScenePlayer.cs`. A new kind of step has to be added to all three. An SVG feature the compiler doesn't know stops
+  the build.
+- The Swift files are committed because Swift Package Manager reads the repository; the Kotlin and C# files are
+  built where they are needed.
+- The version is the one in `package.json`: Gradle and MSBuild read it, and Swift uses the release tag.
+- The Android library is built with older versions of Kotlin and Compose on purpose: apps need at least the versions a
+  library is built with. Raise them only for a reason.
+- `native.yml` compiles and tests all three when their code or the logos change, and draws every logo on each system
+  (the `renders-*` artifacts). The cloud sandbox can run the Swift data tests, the Android tests and the Windows
+  compile on Linux; SwiftUI and WinUI drawing only run in that workflow.
+- Publish after the deploy: Actions → **Publish native packages** on `main`, *Dry run* first. Maven Central needs the
+  four secrets of the `release` environment; NuGet uses Trusted Publishing. Swift has no publish step: it is out as soon
+  as the release tag exists.
 
 ## Figma plugin (`figma-plugin/`)
 

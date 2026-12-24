@@ -1,0 +1,60 @@
+## Installation
+
+Needs WinUI 3 with Windows App SDK 1.8 or later, .NET 8 or later and Windows 10 1809 or later. Add the package from NuGet:
+
+```powershell
+dotnet add package LiteDS.Logos
+```
+
+The logos are drawn with Win2D, which comes with the package. Build your app for x64, x86 or ARM64, not Any CPU.
+
+## Basic usage
+
+Pick a brand from `LiteLogos` with `x:Bind` and show it with `LiteLogo`.
+
+```xaml
+<StackPanel xmlns:logos="using:LiteDS.Logos">
+    <logos:LiteLogo Logo="{x:Bind logos:LiteLogos.Github}" Type="Wordmark" Size="24" />
+</StackPanel>
+```
+
+The same in C#:
+
+```csharp
+using LiteDS.Logos;
+
+var logo = new LiteLogo { Logo = LiteLogos.Github, Type = LogoType.Wordmark, Size = 24 };
+```
+
+## Properties
+
+`Size` is the height; the width follows the logo’s proportions.
+
+| Property | Type | Default |
+| --- | --- | --- |
+| `Logo` | `LiteLogoData` | required |
+| `Type` | `LogoType` | `Icon` |
+| `Size` | `double` | `32` |
+| `Mono` | `bool` | `false` |
+| `Title` | `string` | Brand name |
+
+## Mono
+
+`Mono` draws the logo in its `Foreground`, for brands that allow a one-color logo. Other logos keep their colors.
+
+```xaml
+<logos:LiteLogo Logo="{x:Bind logos:LiteLogos.Vercel}" Mono="True"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+```
+
+## Every logo
+
+`LiteLogos.All` lists every brand with its name, slug, types and whether it has a mono version, for a picker of your own. The package adds about 5 MB to your app, whichever logos you use.
+
+## Accessibility
+
+Logos follow the same rules in every package.
+
+<Callout title="Named by default">
+  Narrator reads the brand name as an image. Set `Title=""` when the name is already next to the logo: Narrator then skips it.
+</Callout>

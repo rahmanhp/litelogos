@@ -63,11 +63,11 @@ test.describe("request a logo", () => {
 test.describe("packages", () => {
   test("lists the packages, the CDN, the plugin and the downloads", async ({ page }) => {
     await openPage(page, "/packages");
-    const packages = ["logos", "logos-react", "logos-vue", "logos-react-native", "logos-svelte", "logos-astro", "logos-angular"].map((name) => `@liteds/${name}`);
+    const packages = ["logos", "logos-react", "logos-vue", "logos-react-native", "logos-svelte", "logos-astro", "logos-angular"].map((name) => `@liteds/${name}`).concat("LiteDSLogos", "liteds-logos", "LiteDS.Logos");
     for (const name of [...packages, "jsDelivr", "Lite Logos for Figma", "Lite Logos on Figma Community", "ZIP · SVG and PNG"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-    // The cards keep the npm order, and every package has a row in Versions.
+    // The cards keep this order, and every package has a row in Versions.
     const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
     expect(headings.slice(0, packages.length)).toEqual(packages);
     for (const name of packages) await expect(page.getByRole("cell", { name, exact: true })).toBeVisible();

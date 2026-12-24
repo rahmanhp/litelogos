@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@liteds/css";
 @import "@liteds/react/styles.css";
+/* Megabytes of logo data and no class names. */
+@source not "../../native";
 
 /* Site only: smooth in-page scrolling (Next turns it off between routes, `data-scroll-behavior` on <html>). */
 html {

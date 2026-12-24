@@ -43,6 +43,10 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 - **`tests/unit/frameworks.test.ts`**: builds the Vue, React Native (against a stand-in react-native-svg), Svelte,
   Astro and Angular packages: they render (or compile, for every Astro and Svelte file) with the same props, titles
   and unique ids, work with `require()` where they ship CommonJS, and type-check.
+- **`tests/unit/native.test.ts`**: the data of the Swift, Android and Windows packages: every logo compiles into
+  drawing steps the players know, names are unique, and the committed Swift files are up to date. Each package also has
+  its own tests in `native/` (XCTest, JUnit with Robolectric, and a small WinUI app) that draw every logo, run by
+  `native.yml` on macOS, Ubuntu and Windows.
 
 ## End-to-end tests — `tests/e2e`
 

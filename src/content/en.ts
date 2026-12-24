@@ -78,7 +78,7 @@ export const en = {
     code: {
       copy: "Copy code",
       copied: "Copied",
-      languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", "react-native": "React Native", angular: "Angular", text: "Text", css: "CSS", svg: "SVG" },
+      languages: { bash: "Terminal", tsx: "React", jsx: "React", ts: "TypeScript", js: "JavaScript", html: "HTML", vue: "Vue", svelte: "Svelte", astro: "Astro", "react-native": "React Native", angular: "Angular", swift: "Swift", kotlin: "Kotlin", gradle: "Gradle", xaml: "XAML", csharp: "C#", powershell: "Terminal", text: "Text", css: "CSS", svg: "SVG" },
       /** Tabs on an install command; the pick is remembered for every page. */
       packageManager: "Package manager",
       packageManagers: { npm: "npm", pnpm: "pnpm", yarn: "yarn", bun: "bun" },
@@ -287,9 +287,12 @@ export const en = {
   packages: {
     title: "Packages & tools",
     description:
-      "Use Lite Logos the way your project works: packages for JavaScript, React, Vue, React Native, Svelte, Astro and Angular, a CDN, a Figma plugin and library, or one ZIP with everything.",
+      "Use Lite Logos the way your project works: packages for JavaScript, React, Vue, React Native, Svelte, Astro, Angular, Swift, Android and Windows, a CDN, a Figma plugin and library, or one ZIP with everything.",
     soon: "Coming soon",
     viewNpm: "View on npm",
+    viewSwift: "View on GitHub",
+    viewMaven: "View on Maven Central",
+    viewNuget: "View on NuGet",
     readDocs: "Read the docs",
     copyUrl: "Copy URL",
     copied: "Copied",
@@ -303,6 +306,12 @@ export const en = {
       { name: "@liteds/logos-astro", eyebrow: "Astro", docs: "astro", text: "Astro components rendered to plain SVG, with no client JavaScript." },
       { name: "@liteds/logos-angular", eyebrow: "Angular", docs: "angular", text: "A standalone <lite-logo> component plus logo data for every brand." },
     ],
+    /** One card per native package, after the npm ones. */
+    native: {
+      swift: { name: "LiteDSLogos", eyebrow: "Swift", docs: "swift", text: "A SwiftUI view for every brand, for iOS, iPadOS and macOS, with size, type, mono and title parameters." },
+      android: { name: "liteds-logos", eyebrow: "Android", docs: "android", text: "Jetpack Compose logos with size, type, mono and title parameters. Works with or without Material." },
+      windows: { name: "LiteDS.Logos", eyebrow: "Windows", docs: "windows", text: "A WinUI 3 control for every brand, with Size, Type, Mono and Title properties." },
+    },
     cdn: { eyebrow: "CDN", title: "jsDelivr", text: "Link to any logo without installing anything. Good for prototypes and plain HTML.", label: "URL" },
     plugin: { eyebrow: "Figma plugin", title: "Lite Logos for Figma", text: "Search all 2,516 logos inside Figma and place them on the canvas as clean vectors, in color or mono.", open: "Open in Figma", guide: "Plugin guide", review: "Coming soon. It opens here once it’s published." },
     library: { eyebrow: "Figma library", title: "Lite Logos on Figma Community", text: "Every logo as a component with a Type variant, ready to publish as a team library.", duplicate: "Duplicate file", open: "Open in Figma", review: "Coming soon. It opens here once it’s published." },

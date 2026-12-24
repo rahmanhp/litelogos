@@ -2,7 +2,8 @@
 
 A free library of brand logos as clean SVGs — 2,516 logos of 1,981 brands in 23 categories, each an Icon or a
 Wordmark in the brand's own colors — with a website to browse, copy and download them, npm packages for seven
-frameworks, a CDN, a Figma plugin and a Figma Community file. Part of the Lite ecosystem with
+frameworks, native packages for [Swift](native/apple/README.md), [Android](native/android/logos/README.md) and
+[Windows](native/windows/LiteDS.Logos/README.md), a CDN, a Figma plugin and a Figma Community file. Part of the Lite ecosystem with
 [Lite Design System](https://litedesignsystem.vercel.app) and [Lite Icons](https://liteicons.vercel.app).
 
 **Live:** [litelogos.vercel.app](https://litelogos.vercel.app) — coming soon until the full release (built on `dev`).
@@ -49,6 +50,7 @@ src/content/     # Copy (en.ts), nav tree, docs and page MDX
 src/generated/   # Logo data for the site, from logos/ (npm run logos:data, git-ignored)
 src/lib/         # Site facts (site.ts), logos, search, bundle, SEO / JSON-LD
 logos/           # Logo source: icon/<slug>.svg, wordmark/<slug>.svg, manifest.json
+native/          # Swift, Android and Windows packages, with data generated from logos/ (npm run native:build)
 packages/        # @liteds/logos* npm packages, generated from logos/ (npm run package:build)
 scripts/         # Release tooling; logo extraction, site data, Download all ZIPs, package builds
 tests/           # Vitest unit tests and Playwright e2e/accessibility tests

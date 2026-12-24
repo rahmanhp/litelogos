@@ -16,6 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "logos:extract": "tsx scripts/extract-logos.ts",
     "package:build": "tsx scripts/build-package.ts",
+    "native:build": "tsx scripts/build-native.ts",
     "package:pack": "npm run package:build && for d in packages/*/; do (cd \"$d\" && npm pack --dry-run 2>&1 | tail -4); done",
     "pretest": "npm run logos:data",
     "test": "vitest run",

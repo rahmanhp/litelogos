@@ -2,10 +2,10 @@ Lite Logos — License and Trademark Notice
 
 Copyright (c) 2026 Rahman HP (code only, not the logos)
 
-1. The logos are not ours. Every logo in this repository and in the @liteds/logos* packages is a trademark of its
-   owner. Lite Logos (https://litelogos.vercel.app) does not own the logos and grants no rights to them. Including a
-   logo here implies no affiliation with, or endorsement by, its owner. Use a logo only to refer to its brand, and
-   follow that brand's own guidelines. Owners can ask for a logo to be removed at
+1. The logos are not ours. Every logo in this repository and in its packages is a trademark of its owner. Lite
+   Logos (https://litelogos.vercel.app) does not own the logos and grants no rights to them. Including a logo here
+   implies no affiliation with, or endorsement by, its owner. Use a logo only to refer to its brand, and follow
+   that brand's own guidelines. Owners can ask for a logo to be removed at
    https://github.com/rahmanhp/litelogos/issues.
 
 2. Sources. Logos marked "SVG Logos collection" in logos.json come from the SVG Logos collection
@@ -13,8 +13,10 @@ Copyright (c) 2026 Rahman HP (code only, not the logos)
    brand's published logo and carry no license from Lite Logos. Either way, CC0 or not, the
    trademark rights of the owner still apply.
 
-3. The code. The code in the @liteds/logos* packages (the helpers and components that render the logos) may be used,
-   copied and modified free of charge in personal and commercial projects. No credit is required.
+3. The code. The code in the @liteds/logos* npm packages and in the native packages (LiteDSLogos for Swift,
+   io.github.rahmanhp:liteds-logos for Android, LiteDS.Logos for Windows), meaning the helpers and components that
+   render the logos, may be used, copied and modified free of charge in personal and commercial projects. No credit is
+   required.
 
 4. No reselling. You may not sell, rent, license or sublicense the packages or their code, modified or not, on their own
    or as a logo pack, logo library or similar product, or publish them as your own. Using them inside a larger work that

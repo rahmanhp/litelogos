@@ -1,0 +1,11 @@
+<Window
+    x:Class="TestApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:logos="using:LiteDS.Logos">
+  <StackPanel x:Name="Root" Loaded="OnLoaded">
+    <logos:LiteLogo x:Name="Github" Logo="{x:Bind logos:LiteLogos.Github}" />
+    <logos:LiteLogo x:Name="Wordmark" Logo="{x:Bind logos:LiteLogos.Github}" Type="Wordmark" Size="24" Mono="True" Foreground="Red" Title="Our code" />
+    <logos:LiteLogo x:Name="Decorative" Logo="{x:Bind logos:LiteLogos.Vercel}" Title="" />
+  </StackPanel>
+</Window>
