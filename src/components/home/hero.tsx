@@ -3,7 +3,7 @@ import { Button } from "@liteds/react/button";
 import NextLink from "@/components/site/link";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
-import { BRANDS, CATEGORIES, LOGOS } from "@/lib/logos";
+import { BRANDS, CATEGORIES, LOGOS, TYPES } from "@/lib/logos";
 import { hrefOf } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { LogoRows } from "./logo-rows";
@@ -15,9 +15,9 @@ const t = copy.home;
 export function Hero() {
   const stats = [
     { value: LOGOS.length.toLocaleString("en-US"), label: t.stats.logos },
-    { value: String(CATEGORIES.length), label: t.stats.categories },
     { value: BRANDS.length.toLocaleString("en-US"), label: t.stats.brands },
-    { value: "SVG", label: t.stats.format },
+    { value: String(CATEGORIES.length), label: t.stats.categories },
+    { value: String(TYPES.length), label: t.stats.types },
   ];
   return (
     <div className={cn(GUTTER, "flex flex-col gap-10 pt-10 md:pt-18")}>

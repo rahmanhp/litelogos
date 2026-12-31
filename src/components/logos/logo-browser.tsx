@@ -221,7 +221,7 @@ export function LogoBrowser() {
       <aside
         ref={filtersRef}
         aria-label={t.filters}
-        className="sticky top-16 hidden -mb-[calc(100dvh-4rem)] h-[calc(100dvh-4rem)] w-68 shrink-0 flex-col gap-6 px-5 pt-6 pb-[calc(2rem+var(--covered,0px))] wide:flex"
+        className="sticky top-16 hidden -mb-[calc(100dvh-4rem)] h-[calc(100dvh-4rem)] w-74 shrink-0 flex-col gap-6 px-8 pt-6 pb-[calc(2rem+var(--covered,0px))] wide:flex"
       >
         <div className="flex flex-col gap-2.5">
           <p className="text-caption font-medium text-fg-muted">{t.type}</p>
@@ -335,7 +335,7 @@ export function LogoBrowser() {
 
         <div className="px-5 md:px-8">
           {results.length === 0 ? (
-            <EmptyState className="mt-6 py-16">
+            <EmptyState className="mt-10 py-16">
               <EmptyStateIcon>
                 <MagnifyingStrokeIcon />
               </EmptyStateIcon>
@@ -356,7 +356,7 @@ export function LogoBrowser() {
                     <section
                       key={chunk.key}
                       data-category={browsing ? chunk.key : undefined}
-                      className={cn("[content-visibility:auto]", browsing && "pt-6 pb-4")}
+                      className="pt-6 pb-4 [content-visibility:auto]"
                       style={{ containIntrinsicSize: guess(chunk.logos.length, view) }}
                     >
                       {browsing && (

@@ -146,3 +146,21 @@ test("all logos come in sections by category, a category or a search does not", 
   await page.getByRole("searchbox", { name: "Search logos" }).fill("github");
   await expect(results.getByRole("heading", { level: 2 })).toHaveCount(0);
 });
+
+test("the space around the grid is the same for all, a category and a search", async ({ page }) => {
+  const spaces = [];
+  for (const query of ["", "?category=Browser", "?q=git"]) {
+    await openPage(page, `/logos${query}`);
+    const region = page.getByRole("main").getByRole("region");
+    await expect(region.getByRole("heading")).toHaveCount(query ? 0 : 23);
+    spaces.push(
+      await region.evaluate((el) => {
+        // Padding, as the last section is not drawn until it is on the screen.
+        const [first, last] = [getComputedStyle(el.firstElementChild!), getComputedStyle(el.lastElementChild!)];
+        return [getComputedStyle(el).marginTop, first.paddingTop, last.paddingBottom];
+      }),
+    );
+  }
+  expect(spaces[1]).toEqual(spaces[0]);
+  expect(spaces[2]).toEqual(spaces[0]);
+});

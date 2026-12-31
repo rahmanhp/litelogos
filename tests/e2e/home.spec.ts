@@ -81,3 +81,9 @@ test.describe("moving rows of logos on Home", () => {
     await expect(page.getByRole("button", { name: "Play the logos" })).toBeFocused();
   });
 });
+
+test("Home shows the numbers of the library", async ({ page }) => {
+  await openPage(page, "/");
+  const stats = page.locator("dl").first().locator("> div");
+  expect(await stats.evaluateAll((all) => all.map((stat) => `${stat.querySelector("dd")!.textContent} ${stat.querySelector("dt")!.textContent}`))).toEqual(["2,516 Logos", "1,981 Brands", "23 Categories", "2 Types"]);
+});

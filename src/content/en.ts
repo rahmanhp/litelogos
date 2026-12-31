@@ -107,7 +107,7 @@ export const en = {
     lead: "Icons and wordmarks for the tools, apps and companies you build with, as clean SVG. Copy them as SVG or React, drop them into Figma, or download PNG. Lite Logos is the logo set of the Lite Design System.",
     browse: "Browse logos",
     start: "Get Started",
-    stats: { logos: "Logos", categories: "Categories", brands: "Brands", format: "Format" },
+    stats: { logos: "Logos", brands: "Brands", categories: "Categories", types: "Types" },
     rows: { label: "Logos from the library as icons, as wordmarks and in mono. Pick one to open its page.", names: ["Icons", "Wordmarks", "Mono logos"], pause: "Pause the logos", play: "Play the logos" },
     styles: {
       eyebrow: "Variants",
