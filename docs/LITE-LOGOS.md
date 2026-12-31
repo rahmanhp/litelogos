@@ -9,8 +9,13 @@ session; PRD.md holds the product requirements.
   project standard (docs, tooling, content pages, tokens); Lite Icons is the closest sibling (logo pipeline,
   packages, browser, Figma plugin). "Lite UI" and "Lite family" are retired names.
 - **Site on Lite:** `@liteds/css` and `@liteds/react` (exact prerelease versions, as in Lite Icons),
-  `@liteds/icons-react` for UI icons, Manrope and JetBrains Mono, Light and Dark. Inter, `lite-icons-react` and the
-  local `globals.css` tokens of the coming-soon page go away.
+  `@liteds/icons-react` for UI icons, Lite Fonts, Light and Dark.
+- **Header:** Logos, Get Started, Brands, Resources, on every page. Support and Legal are in the sidebar and the footer.
+- **`/logos` keeps its own sidebar.** It filters (type and category); it is not the docs sidebar. All logos come in sections per
+  category.
+- **Addresses:** short, never `/docs/...`. `/packages` is gone: how to install is `/setup/<platform>`, with a page per framework at
+  `/setup/web/<framework>`; the ZIP files and the CDN are on `/download`.
+- **Home:** three endless rows of random logos, the one exception to "no motion on Home". The logos themselves never move or change.
 - **No database:** no Upstash, no `/stats`, nothing stored on a server. Request a logo is a form that opens a
   prefilled issue in `rahmanhp/litelogos` (the browser builds the URL); removal requests go through
   its Issues too. Bundle and theme live in
@@ -29,7 +34,7 @@ session; PRD.md holds the product requirements.
   with the site.
 - **Figma plugin code:** built on `dev` (20 Dec 2026) from `Plugin / Design` in the Lite Logos Figma file: `figma-plugin/` (see its README); published after the full site is live.
 - **Content pages:** MDX at build time, static routes, one typed nav tree with a `ready` flag (ecosystem standard).
-- **Release:** the full site ships as a re-released 0.0.0 (Reset version in DEVELOPMENT.md).
+- **Release:** 0.0.3 goes out together with Lite 0.0.3, Lite Fonts 0.0.2 and Lite Icons 0.0.3 (RULES.md).
 
 ## Done
 
@@ -44,20 +49,36 @@ session; PRD.md holds the product requirements.
 | C5 (Dec 18, 2026) | CHANGELOG 0.0.0 and `/changelog` written by hand; every check (lint, types, 72 unit, build, 210 e2e/axe on desktop and mobile); Dependabot PR #1 merged after a full test run |
 | Review fixes (Dec 18, 2026) | Favicon is the Lite mark and follows the site theme; "Find a page" in the menu drawer (like the Lite sidebar) and Lite ecosystem links in the docs sidebar and drawer; On this page marks only the current section (`@liteds/react` 0.0.0-next.3); wordmarks with black lettering get a white-lettering copy in Dark (`public/svg-dark`, 290 wordmarks, e.g. Slack); e2e checks every route for horizontal scroll at 1440, 1024, 768 and 375 |
 | C1 | Docs rewritten to the current decisions on the Lite standard (this file, PRD, CLAUDE, NOTES, DEVELOPMENT, TESTING, README); `tag.yml` gets `retag`; CI actions updated to the versions Lite uses |
+| 0.0.3 site (Dec 31, 2026) | Static export, new addresses with redirects, category pages, Setup per platform, logo pages with real use, code per platform and prompts, sections on `/logos`, moving rows on Home, Lite Fonts, floating scroll bars, plugin panel with Lite dropdown |
 
-## Next (stage C, on `dev`, no release)
+## Site map
 
-1. **Rahman reviews the preview again** (https://litelogos-dev.vercel.app) at 1440, 1024, 768 and 375, Light and
-   Dark; fixes go straight to code on `dev` (RULES.md, Design: during v0 Figma is not updated along the way).
+| Address | What |
+| --- | --- |
+| `/logos`, `/logos/<slug>` | The browser, and one page per brand |
+| `/get-started`, `/icon-and-wordmark`, `/size-and-color`, `/accessibility`, `/figma-plugin`, `/download` | Get Started |
+| `/setup/web` (and `/setup/web/<framework>`), `/setup/apple`, `/setup/android`, `/setup/windows`, `/setup/react-native` | Setup |
+| `/brands`, `/categories`, `/request-a-logo`, `/trademarks` | Brands |
+| `/resources`, `/faq`, `/changelog` | Resources |
+| `/support` | Help, bugs, requests, security, PayPal |
+| `/legal`, `/legal/license`, `/legal/terms`, `/legal/privacy` | Legal |
 
-Later: the release (stage 10) together with Lite and Lite Icons; then, last, the Figma plugins of Lite, Lite Icons
-and Lite Logos and their release.
+## Where things live
+
+- Navigation: `src/content/nav.ts` (sidebar, search, pager, footer, sitemap). Texts: `src/content/`.
+- Logo pages: the example screen is `src/components/logos/logo-in-use.tsx`, its texts `src/content/logo-page.ts`. A brand without
+  an icon, a wordmark or mono gets only the examples it can have.
+- Code and prompts per platform: `src/lib/logo-code.ts`. Colors are added once at build time by `scripts/logo-code.ts` into
+  `src/generated/logo-code.ts`, with a placeholder for the name, so the pages stay small.
+- The moving rows on Home: `src/components/home/logo-rows.tsx`.
+- Home's What's new: versions and dates from `CHANGELOG.md`, words from `src/content/whats-new.ts`.
+- Scroll bars: `src/lib/scroll-bars.ts`, the same file as in `lite`; the Figma plugin uses it too.
 
 ## Decided on 17 Dec 2026
 
 - **License, like logos.lndev.me (the benchmark):** no license and no credit required for the logos. They stay
   trademarks of their owners; Lite Logos grants no rights to them and implies no affiliation or endorsement; check
-  each brand's guidelines before use. The packages may not be resold; the site code and tooling are public to read only (© Rahman HP). `/license` and the
+  each brand's guidelines before use. The packages may not be resold; the site code and tooling are public to read only (© Rahman HP). `/legal/license` and the
   footer say this; the footer line "Free to use with credit" in the Figma Application pages is now the trademark
   note.
 - **Requests and removals:** through the Issues of `rahmanhp/litelogos` (the Request a logo form; owners ask for a

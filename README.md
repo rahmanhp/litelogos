@@ -7,7 +7,7 @@ frameworks, native packages for [Swift](native/apple/README.md), [Android](nativ
 [Lite Design System](https://litedesignsystem.vercel.app), [Lite Icons](https://liteicons.vercel.app) and
 [Lite Fonts](https://litefonts.vercel.app).
 
-**Live:** [litelogos.vercel.app](https://litelogos.vercel.app) — coming soon until the full release (built on `dev`).
+**Live:** [litelogos.vercel.app](https://litelogos.vercel.app).
 
 All logos are trademarks of their respective owners. Lite Logos provides them for identification only; no
 endorsement is implied.
@@ -17,10 +17,10 @@ endorsement is implied.
 | Aspect | Choice |
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
-| Styling | Lite: `@liteds/css` (Lite tokens, Tailwind CSS v4) and `@liteds/react`, Manrope |
+| Styling | Lite: `@liteds/css` (Lite tokens, Tailwind CSS v4) and `@liteds/react`, Lite Fonts (`@liteds/fonts`) |
 | UI icons | `@liteds/icons-react` |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
-| Hosting | Vercel |
+| Hosting | Vercel, static export |
 | Design | Figma |
 
 ## Getting Started
@@ -29,6 +29,11 @@ endorsement is implied.
 npm ci        # Node version from .nvmrc
 npm run dev   # http://localhost:3000
 ```
+
+## Pages
+
+`/` home · `/logos` logo browser · `/logos/<slug>` one page per brand · `/get-started` · `/setup/<platform>` · `/download` ·
+`/brands` · `/resources` · `/support` · `/legal`. The full map is in [docs/LITE-LOGOS.md](docs/LITE-LOGOS.md).
 
 ## Checks
 
@@ -69,12 +74,15 @@ docs/            # Plan and decisions, release checklist, SEO notes, archived no
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes |
 | [`docs/RELEASE-CHECKLIST.md`](./docs/RELEASE-CHECKLIST.md) | Checklist for the next release |
 | [`docs/SEO.md`](./docs/SEO.md) | Metadata, structured data, sitemap, IndexNow, Search Console |
+| [`docs/VERCEL-LIMITS.md`](./docs/VERCEL-LIMITS.md) | Static export, redirects and previews |
+| [`SECURITY.md`](./SECURITY.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Reporting a security problem, sending a change |
 | `CLAUDE.md`, `NOTES.md` | Working rules for Claude |
 
 ## Feedback
 
 [Request a logo](https://litelogos.vercel.app/request-a-logo), or [open an issue](https://github.com/rahmanhp/litelogos/issues/new/choose)
 to report a bug, make a suggestion or ask for the removal of a logo you own. Questions and ideas go to [Discussions](https://github.com/rahmanhp/litelogos/discussions).
+Security problems go to a [private report](SECURITY.md). Before you send code, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

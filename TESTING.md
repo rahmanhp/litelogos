@@ -23,13 +23,17 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 ## Unit tests
 
 - **`scripts/__tests__/prebump.test.ts`**: the release version from commit types and `RELEASE_AS`.
-- **`tests/unit/seo.test.ts`**: every sitemap URL carries `SITE.releaseDate`, previews are blocked in `robots.txt`,
+- **`tests/unit/seo.test.ts`**: previews are blocked in `robots.txt`,
   JSON-LD types and escaping, and `SITE.version` equals `package.json`.
 
 - **`tests/unit/build-data.test.ts`**: which logos are "ink" (one dark color) and render in `currentColor`.
 - **`tests/unit/search.test.ts`**, **`bundle.test.ts`**, **`content.test.ts`**, **`sitemap.test.ts`**: logo search
   ranking, the bundle store and its ZIP layout (`lite-logos-bundle/`), the nav tree against the MDX files, and the
-  sitemap's `/logos` paths.
+  sitemap's paths and dates.
+- **`vercel.test.ts`**: the redirects of `vercel.json` lead to pages that exist, and which pushes Vercel builds.
+- **`logo-code.test.ts`**: the code and the prompt of a logo page, per platform and per kind of logo.
+- **`whats-new.test.ts`**, **`keyboard.test.ts`**, **`figma-plugin.test.ts`**: a highlight for every version, no keyboard by itself
+  on touch, and a plugin panel that is up to date with its source.
 - **`tests/unit/components/*.test.tsx`** (jsdom): Add to bundle, the bundle dialog and the logo panel.
 - **`tests/unit/logos.test.ts`**: the logo data from `npm run logos:extract`: 1,981 brands, 2,516 logos, 23
   categories; unique slugs and code names; every manifest entry has its SVG files and the other way round; clean,
@@ -50,7 +54,7 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 
 ## End-to-end tests — `tests/e2e`
 
-Playwright starts the production server (`npm run start`), so build first (`prebuild` runs `logos:data` and
+Playwright serves the static export (`npm run start`, which follows `vercel.json` too), so build first (`prebuild` runs `logos:data` and
 `logos:downloads`). In the cloud sandbox:
 
 ```bash
@@ -59,13 +63,17 @@ PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e -- --trace o
 ```
 
 - **`pages.spec.ts`**: every route in `ROUTES` (`helpers.ts`) has one H1, a description and the canonical URL; 404
-  for unknown pages and brands; the brand page (types, downloads, usage tabs); Request a logo (required name, the
-  prefilled GitHub issue); Packages (names, Figma library, ZIPs); sitemap with every brand page, robots,
+  for unknown pages and brands; the brand page (types, downloads, install, eight more brands); Request a logo (required name, the
+  prefilled GitHub issue); Download (ZIPs, packages, guides); old addresses; sitemap with every brand page, robots,
   IndexNow key; the version chip.
 - **`browser.spec.ts`**: search, no results, type and category filters, details panel (sheet on phones), copy SVG,
-  the "/" shortcut, Download all.
+  the "/" shortcut, Download all, the filters that stay put, and the sections per category.
+- **`home.spec.ts`**: the moving rows of logos on Home, also with Reduce Motion and the keyboard.
+- **`logo-page.spec.ts`**: the preview, code per platform, Copy prompt, Copy page, share, Previous and Next.
+- **`platform.spec.ts`**, **`install-command.spec.ts`**, **`scroll-bars.spec.ts`**: the platform picker, the npm, pnpm, yarn and bun
+  tabs, and the floating scroll bars.
 - **`bundle.spec.ts`**: adds logos in Color and Mono and checks the ZIP's files.
-- **`figma-plugin.spec.ts`**: the Figma plugin panel (`figma-plugin/ui.html`): loads the list, type switch, select,
+- **`figma-plugin.spec.ts`**: the Figma plugin panel (`figma-plugin/ui.html`): loads the list, type switch, height, select,
   detail bar, Insert, Copy name, no results.
 - **`site.spec.ts`**: search finds logos, categories, pages and offers a request; header links; favicon follows the
   site theme; "Find a page", the sections that start open and the Lite ecosystem links in the sidebar and drawer; theme

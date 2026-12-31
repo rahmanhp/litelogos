@@ -1,51 +1,33 @@
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { en as copy } from "@/content/en";
-import { hrefOf } from "@/lib/nav";
-import { FIGMA_FILE_HREF, FIGMA_PLUGIN_HREF, SITE } from "@/lib/site";
+import { DOC_ENTRIES } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 import { SiteLogo } from "./site-logo";
 
 type FooterLink = { label: string; href: string | null; external?: boolean };
 
 const t = copy.site.footer;
 
+/** A page of the site, by the slug and under the name it has in the nav tree. */
+const link = (slug: string): FooterLink => {
+  const entry = DOC_ENTRIES.find(({ page }) => page.slug === slug);
+  return { label: entry?.page.label ?? slug, href: entry?.href ?? null };
+};
+
 /** Each column lists only links that exist yet; a column with none is left out. */
 function columns(): { title: string; links: FooterLink[] }[] {
   return [
-    {
-      title: t.columns.product,
-      links: [
-        { label: t.browse, href: "/logos" },
-        { label: t.documentation, href: hrefOf("") },
-        { label: t.packages, href: hrefOf("packages", "page") },
-        { label: t.changelog, href: hrefOf("changelog", "page") },
-      ],
-    },
-    {
-      title: t.columns.resources,
-      links: [
-        { label: t.figmaPlugin, href: FIGMA_PLUGIN_HREF, external: SITE.figmaPluginUrl !== null },
-        { label: t.figmaCommunity, href: FIGMA_FILE_HREF, external: SITE.figmaFileUrl !== null },
-        { label: t.request, href: hrefOf("request-a-logo", "page") },
-        { label: t.support, href: SITE.supportUrl, external: true },
-      ],
-    },
+    { title: t.columns.explore, links: ["logos", "get-started", "brands", "download", "support"].map(link) },
+    { title: t.columns.resources, links: ["figma-plugin", "faq", "changelog"].map(link) },
     {
       title: t.columns.ecosystem,
       links: [
         { label: t.lite, href: SITE.ecosystem.lite, external: true },
-        { label: t.liteIcons, href: SITE.ecosystem.liteIcons, external: true },
         { label: t.liteFonts, href: SITE.ecosystem.liteFonts, external: true },
+        { label: t.liteIcons, href: SITE.ecosystem.liteIcons, external: true },
       ],
     },
-    {
-      title: t.columns.legal,
-      links: [
-        { label: t.trademarks, href: hrefOf("trademarks", "page") },
-        { label: t.license, href: hrefOf("license", "page") },
-        { label: t.terms, href: hrefOf("terms", "page") },
-        { label: t.privacy, href: hrefOf("privacy", "page") },
-      ],
-    },
+    { title: t.columns.legal, links: ["trademarks", "license", "terms", "privacy"].map(link) },
   ]
     .map((column) => ({ ...column, links: column.links.filter((link) => link.href) }))
     .filter((column) => column.links.length > 0);

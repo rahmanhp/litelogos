@@ -20,7 +20,7 @@ and honours removal requests.
 | Aspect | Choice |
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
-| Styling | Lite: `@liteds/css` (tokens, Tailwind CSS v4 utilities, no Tailwind defaults) and `@liteds/react` components, Manrope and JetBrains Mono |
+| Styling | Lite: `@liteds/css` (tokens, Tailwind CSS v4 utilities, no Tailwind defaults) and `@liteds/react` components, Lite Fonts (`@liteds/fonts`) |
 | Theming | Lite Light and Dark, following the device until the visitor picks one (`liteds:theme`) |
 | Icons (UI) | Lite Icons (`@liteds/icons-react`) |
 | Logo source | Figma (Lite Logos (Community), page Logos) → `logos/` (SVG per type) + `logos/manifest.json` |
@@ -66,13 +66,14 @@ and honours removal requests.
   `githubLogo` (data), from the slug.
 
 ### 5.2 Home (`/`)
-- Hero with the glow (ends above the stats row), Browse logos and Get started, sample logos, stats (brands, logos,
-  categories), packages and the Lite ecosystem, as in the Figma `Application / Home`.
+- Hero, three endless rows of random logos (icons, wordmarks and mono, no labels; the logos and directions change per visit and
+  rest under the pointer or with Reduce Motion), numbers, platforms, news from the changelog and the Lite ecosystem.
 
 ### 5.3 Logo browser (`/logos`)
 - Search by name, aliases and tags (typo-tolerant), filter by category and type, Mono toggle, tile background, size.
 - Sticky toolbar on scroll; details panel (a bottom sheet on small screens): preview, copy SVG or JSX, React / SVG /
   data URI / CDN code, download SVG and PNG, add to bundle; no-results state that links to Request a logo.
+- All logos come in sections per category, with the name and the number of logos.
 - Keyboard navigation (`/`, arrows, Escape) and shareable URLs (`?q=`, `?category=`, `?type=`, `?logo=`).
 - **Bundle:** pick logos one by one, each in its own type, then download one ZIP (kept in the browser,
   `liteds:logos-bundle`).
@@ -81,13 +82,15 @@ and honours removal requests.
 
 ### 5.4 Brand pages (`/logos/<slug>`)
 - One static page per brand (1,981): H1 "<Brand> logo", every type on light and dark tiles, brand colors
-  (copyable), website and guidelines links, category, aliases, source, date added, How to use (React / SVG /
-  JavaScript) and more brands from the same category.
+  (copyable), website and guidelines links and eight more brands from the same category.
+- In use: the logo in a small screen (in a list, on its own, in mono, in a button), with code for Web, iOS, iPadOS and macOS, Android,
+  Windows and React Native; Copy prompt, Copy code, Copy page, Open in an AI tool, share; install steps; Previous and Next.
 - Unique title and description, canonical, JSON-LD (`ImageObject` per type, `BreadcrumbList`), breadcrumbs.
 
-### 5.5 Packages & tools (`/packages`)
-- Cards for the seven npm packages and the three native ones (install command, link to the registry, Read the docs), CDN (jsDelivr), the Figma plugin,
-  the Figma library and Download all, plus a versions table. The Figma plugin card shows "Coming soon" until Figma
+### 5.5 Setup and Download (`/setup/<platform>`, `/download`)
+- Setup: one page per platform (Web, Apple, Android, Windows, React Native), and one per framework at `/setup/web/<framework>`.
+  The platform picked last is remembered.
+- Download: the ZIP files, every package, the CDN (jsDelivr) and the Figma file. The Figma plugin shows "Coming soon" until Figma
   has approved it.
 
 ### 5.6 npm packages
@@ -105,24 +108,22 @@ and honours removal requests.
   with metadata. Release builds on Apple and Android leave out the logos an app doesn't use.
 
 ### 5.8 Documentation and legal
-- Docs (`/docs/…`, MDX with a sidebar, pager and search): Getting started (Overview, Icon and wordmark, Size and
-  color, SVG), Packages (one page each for JavaScript, React, Vue, React Native, Svelte, Astro, Angular, Swift, Android and Windows), Brands
-  (Categories, Request a logo, Trademarks), More (Accessibility, FAQ, Changelog); Changelog at `/changelog`.
+- Content pages in MDX with a sidebar, pager and search, at short addresses: Get Started (icon and wordmark, size and color,
+  accessibility, Figma plugin, download), Brands (categories, request a logo, trademarks), Resources (FAQ, changelog), Support, and
+  Legal (license, terms, privacy and cookies). Every section has its own page. The map is in [docs/LITE-LOGOS.md](docs/LITE-LOGOS.md).
 - **Request a logo:** a form (name, category, website, variants, guidelines, notes) that opens a prefilled issue in
   `rahmanhp/litelogos`. Built in the browser; no server, no database.
 - **Trademarks:** every logo is a trademark of its owner, provided for identification only, no endorsement implied;
   check the brand's guidelines before use; how owners ask for a removal (through the repo's Issues). Removed brands are
   left out at build time. A short trademark note sits in the footer of every page.
-- License (`/license`, like logos.lndev.me): no credit required; the logos are their owners' trademarks and Lite
+- License (`/legal/license`, like logos.lndev.me): no credit required; the logos are their owners' trademarks and Lite
   Logos grants no rights to them; sources and their licenses; the packages may not be resold; the site code is public to read only. Terms of use,
   Privacy & cookies.
 
 ### 5.9 Site chrome
-- Header (Lite Logos logo, version chip, Logos, Docs, Packages, License, search with `⌘K` / `Ctrl K`, Figma plugin,
-  theme toggle) on Lite tokens and components; a menu below 1024px.
-- Footer: product, resources (Figma Community, Request a logo, Support), Lite ecosystem (Lite Design System, Lite
-  Icons), legal (Trademarks, Terms, Privacy), "© <year> Lite Logos · Created by Rahman Haryanto" and the trademark
-  note.
+- Header on every page: Lite Logos logo, version chip, Logos, Get Started, Brands, Resources, search with `⌘K` / `Ctrl K`, theme
+  toggle; a menu on small screens.
+- Footer with Explore, Resources, Lite ecosystem and Legal, "© <year> Lite Logos · Created by Rahman Haryanto" and the trademark note.
 - Search dialog (`⌘K`) over pages and brands; a real 404.
 
 ### 5.10 Figma

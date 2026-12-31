@@ -49,14 +49,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: next-build
-          path: |
-            .next
-            !.next/cache
-            public/svg
-            public/svg-dark
-            public/data
-            public/downloads
-          include-hidden-files: true
+          path: out
           retention-days: 1
       # Smoke e2e on `dev`: here, not in a job of its own, so nothing is installed or handed over twice.
       - if: env.SMOKE_ONLY == 'true'
@@ -96,6 +89,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: next-build
+          path: out
       # The browser is cached by the Playwright version in the lockfile; system libraries are installed every run.
       - id: playwright-cache
         uses: actions/cache@v6

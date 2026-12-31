@@ -14,7 +14,7 @@ dotnet add package LiteDS.Logos
 
 Names come from the brand page on the website: `/logos/github` → `LiteLogos.Github`.
 
-Full guide: [litelogos.vercel.app/docs/windows](https://litelogos.vercel.app/docs/windows).
+Full guide: [litelogos.vercel.app/setup/windows](https://litelogos.vercel.app/setup/windows).
 
 ## Trademarks
 

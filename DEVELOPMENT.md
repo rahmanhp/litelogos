@@ -19,10 +19,11 @@ dev ──▶ staging ──▶ main
 | `staging` | Release candidate | https://litelogos-staging.vercel.app (preview) |
 | `main`    | Production        | https://litelogos.vercel.app |
 
-Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
-`docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
+Vercel builds a preview of `dev` only when the message of the last commit of a push contains `[preview]` (`ignoreCommand` in
+`vercel.json`); `staging` and `main` always build. The site is a static export (`out/`), so redirects live in `vercel.json` and
+`npm start` serves `out/`. Why: [docs/VERCEL-LIMITS.md](docs/VERCEL-LIMITS.md).
 
-These are the only branches. Develop, fix and test only on `dev`; a push to `dev` only creates a Vercel preview,
+These are the only branches. Develop, fix and test only on `dev`; a `[preview]` push makes a Vercel preview,
 which is where changes get checked. `staging` is
 updated only by `checkpoint` and `main` only by `deploy`, each after Rahman's go-ahead. Fixes to
 a feature that has not reached production go into the pending release, not a separate patch version.
@@ -46,7 +47,7 @@ Environment variables (Vercel → litelogos → Settings → Environment Variabl
 | Script | What it does |
 | ------ | ------------ |
 | `npm run dev` | Development server |
-| `npm run build` / `npm run start` | Production build and server |
+| `npm run build` / `npm run start` | Production build (`out/`) and a local server for it |
 | `npm run lint` | ESLint (Next.js rules) |
 | `npm run typecheck` | Route types + `tsc --noEmit` |
 | `npm test` | Vitest unit tests |
@@ -221,7 +222,7 @@ type-check it and check tree-shaking.
 ## Figma plugin (`figma-plugin/`)
 
 - `manifest.json`, `code.js` and the panel, `ui.html`, built from `src/ui.html` by `npm run plugin:build`
-  (`scripts/build-plugin-ui.tsx` inlines the Lite tokens, Manrope, the logo and the UI icons; a unit test fails when
+  (`scripts/build-plugin-ui.tsx` inlines the Lite tokens, Lite Sans, the Lite select and scroll bars, the logo and the UI icons; a unit test fails when
   `ui.html` is stale). It fetches `/data/logos.json` and the logo files from https://litelogos.vercel.app, so
   publish it only after the full site is live on `main`.
 - Test and publish steps are in `figma-plugin/README.md`.

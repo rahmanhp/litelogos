@@ -1,7 +1,7 @@
 import { GridFourStrokeIcon, PlusStrokeIcon, ShieldCheckStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@liteds/react/badge";
 import { Button } from "@liteds/react/button";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { OpenSearchButton } from "@/components/site/open-search-button";
 import { en as copy } from "@/content/en";
 import { CATEGORIES, LOGOS } from "@/lib/logos";

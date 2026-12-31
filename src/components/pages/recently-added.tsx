@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { LogoImage } from "@/components/logo-image";
 import { recentlyAdded } from "@/lib/brand-server";
 import { BRAND_BY_SLUG, logoOf } from "@/lib/logos";

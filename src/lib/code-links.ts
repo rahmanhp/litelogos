@@ -14,7 +14,7 @@ const CODE_LINKS: Record<string, string> = {
   "@liteds/logos-svelte": "svelte",
   "@liteds/logos-astro": "astro",
   "@liteds/logos-angular": "angular",
-  LiteDSLogos: "swift",
+  LiteDSLogos: "apple",
   "io.github.rahmanhp:liteds-logos": "android",
   "LiteDS.Logos": "windows",
   githubLogo: "javascript",

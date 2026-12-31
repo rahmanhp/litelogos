@@ -7,7 +7,7 @@ import { CodeBlock } from "@liteds/react/code-block";
 import { IconButton } from "@liteds/react/icon-button";
 import { Sheet, SheetContent, SheetTitle } from "@liteds/react/sheet";
 import { ToggleGroup, ToggleGroupItem } from "@liteds/react/toggle-group";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { useEffect, useRef, useState } from "react";
 import { LogoImage } from "@/components/logo-image";
 import { en as copy } from "@/content/en";

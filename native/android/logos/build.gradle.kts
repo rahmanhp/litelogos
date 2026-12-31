@@ -73,7 +73,7 @@ mavenPublishing {
         licenses {
             license {
                 name = "Lite Logos License and Trademark Notice"
-                url = "https://litelogos.vercel.app/license"
+                url = "https://litelogos.vercel.app/legal/license"
                 distribution = "repo"
             }
         }

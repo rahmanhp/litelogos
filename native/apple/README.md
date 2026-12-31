@@ -16,7 +16,7 @@ LiteLogoView(.vercel, mono: true, title: "")
 
 Names come from the brand page on the website: `/logos/github` → `.github`.
 
-Full guide: [litelogos.vercel.app/docs/swift](https://litelogos.vercel.app/docs/swift).
+Full guide: [litelogos.vercel.app/setup/apple](https://litelogos.vercel.app/setup/apple).
 
 ## Trademarks
 

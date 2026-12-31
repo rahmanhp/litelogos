@@ -1,31 +1,25 @@
 # SEO
 
-Phase 0 exists to get the domain indexed weeks before the full release, so every SEO basic ships with the
-coming-soon page.
-
 ## What is in place
 
 | Item | Where |
 | ---- | ----- |
 | Title, template `%s · Lite Logos`, description, keywords, canonical | `src/app/layout.tsx` |
-| Structured data: `WebSite` + `Organization` | `src/lib/structured-data.ts`, rendered in `src/app/page.tsx` |
+| Structured data: `WebSite` + `Organization` (home), `ImageObject` + `BreadcrumbList` (logo pages) | JSON-LD in the pages |
 | `sitemap.xml`, `lastModified` = the live release's date (`SITE.releaseDate`) | `src/app/sitemap.ts` |
-| `robots.txt` — production allows crawling (except `/api/`); Vercel previews return `Disallow: /` | `src/app/robots.ts` |
-| Open Graph / Twitter image (1200×630, dark) | `src/app/opengraph-image.tsx` |
-| Favicon (temporary until the logo exists) and web manifest | `src/app/icon.svg`, `src/app/manifest.ts` |
-| Server-rendered static page, fast and fully crawlable | `src/app/page.tsx` |
+| `robots.txt` — production allows crawling (except `/data/`); Vercel previews return `Disallow: /` | `src/app/robots.ts` |
+| Open Graph / Twitter image, one for all pages: `/og.png` | `src/app/og.png/route.tsx` |
+| Redirects of moved pages (`/docs/…`, `/packages`, `/license`…) | `vercel.json` |
+| Favicon and web manifest | `public/favicon-light.svg` / `-dark.svg` (follow the theme), `public/apple-touch-icon.png`, `public/icon-*.png`, `src/app/manifest.ts` |
+| One indexable page per brand with unique title, description, H1, breadcrumbs | `src/app/logos/[slug]/page.tsx` |
 | Google Search Console: HTML file (keep it forever) and the meta tag from `GOOGLE_SITE_VERIFICATION` | `public/google15f00b94d0e2a82c.html`, `src/app/layout.tsx` |
 | IndexNow key and submission | `public/4d1897b518cc068b2558ce0335b9305d.txt`, `.github/workflows/indexnow.yml` |
-
-From the full release: one page per brand at `/logos/<slug>` with a unique title and description, `ImageObject` and
-`BreadcrumbList` JSON-LD, breadcrumbs and related brands (PRD 5.4); the sitemap lists them and every ready docs page
-from the nav tree. The OG image and favicon move to the Lite Logos logo and Lite tokens.
 
 ## Sitemap `lastModified`
 
 Every URL in `/sitemap.xml` carries the live release's date: `SITE.releaseDate` in `src/lib/site.ts`, which
 `release` sets to the release day. A build without a release keeps the same date, so search engines only see pages
-as changed when a release ships. `tests/unit/seo.test.ts` checks it.
+as changed when a release ships. `tests/unit/sitemap.test.ts` checks it.
 
 ## IndexNow
 

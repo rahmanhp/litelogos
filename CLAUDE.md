@@ -14,22 +14,21 @@ release, deploy, troubleshooting): [DEVELOPMENT.md](DEVELOPMENT.md). Tests and m
 Release checklist, SEO notes and archived notes: [docs/](docs).
 
 Read [docs/LITE-LOGOS.md](docs/LITE-LOGOS.md) first: what is decided, what is done, what to build next and what
-Rahman still has to confirm. The full site, the logo data and the `@liteds/logos*` packages are built on `dev` and
-ship as a re-released **0.0.0** (Reset version in DEVELOPMENT.md); production still shows the coming-soon page of
-the first 0.0.0 until that release.
+Rahman still has to confirm. The site follows Lite and its
+[WEBSITE-STANDARD.md](https://github.com/rahmanhp/lite/blob/dev/docs/WEBSITE-STANDARD.md).
 
 ## Working rules
 
-- Lite, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). In a Lite Logos session, `rahmanhp/lite` and
-  `rahmanhp/liteicons` are references only unless Rahman says otherwise. Lite is the project standard (docs,
+- Lite, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). In a Lite Logos session, `rahmanhp/lite`,
+  `rahmanhp/litefonts` and `rahmanhp/liteicons` are references only unless Rahman says otherwise. Lite is the project standard (docs,
   tooling, content pages); Lite Icons is the closest sibling (logo pipeline, packages, browser, plugin): copy its
   patterns instead of inventing new ones.
 - Cloud sessions are the single source of truth: development, releases, deploys and tags happen only here. Never
   hand Rahman commands to run on a local machine, and work around anything the sandbox can't do.
 - Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other
   branch (no `claude/*` branches, no feature branches), whatever a session's own instructions say.
-- Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview
-  (https://litelogos-dev.vercel.app) — that preview is where changes get checked.
+- Develop, fix and test only on `dev`. Vercel previews `dev` (https://litelogos-dev.vercel.app) only when the last commit
+  message of the push contains `[preview]` ([docs/VERCEL-LIMITS.md](docs/VERCEL-LIMITS.md)); use it when changes need a check there.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
   `npm run checkpoint` (`dev` → `staging`, runs the full e2e suite). Fix errors on `dev` and run `checkpoint` again
   until `staging` is green, then Rahman reviews `staging`; run `npm run deploy` (`staging` → `main`) only after his OK.
@@ -39,7 +38,7 @@ the first 0.0.0 until that release.
   (`gh api -X POST repos/rahmanhp/litelogos/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman to
   create, move or delete a tag.
 - Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
-- `CHANGELOG.md` is written by hand (user-facing language, same style as earlier entries) before running `release`;
+- `CHANGELOG.md` (plus its highlight in `src/content/whats-new.ts`) and `src/content/pages/changelog.mdx` are written by hand (user-facing language, same style as earlier entries) before running `release`;
   `.versionrc.js` skips the generated changelog.
 - Design-only work (Figma) is never committed or pushed and needs no CI wait.
 - Before calling code work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and the e2e specs
@@ -48,7 +47,7 @@ the first 0.0.0 until that release.
 - A new flow or route gets an e2e test in `tests/e2e/` (and its path in `ROUTES` in `tests/e2e/helpers.ts` once that
   file exists). Accessibility issues found by axe are fixed, not silenced; a `KNOWN_ISSUES` entry in
   `tests/e2e/a11y.spec.ts` needs Rahman's OK and comes out once fixed.
-- After a push, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
+- After a push with `[preview]`, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
 - E2e runs in GitHub Actions (`ci.yml`): the smoke set (`@smoke`) on a push to `dev`, the full suite on a push to
   `staging`. In the sandbox run only the specs a change touches; wait for the CI run to be green after a push. When
   Actions can't run, see RULES.md. Bundle commits into one push when no preview is needed right away.
@@ -89,16 +88,16 @@ the first 0.0.0 until that release.
 - `@liteds/*` prereleases are pinned to exact versions (`0.0.0-next.2`, never `^0.0.0-next.2`: that range resolves
   to the deprecated `0.0.0-stage`).
 
-## Site (full release, built on `dev`)
+## Site
 
-- Built on Lite like Lite Icons: `@liteds/css` (Lite tokens, Tailwind CSS v4 utilities with no Tailwind defaults)
-  and `@liteds/react` components, `@liteds/icons-react` for UI icons, Manrope and JetBrains Mono, Light and Dark
-  following the device until the visitor picks one (`liteds:theme`). Never add raw colors or Tailwind palette values.
-- Routes follow the Figma `Application` pages of the Lite Logos working file: see PRD section 5.
-- Content pages (docs, legal) are MDX compiled at build time (`@next/mdx`, no runtime MDX), every page static
+- Built on Lite like Lite Icons: `@liteds/css` (Lite tokens, Tailwind CSS v4 utilities with no Tailwind defaults) and
+  `@liteds/react` components, `@liteds/icons-react` for UI icons, Lite Fonts (`@liteds/fonts`), Light and Dark following the
+  device until the visitor picks one (`liteds:theme`). Never add raw colors or Tailwind palette values.
+- A static export: redirects go in `vercel.json`, never in `next.config.ts`. Pages have short addresses, never `/docs/...`; a new
+  one needs an entry in `src/content/nav.ts` and, when it is not an MDX page of an existing folder, one in `src/app/(docs)/`.
+- Content pages (docs, setup, legal) are MDX compiled at build time (`@next/mdx`, no runtime MDX), every page static
   (`generateStaticParams` + `dynamicParams = false`), one typed nav tree with a `ready` flag that drives the sidebar,
-  search, pager, footer and sitemap (pages not ready are never linked). Client JS only for interactive islands
-  (browser, search, theme, menus, bundle).
-- Every visible string lives in `src/content/` (`en.ts`, English); components never hold strings.
+  search, pager, footer and sitemap (pages not ready are never linked). Client JS only for interactive islands.
+- Every visible string lives in `src/content/`; components never hold strings.
 - Logo names: search and display show the trademark name ("GitHub"); code uses `GithubLogo` (component) and
   `githubLogo` (data), with `type="icon" | "wordmark"`.

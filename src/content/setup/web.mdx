@@ -1,0 +1,47 @@
+## Pick your framework
+
+Every package has the same logo names and the same props. Import only the logos you use; the rest never reaches your visitors.
+
+<CardGrid>
+  <DocCard icon="code" title="React" to="react" link="React">Components for React and Next.js, on the server and in the browser.</DocCard>
+  <DocCard icon="code" title="Vue" to="vue" link="Vue">Components for Vue 3 and Nuxt.</DocCard>
+  <DocCard icon="code" title="Svelte" to="svelte" link="Svelte">Components for Svelte 4 and 5.</DocCard>
+  <DocCard icon="code" title="Astro" to="astro" link="Astro">Plain SVG from the server, with no client JavaScript.</DocCard>
+  <DocCard icon="code" title="Angular" to="angular" link="Angular">A standalone component and the logo data.</DocCard>
+  <DocCard icon="code" title="JavaScript" to="javascript" link="JavaScript">Logo data for any other framework, or none.</DocCard>
+</CardGrid>
+
+## Without a framework
+
+<CardGrid cols={2}>
+  <DocCard icon="file" title="SVG" to="svg" link="SVG">Copy, download or link to a plain SVG file. Nothing to install.</DocCard>
+  <DocCard icon="download" title="Download" to="download" link="Download">Every logo in one ZIP, as SVG and PNG.</DocCard>
+</CardGrid>
+
+## Quick start
+
+With React or Next.js, install the package:
+
+```bash
+npm install @liteds/logos-react
+```
+
+Then import a brand by name:
+
+```tsx
+import { GithubLogo } from "@liteds/logos-react";
+
+export function SignIn() {
+  return (
+    <button type="button">
+      <GithubLogo size={20} title="" /> Continue with GitHub
+    </button>
+  );
+}
+```
+
+For a quick test without a package, link to the file on the CDN:
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@liteds/logos/icon/github.svg" width="32" height="32" alt="GitHub" />
+```

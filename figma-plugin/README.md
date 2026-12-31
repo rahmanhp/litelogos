@@ -7,7 +7,7 @@ arrive as editable vectors in the brand's own colors, named like `GitHub / Icon`
 selection, or in the middle of the view.
 
 The window (360 × 640) follows the design in the Lite Logos Figma file (page Plugin, `Plugin / Design`): Lite tokens,
-Manrope, Light and Dark with the Figma theme. As on the site, one-color black or white logos are shown in the text
+Lite Sans, floating scroll bars, Light and Dark with the Figma theme. As on the site, one-color black or white logos are shown in the text
 color, and wordmarks with black lettering show their white-lettering copy in Dark; what is inserted is always the
 brand's file.
 
@@ -22,8 +22,9 @@ on `main`.
 | `manifest.json` | Plugin settings (name, network access to litelogos.vercel.app). `id` is filled in at the first publish. |
 | `code.js` | Runs inside Figma: places the SVG the panel sends, and handles drag-and-drop. |
 | `src/ui.html` | The panel's source: search, type, grid, detail bar, height, Insert. Edit this one. |
+| `src/parts.ts`, `src/select.ts` | The Lite dropdown (same as in the Lite plugins) and the floating scroll bars for the panel. |
 | `assets/` | Community listing images: `icon.png` (128 × 128, the Lite mark), `cover.png` and `carousel/carousel-01…06.png` (1920 × 1080), exported from `Plugin / Carousel` in the Lite Logos Figma file. |
-| `ui.html` | The panel Figma loads, built from `src/ui.html` by `npm run plugin:build` (Lite tokens, Manrope, the logo and UI icons inlined, since the panel can't load them). Never edit it by hand; a unit test fails when it is out of date. |
+| `ui.html` | The panel Figma loads, built from `src/ui.html` by `npm run plugin:build` (Lite tokens, Lite Sans, `src/select.ts`, `src/lib/scroll-bars.ts`, the logo and UI icons inlined, since the panel can't load them). Never edit it by hand; a unit test fails when it is out of date. |
 
 ## Try it in Figma (Desktop app)
 

@@ -5,6 +5,9 @@ import { createCssVariablesTheme, createHighlighter, createJavaScriptRegexEngine
 export const CODE_LANGUAGES = ["bash", "tsx", "ts", "js", "html", "vue", "svelte", "astro", "css", "json", "swift", "kotlin", "xml", "csharp"] as const;
 export type CodeLanguage = (typeof CODE_LANGUAGES)[number];
 
+/** Fence names that only change the header: ```react-native is colored as tsx, ```angular as ts, ```xaml as xml. */
+export const ALIAS: Record<string, string> = { "react-native": "tsx", angular: "ts", gradle: "kotlin", xaml: "xml", powershell: "bash" };
+
 /** Token colors come from CSS variables (`--liteds-code-*` in globals.css), which point at Lite color tokens. */
 const theme = createCssVariablesTheme({ name: "liteds", variablePrefix: "--liteds-code-", fontStyle: true });
 
@@ -12,6 +15,13 @@ let highlighter: Promise<Highlighter> | null = null;
 
 export function isCodeLanguage(language: string | undefined): language is CodeLanguage {
   return CODE_LANGUAGES.includes(language as CodeLanguage);
+}
+
+/** Code as lines of [text, color] pairs, for a page that colors it in the browser from data made at build time. */
+export async function tokenize(code: string, language: CodeLanguage): Promise<[text: string, color: string][][]> {
+  highlighter ??= createHighlighter({ themes: [theme], langs: [...CODE_LANGUAGES], engine: createJavaScriptRegexEngine() });
+  const { tokens } = (await highlighter).codeToTokens(code, { lang: language, theme: "liteds" });
+  return tokens.map((line) => line.map((token) => [token.content, token.color ?? ""]));
 }
 
 /**

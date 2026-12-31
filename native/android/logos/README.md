@@ -15,7 +15,7 @@ LiteLogo(LiteLogos.Vercel, mono = true, color = Color.White, title = "")
 
 Names come from the brand page on the website: `/logos/github` → `LiteLogos.Github`.
 
-Full guide: [litelogos.vercel.app/docs/android](https://litelogos.vercel.app/docs/android).
+Full guide: [litelogos.vercel.app/setup/android](https://litelogos.vercel.app/setup/android).
 
 ## Trademarks
 

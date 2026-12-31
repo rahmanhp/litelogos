@@ -1,0 +1,59 @@
+## Pick your way in
+
+- **For a website:** install the package of your framework. See [Web](/setup/web) for React, Vue, Svelte, Astro, Angular, JavaScript and SVG.
+- **For an app:** there is a package for [iOS, iPadOS, and macOS](/setup/apple), [Android](/setup/android), [Windows](/setup/windows) and [React Native and Expo](/setup/react-native).
+- **For Figma and other design apps:** use the [Figma file](https://www.figma.com/community/file/1715973647923027196), or [download](/download) every logo as SVG and PNG.
+
+## All packages
+
+Every package holds every brand, as an icon, a wordmark or both.
+
+| Platform | Package | Published on |
+| --- | --- | --- |
+| [React and Next.js](/setup/web/react) | @liteds/logos-react | npm |
+| [Vue](/setup/web/vue) | @liteds/logos-vue | npm |
+| [Svelte](/setup/web/svelte) | @liteds/logos-svelte | npm |
+| [Astro](/setup/web/astro) | @liteds/logos-astro | npm |
+| [Angular](/setup/web/angular) | @liteds/logos-angular | npm |
+| [JavaScript](/setup/web/javascript) and [SVG](/setup/web/svg) | @liteds/logos | npm |
+| [iOS, iPadOS, and macOS](/setup/apple) | LiteDSLogos | GitHub, through Swift Package Manager |
+| [Android](/setup/android) | io.github.rahmanhp:liteds-logos | Maven Central |
+| [Windows](/setup/windows) | LiteDS.Logos | NuGet |
+| [React Native and Expo](/setup/react-native) | @liteds/logos-react-native | npm |
+
+## Icon, wordmark and mono
+
+<CardGrid>
+  <DocCard icon="icon" title="Icon">The brand’s mark on its own, drawn on a square. Best for small sizes, lists and buttons.</DocCard>
+  <DocCard icon="wordmark" title="Wordmark">The brand’s full logo with its name, 32px high. Best for headers and partner rows.</DocCard>
+  <DocCard icon="mono" title="Mono">One color that follows your text, for logos that allow it. Good on photos and in Dark mode.</DocCard>
+</CardGrid>
+
+[Icon and wordmark](/icon-and-wordmark) explains when to pick which.
+
+## Install on a website
+
+With React or Next.js, install the package, then import each brand by name. Every brand is its own component, so your bundle only gets the logos you use.
+
+```bash
+npm install @liteds/logos-react
+```
+
+```tsx
+import { GithubLogo, SlackLogo } from "@liteds/logos-react";
+
+<GithubLogo size={32} />
+<SlackLogo type="wordmark" size={24} />
+```
+
+## Size & color
+
+Logos keep their brand colors and proportions. `size` sets the height; the width follows the logo. See [Size & color](/size-and-color) for mono and Dark mode.
+
+<Callout title="Name the brand for screen readers">
+  Logos render with `role="img"` and the brand name as their title. Pass `title=""` when the name is already in the text next to the logo.
+</Callout>
+
+<Callout title="Every logo belongs to its owner">
+  Use a logo to refer to its brand, and follow that brand’s rules. The [Trademarks](/trademarks) page has the details. No credit to Lite Logos is needed.
+</Callout>

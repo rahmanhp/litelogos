@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BRANDS } from "@/lib/logos";
-import { OWN_DOCS, PAGE_ENTRIES } from "@/lib/nav";
+import { OWN_DOCS, PAGE_ENTRIES, SETUP_ENTRIES, WEB_ENTRIES } from "@/lib/nav";
 import { SITE, absoluteUrl } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 /**
  * Home, the browser, every ready page of the nav tree and every brand page. `lastModified` is the live release's date
@@ -13,8 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/logos", 0.9),
-    ...OWN_DOCS.map((doc) => entry(doc.href, 0.7)),
-    ...PAGE_ENTRIES.map((page) => entry(page.href, ["packages", "request-a-logo"].includes(page.page.slug) ? 0.7 : 0.3)),
+    ...[...SETUP_ENTRIES, ...WEB_ENTRIES, ...OWN_DOCS].map((doc) => entry(doc.href, doc.group?.slug === "legal" ? 0.3 : 0.7)),
+    ...PAGE_ENTRIES.map((page) => entry(page.href, ["download", "request-a-logo"].includes(page.page.slug) ? 0.7 : 0.3)),
     ...BRANDS.map((brand) => entry(`/logos/${brand.slug}`, 0.6)),
   ];
 }

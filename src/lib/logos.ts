@@ -144,28 +144,6 @@ export function htmlUsage(logo: Logo, height = 32) {
   return `<img src="${SITE.cdn}/${logo.type}/${logo.brand.slug}.svg"\n     width="${widthFor(logo, height)}" height="${height}" alt="${logo.brand.name}" />`;
 }
 
-/** "How to use" on the brand page: install and use the logo from React, as an SVG file, or as HTML. */
-export function usageSnippets(brand: Brand) {
-  const logo = logoOf(brand);
-  return {
-    react: {
-      install: "npm install @liteds/logos-react",
-      code: `import { ${brand.code} } from "@liteds/logos-react";\n\nexport function SignIn() {\n  return (\n    <button type="button">\n      <${brand.code}${typeProp(logo)} size={20} title="" /> Sign in with ${brand.name}\n    </button>\n  );\n}`,
-      language: "tsx",
-    },
-    svg: {
-      install: "npm install @liteds/logos",
-      code: `import { ${dataName(brand)}, toSvg } from "@liteds/logos";\n\nbutton.innerHTML = toSvg(${dataName(brand)}, { ${logo.type === "wordmark" ? `type: "wordmark", ` : ""}size: 20, title: "" });`,
-      language: "js",
-    },
-    html: {
-      install: null,
-      code: htmlUsage(logo),
-      language: "html",
-    },
-  } as const;
-}
-
 /** The SVG as a React component (Copy JSX). */
 export function toJsx(logo: Logo, svg: string, mono = false) {
   const body = (mono ? toMono(svg) : svg)

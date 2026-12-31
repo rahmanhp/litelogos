@@ -12,12 +12,14 @@ Anonymous page views and page speed, through Vercel Web Analytics and Speed Insi
 
 ## Storage in your browser
 
-Your theme and your bundle are kept in your browser’s local storage, under keys that start with `liteds:`. Clearing your browser data removes them.
+Your choices stay in your browser, under names that start with `liteds`. Clearing your browser data removes them.
 
-| Key | What it keeps |
+| Name | What it keeps |
 | --- | --- |
 | liteds:theme | Light or Dark, when you pick one (otherwise the site follows your system) |
 | liteds:logos-bundle | The logos in your bundle, with type and color |
+| liteds:package-manager | npm, pnpm, yarn or bun, the one you last picked for install commands |
+| liteds-platform | Web, iOS, Android, Windows or React Native, the one you last picked. This one is a cookie, so that the first thing you see is right. Nothing else reads it. |
 
 ## Logo requests
 

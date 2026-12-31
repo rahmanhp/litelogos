@@ -19,7 +19,7 @@ describe("sitemap lastModified", () => {
   it("lists Home, the browser, every ready doc and page, and every brand page", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain(SITE.url);
-    for (const path of ["/logos", "/docs", "/docs/react", "/packages", "/request-a-logo", "/trademarks", "/license", "/terms", "/privacy", "/changelog", "/logos/github"]) {
+    for (const path of ["/logos", "/get-started", "/brands", "/setup/web", "/setup/web/react", "/setup/apple", "/download", "/request-a-logo", "/trademarks", "/support", "/legal", "/legal/license", "/legal/terms", "/legal/privacy", "/changelog", "/logos/github"]) {
       expect(urls).toContain(`${SITE.url}${path}`);
     }
     expect(new Set(urls).size).toBe(urls.length);

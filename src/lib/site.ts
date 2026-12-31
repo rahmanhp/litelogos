@@ -19,17 +19,21 @@ export const SITE = {
   feedback: {
     issues: "https://github.com/rahmanhp/litelogos/issues/new/choose",
     discussions: "https://github.com/rahmanhp/litelogos/discussions",
+    bug: "https://github.com/rahmanhp/litelogos/issues/new?template=bug.yml",
+    questions: "https://github.com/rahmanhp/litelogos/discussions/categories/q-a",
+    ideas: "https://github.com/rahmanhp/litelogos/discussions/categories/ideas",
     logoRequest: "https://github.com/rahmanhp/litelogos/issues/new?template=logo-request.yml",
   },
-  /** The Lite Logos plugin on Figma Community; `null` until it is published. */
+  /** The Lite Logos plugin on Figma Community; `null` until its first publish gives it an address. */
   figmaPluginUrl: null as string | null,
-  /** Every logo as Figma components (Type variant), on Figma Community; `null` until it is published. */
-  figmaFileUrl: "https://www.figma.com/community/file/1715973647923027196" as string | null,
+  repo: "https://github.com/rahmanhp/litelogos",
+  /** Every logo as Figma components (Type variant), on Figma Community. */
+  figmaFileUrl: "https://www.figma.com/community/file/1715973647923027196",
   /** The other members of the Lite ecosystem. */
   ecosystem: {
     lite: "https://litedesignsystem.vercel.app",
-    liteIcons: "https://liteicons.vercel.app",
     liteFonts: "https://litefonts.vercel.app",
+    liteIcons: "https://liteicons.vercel.app",
   },
   npm: (name: string) => `https://www.npmjs.com/package/${name}`,
   /** The native packages: Swift Package Manager reads the repo itself, Android is on Maven Central, Windows on NuGet. */
@@ -45,7 +49,5 @@ export function absoluteUrl(path = "/") {
   return path === "/" ? SITE.url : `${SITE.url}${path}`;
 }
 
-/** Where "Figma plugin" links go: the plugin once it is live, otherwise its card on the Packages page. */
-export const FIGMA_PLUGIN_HREF = SITE.figmaPluginUrl ?? "/packages#figma-plugin";
-/** Where "Figma Community" links go: the file once it is live, otherwise its card on the Packages page. */
-export const FIGMA_FILE_HREF = SITE.figmaFileUrl ?? "/packages#figma-library";
+/** Where "Figma plugin" links go: the plugin once it is live, otherwise its docs page. */
+export const FIGMA_PLUGIN_HREF = SITE.figmaPluginUrl ?? "/figma-plugin";

@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { CATEGORIES } from "@/lib/logos";
 
 /** Every category with its logo count, each linking to the logo browser filtered to it. */

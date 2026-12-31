@@ -15,7 +15,7 @@ test.describe("Figma plugin panel", () => {
     await page.route("https://litelogos.vercel.app/**", (route) => {
       const file = new URL(route.request().url()).pathname;
       return route.fulfill({
-        path: path.join(root, "public", file),
+        path: path.join(root, "out", file),
         contentType: file.endsWith(".svg") ? "image/svg+xml" : "application/json",
         headers: { "access-control-allow-origin": "*" },
       });
@@ -37,7 +37,13 @@ test.describe("Figma plugin panel", () => {
     // A click only selects: the detail bar shows the code name and Insert names the brand.
     await search.fill("github");
     await page.getByRole("button", { name: "Wordmark" }).click();
-    await page.getByLabel("Height").selectOption("32");
+    const height = page.getByRole("combobox", { name: "Height" });
+    await expect(height).toHaveText("48 px");
+    await height.click();
+    // The footer is at the bottom, so the list opens upwards, inside the window.
+    expect((await page.getByRole("listbox", { name: "Height" }).boundingBox())!.y).toBeGreaterThan(0);
+    await page.getByRole("option", { name: "32 px", exact: true }).click();
+    await expect(height).toHaveText("32 px");
     const github = page.getByRole("option", { name: "GitHub", exact: true });
     await github.click();
     await expect(github).toHaveAttribute("aria-selected", "true");
@@ -62,5 +68,13 @@ test.describe("Figma plugin panel", () => {
     await expect(page.getByRole("option", { name: "GitHub Wordmark" })).toBeVisible();
     await search.fill("zzzz");
     await expect(page.locator("#grid")).toContainText("No logos match");
+
+    // The scroll bar floats and takes no room, and nothing scrolls sideways.
+    await search.fill("");
+    await page.locator("#grid").hover();
+    await page.mouse.wheel(0, 200);
+    await expect(page.locator('[data-scroll-bar="y"]')).toHaveAttribute("data-on", "");
+    const room = await page.locator("#grid").evaluate((grid) => [(grid as HTMLElement).offsetWidth - grid.clientWidth, grid.scrollWidth - grid.clientWidth, document.documentElement.scrollWidth - window.innerWidth]);
+    expect(room).toEqual([0, 0, 0]);
   });
 });

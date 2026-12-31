@@ -7,9 +7,9 @@ import { IconButton } from "@liteds/react/icon-button";
 import { Input } from "@liteds/react/input";
 import { Kbd } from "@liteds/react/kbd";
 import { ToggleGroup, ToggleGroupItem } from "@liteds/react/toggle-group";
-import NextLink from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { LogoImage } from "@/components/logo-image";
+import NextLink from "@/components/site/link";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { BRANDS, BRAND_BY_SLUG, CATEGORIES, LOGOS, TYPES, TYPE_LABEL, logoId, logoOf, type Logo, type LogoType } from "@/lib/logos";
@@ -17,6 +17,7 @@ import { createBrandSearch } from "@/lib/search";
 import { BundleDialog } from "./bundle-dialog";
 import { DownloadAll } from "./download-all";
 import { LogoPanel } from "./logo-panel";
+import { TILE, TILE_NAME } from "./tile";
 
 const t = copy.browser;
 type View = "grid" | "list";
@@ -25,6 +26,8 @@ const TYPE_FILTERS: TypeFilter[] = ["all", ...TYPES];
 
 const searchBrands = createBrandSearch(BRANDS);
 const CATEGORY_NAMES = new Set(CATEGORIES.map((c) => c.name));
+/** A first guess of how tall a category is, so the page keeps its length while it scrolls (the browser remembers the real one). */
+const guess = (count: number, view: View) => `auto ${view === "grid" ? Math.ceil(count / 7) * 158 + 48 : count * 56 + 48}px`;
 
 function readUrl() {
   const p = new URLSearchParams(window.location.search);
@@ -58,6 +61,8 @@ export function LogoBrowser() {
   const [ready, setReady] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const filtersRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const deferredQuery = useDeferredValue(query);
   const q = deferredQuery.trim();
 
@@ -87,6 +92,28 @@ export function LogoBrowser() {
     if (next !== window.location.pathname + window.location.search) window.history.replaceState(null, "", next + window.location.hash);
   }, [ready, query, category, type, mono, view, selected]);
 
+  // At the end of the page the footer covers the bottom of the filters. The category list gives up that room, so Type
+  // stays in place and every category can still be reached.
+  useEffect(() => {
+    const filters = filtersRef.current;
+    const footer = document.querySelector("[data-site-footer]");
+    if (!filters || !footer) return;
+    const fit = () => {
+      const covered = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      filters.style.setProperty("--covered", `${covered}px`);
+    };
+    fit();
+    window.addEventListener("scroll", fit, { passive: true });
+    window.addEventListener("resize", fit);
+    const size = new ResizeObserver(fit);
+    size.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", fit);
+      window.removeEventListener("resize", fit);
+      size.disconnect();
+    };
+  }, []);
+
   const results: Logo[] = useMemo(() => {
     let list: Logo[];
     if (q) {
@@ -105,12 +132,12 @@ export function LogoBrowser() {
     return { total: byType.length, map };
   }, [type]);
 
-  // Rendered in chunks of 120 so off-screen chunks skip layout and paint.
+  // One section per category when browsing everything, so off-screen sections skip layout and paint.
+  const browsing = !q && !category;
   const chunks = useMemo(() => {
-    const out: Logo[][] = [];
-    for (let i = 0; i < results.length; i += 120) out.push(results.slice(i, i + 120));
-    return out;
-  }, [results]);
+    if (q || category) return [{ key: "results", logos: results }];
+    return CATEGORIES.map((c) => ({ key: c.name, logos: results.filter((logo) => logo.brand.category === c.name) }));
+  }, [q, category, results]);
 
   const selectedLogo = selected ? (LOGOS.find((logo) => logo.id === selected) ?? null) : null;
 
@@ -150,6 +177,16 @@ export function LogoBrowser() {
     if (selected) setSelected(target.dataset.id!);
   };
 
+  // Another category starts at its first logo, right under the bar that stays.
+  const pickCategory = (name: string | null) => {
+    setCategory(name);
+    const grid = gridRef.current;
+    const bar = barRef.current;
+    if (!grid || !bar) return;
+    const above = grid.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 32;
+    if (above < 0) window.scrollBy({ top: above, behavior: "instant" });
+  };
+
   const clearSearch = () => {
     setQuery("");
     setCategory(null);
@@ -179,11 +216,12 @@ export function LogoBrowser() {
   const categoryList = [{ name: null as string | null, count: counts.total }, ...CATEGORIES.map((c) => ({ name: c.name, count: counts.map.get(c.name) ?? 0 }))];
 
   return (
-    <div data-ready={ready || undefined} className="flex flex-1">
+    <div data-ready={ready || undefined} className="flex flex-1 wide:min-h-[calc(100dvh-4rem)]">
       {/* Figma `Filters`: Type stays put; only the category list scrolls. */}
       <aside
+        ref={filtersRef}
         aria-label={t.filters}
-        className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-68 shrink-0 flex-col gap-6 border-r border-line px-5 pt-6 pb-8 wide:flex"
+        className="sticky top-16 hidden -mb-[calc(100dvh-4rem)] h-[calc(100dvh-4rem)] w-68 shrink-0 flex-col gap-6 px-5 pt-6 pb-[calc(2rem+var(--covered,0px))] wide:flex"
       >
         <div className="flex flex-col gap-2.5">
           <p className="text-caption font-medium text-fg-muted">{t.type}</p>
@@ -191,25 +229,11 @@ export function LogoBrowser() {
         </div>
         <div className="flex min-h-0 flex-1 flex-col">
           <p className="pb-2 text-caption font-medium text-fg-muted">{t.categories}</p>
-          <ul className="-mx-1 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-1 py-0.5">
-            {categoryList.map((c) => (
-              <li key={c.name ?? "all"}>
-                <button
-                  type="button"
-                  onClick={() => setCategory(c.name)}
-                  aria-current={category === c.name ? "true" : undefined}
-                  className="flex h-9 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current]:bg-primary-subtle aria-[current]:text-link"
-                >
-                  <span className="truncate">{c.name ?? t.allLogos}</span>
-                  <span className="text-caption tabular-nums">{c.count.toLocaleString("en-US")}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <CategoryList list={categoryList} category={category} onPick={pickCategory} spy={browsing} gridRef={gridRef} barRef={barRef} />
         </div>
       </aside>
 
-      <main id="content" className="min-w-0 flex-1 pb-16">
+      <main id="content" className="min-w-0 flex-1 border-line pb-16 wide:border-l">
         {/*
           Figma `Sticky (stays on scroll)`: above 1024px the heading, toolbar and meta row stay under the header while the
           grid scrolls. Below that the heading scrolls away (`contents` lets the inner block stick to <main>) and only the
@@ -222,7 +246,7 @@ export function LogoBrowser() {
             <div className="mt-6 max-w-sm wide:hidden">{typeToggle}</div>
           </div>
 
-          <div className="sticky top-16 z-10 mt-6 border-b border-line bg-bg px-5 py-4 md:px-8 wide:static wide:mt-0 wide:border-0 wide:p-0 wide:pt-6">
+          <div ref={barRef} className="sticky top-16 z-10 mt-6 border-b border-line bg-bg px-5 py-4 md:px-8 wide:static wide:mt-0 wide:border-0 wide:p-0 wide:pt-6">
             <div className="flex flex-wrap gap-3">
               <div className="relative min-w-60 flex-1">
                 <Input
@@ -272,7 +296,7 @@ export function LogoBrowser() {
                   <button
                     key={c.name ?? "all"}
                     type="button"
-                    onClick={() => setCategory(c.name)}
+                    onClick={() => pickCategory(c.name)}
                     aria-pressed={category === c.name}
                     className="h-8 shrink-0 rounded-full border border-line px-3 text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-pressed:border-link aria-pressed:bg-primary-subtle aria-pressed:text-link"
                   >
@@ -326,30 +350,44 @@ export function LogoBrowser() {
             </EmptyState>
           ) : (
             <div ref={gridRef} onKeyDown={onGridKeyDown} aria-label={t.results} role="region" className="mt-4">
-              {chunks.map((chunk, i) => (
-                <ul
-                  key={i}
-                  className={cn(
-                    "[content-visibility:auto]",
-                    view === "grid"
-                      ? "grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-1 [contain-intrinsic-size:auto_1600px]"
-                      : "flex flex-col [contain-intrinsic-size:auto_6720px]",
-                  )}
-                >
-                  {chunk.map((logo) => (
-                    <li key={logo.id}>
-                      <LogoTile
-                        logo={logo}
-                        view={view}
-                        mono={mono}
-                        showType={type === "all"}
-                        selected={selected === logo.id}
-                        onSelect={() => setSelected(selected === logo.id ? null : logo.id)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              ))}
+              {chunks.map(
+                (chunk) =>
+                  chunk.logos.length > 0 && (
+                    <section
+                      key={chunk.key}
+                      data-category={browsing ? chunk.key : undefined}
+                      className={cn("[content-visibility:auto]", browsing && "pt-6 pb-4")}
+                      style={{ containIntrinsicSize: guess(chunk.logos.length, view) }}
+                    >
+                      {browsing && (
+                        <h2 className="flex items-baseline gap-2 pb-4 text-h5 text-fg">
+                          {chunk.key}
+                          <span className="text-small font-normal text-fg-muted tabular-nums">{chunk.logos.length}</span>
+                        </h2>
+                      )}
+                      <ul
+                        className={
+                          view === "grid"
+                            ? "grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-2 md:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]"
+                            : "flex flex-col"
+                        }
+                      >
+                        {chunk.logos.map((logo) => (
+                          <li key={logo.id}>
+                            <LogoTile
+                              logo={logo}
+                              view={view}
+                              mono={mono}
+                              showType={type === "all"}
+                              selected={selected === logo.id}
+                              onSelect={() => setSelected(selected === logo.id ? null : logo.id)}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ),
+              )}
             </div>
           )}
         </div>
@@ -364,6 +402,82 @@ export function LogoBrowser() {
         />
       )}
     </div>
+  );
+}
+
+/**
+ * The categories in the filters. While all logos show, it marks the category that is on the screen. That mark lives here,
+ * so scrolling never renders the logos again.
+ */
+function CategoryList({
+  list,
+  category,
+  onPick,
+  spy,
+  gridRef,
+  barRef,
+}: {
+  list: { name: string | null; count: number }[];
+  category: string | null;
+  onPick: (name: string | null) => void;
+  spy: boolean;
+  gridRef: React.RefObject<HTMLDivElement | null>;
+  barRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [seen, setSeen] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!spy) return;
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const line = (barRef.current?.getBoundingClientRect().bottom ?? 0) + 80;
+      let current: string | null = null;
+      for (const section of gridRef.current?.querySelectorAll<HTMLElement>("[data-category]") ?? []) {
+        if (section.getBoundingClientRect().top > line) break;
+        current = section.dataset.category!;
+      }
+      setSeen(window.scrollY > 0 ? current : null);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(look);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [spy, gridRef, barRef]);
+
+  // Keeps the marked category in sight by moving the list only, never the page.
+  useEffect(() => {
+    const items = listRef.current;
+    if (!items || !spy) return;
+    const box = items.getBoundingClientRect();
+    const mark = (seen ? items.querySelector("[data-seen]") : items.firstElementChild)?.getBoundingClientRect();
+    if (!mark) return;
+    if (mark.top < box.top) items.scrollTop -= box.top - mark.top + 8;
+    else if (mark.bottom > box.bottom) items.scrollTop += mark.bottom - box.bottom + 8;
+  }, [seen, spy]);
+
+  return (
+    <ul ref={listRef} className="-mx-1 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-1 py-0.5">
+      {list.map((c) => (
+        <li key={c.name ?? "all"}>
+          <button
+            type="button"
+            onClick={() => onPick(c.name)}
+            aria-current={category === c.name ? "true" : undefined}
+            data-seen={(spy && c.name !== null && c.name === seen) || undefined}
+            className="flex h-9 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current]:bg-primary-subtle aria-[current]:text-link data-seen:bg-muted data-seen:text-fg"
+          >
+            <span className="truncate">{c.name ?? t.allLogos}</span>
+            <span className="text-caption tabular-nums">{c.count.toLocaleString("en-US")}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -429,12 +543,12 @@ function LogoTile({
       aria-pressed={selected}
       aria-label={t.tileLabel(logo.brand.name, TYPE_LABEL[logo.type])}
       title={logo.brand.name}
-      className="group flex aspect-square w-full scroll-mt-96 flex-col items-center justify-center gap-3 rounded-lg border border-transparent px-2 text-fg transition-colors hover:bg-muted aria-pressed:border-link aria-pressed:bg-primary-subtle"
+      className={cn(TILE, "group scroll-mt-96 aria-pressed:border-link aria-pressed:bg-primary-subtle")}
     >
-      <span className="grid h-10 w-full place-items-center">
-        <LogoImage logo={logo} height={logo.type === "icon" ? 32 : 24} maxWidth={84} mono={mono} />
+      <span className="grid h-18 w-full place-items-center">
+        <LogoImage logo={logo} height={logo.type === "icon" ? 48 : 32} maxWidth={96} mono={mono} />
       </span>
-      <span className="w-full truncate text-center text-caption text-fg-muted group-aria-pressed:text-link">{label}</span>
+      <span className={cn(TILE_NAME, "group-aria-pressed:text-link")}>{label}</span>
     </button>
   );
 }

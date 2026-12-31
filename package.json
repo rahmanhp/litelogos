@@ -10,7 +10,7 @@
     "dev": "next dev",
     "prebuild": "npm run logos:data && npm run logos:downloads",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-static.mjs",
     "lint": "eslint",
     "pretypecheck": "npm run logos:data",
     "typecheck": "next typegen && tsc --noEmit",
@@ -30,9 +30,8 @@
     "plugin:build": "tsx scripts/build-plugin-ui.tsx"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "5.3.1",
-    "@fontsource-variable/manrope": "5.3.2",
     "@liteds/css": "0.0.2",
+    "@liteds/fonts": "0.0.1",
     "@liteds/icons-react": "0.0.2",
     "@liteds/react": "0.0.2",
     "@mdx-js/loader": "3.1.1",
@@ -75,6 +74,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "commit-and-tag-version": "13.6.0",
+    "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
     "husky": "9.1.7",

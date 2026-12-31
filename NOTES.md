@@ -15,11 +15,11 @@ sitemap (pages not ready are never linked), and client JS only for interactive i
 ## Tech Stack:
 - Framework: Next.js (App Router) + TypeScript
 - Styling: Lite — `@liteds/css` (Lite tokens through Tailwind CSS v4, no Tailwind defaults) and `@liteds/react`
-  components, Manrope and JetBrains Mono
-- Theming: Lite Light and Dark, following the device until the visitor picks one (0.0.0 coming soon: dark only)
+  components, set in Lite Fonts (`@liteds/fonts`)
+- Theming: Lite Light and Dark, following the device until the visitor picks one
 - Icons (UI): Lite Icons (`@liteds/icons-react`)
 - Logo source: the Lite Logos (Community) Figma file → `logos/` (SVG per type) + `logos/manifest.json`
-- Storage: LocalStorage only (`liteds:logos-bundle`, `liteds:theme`); no database, no server store
+- Storage: LocalStorage only (`liteds:logos-bundle`, `liteds:theme`) and the cookie `liteds-platform` (the platform picked last); no database, no server store
 - Packages: `@liteds/logos`, `@liteds/logos-react`, `-vue`, `-svelte`, `-astro`, `-react-native`, `-angular` (npm),
   CDN through jsDelivr
 - Native packages: `LiteDSLogos` (Swift), `io.github.rahmanhp:liteds-logos` (Android), `LiteDS.Logos` (Windows)
