@@ -33,7 +33,8 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 - Addresses are shorter: `/docs/faq` is now `/faq`, the framework guides are under `/setup`, and Packages became
   Setup and Download. Old links lead to the new pages.
 - The site is set in Lite Sans and Lite Mono, with thin scroll bars that show only while you scroll.
-- The Figma plugin, which is coming soon, is set in Lite Sans, with a size menu and scroll bars that match the site.
+- The Figma plugin, which is coming soon, lists all logos by category from A to Z, like the site, and is set in Lite
+  Sans, with a category menu, a size menu and scroll bars that match the site.
 
 ### Fixed
 

@@ -30,9 +30,49 @@ test.describe("Figma plugin panel", () => {
     const search = page.getByRole("searchbox", { name: "Search logos" });
     await expect(page.locator("#total")).toHaveText("1,981");
     await expect(search).toHaveAttribute("placeholder", "Search 1,981 brands");
-    await expect(page.locator(".cell").first()).toHaveAttribute("data-id", "github:icon");
+    await expect(page.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
     const insert = page.locator("#insert");
     await expect(insert).toBeDisabled();
+
+    // Like the site: every category from A to Z, under its name, and more of them while you scroll.
+    const grid = page.locator("#grid");
+    const sections = () => grid.getByRole("group").evaluateAll((all) => all.map((group) => [group.getAttribute("aria-label"), [...group.querySelectorAll<HTMLElement>(".cell")].map((c) => c.dataset.id)]));
+    const az = new Intl.Collator("en").compare;
+    type Row = { slug: string; name: string; category: string; icon?: unknown; wordmark?: unknown };
+    const brands: Row[] = JSON.parse(fs.readFileSync(path.join(root, "out/data/logos.json"), "utf8"));
+    // The icon of a brand comes right before its wordmark.
+    const ids = (list: Row[]) => [...list].sort((a, b) => az(a.name, b.name) || az(a.slug, b.slug)).flatMap((b) => [...(b.icon ? [`${b.slug}:icon`] : []), ...(b.wordmark ? [`${b.slug}:wordmark`] : [])]);
+    const names = [...new Set(brands.map((b) => b.category))].sort(az);
+    const wanted = names.map((name) => [name, ids(brands.filter((b) => b.category === name))]);
+    // Far enough to reach the third category; all 2,516 would load as many files.
+    await expect(async () => {
+      await grid.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+      expect((await sections()).length).toBeGreaterThan(2);
+    }).toPass({ intervals: [50] });
+    const shown = await sections();
+    expect(shown.slice(0, -1)).toEqual(wanted.slice(0, shown.length - 1));
+    const [name, tiles] = shown.at(-1)!;
+    expect([name, tiles]).toEqual([wanted[shown.length - 1][0], wanted[shown.length - 1][1].slice(0, tiles!.length)]);
+
+    // The menu narrows the list to one category, which needs no name above it.
+    await page.getByRole("combobox", { name: "Category" }).click();
+    await page.keyboard.type("bro");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#category")).toHaveText("Browser");
+    await expect(grid.getByRole("group")).toHaveCount(0);
+    expect(await page.locator(".cell").evaluateAll((cells) => cells.map((c) => (c as HTMLElement).dataset.id))).toEqual(ids(brands.filter((b) => b.category === "Browser")));
+    await page.getByRole("combobox", { name: "Category" }).press("Home");
+    await page.keyboard.press("Enter");
+
+    // Arrow down goes to the next category, also from a row that is not full.
+    await page.getByRole("button", { name: "Icon", exact: true }).click();
+    const ai = grid.getByRole("group", { name: "AI" }).locator(".cell");
+    await ai.last().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator(".cell:focus")).toHaveAttribute("aria-selected", "true");
+    expect(await page.locator(".cell:focus").evaluate((c) => c.closest("[role=group]")!.getAttribute("aria-label"))).toBe("Browser");
+    await page.keyboard.press("ArrowUp");
+    expect(await page.locator(".cell:focus").evaluate((c) => c.closest("[role=group]")!.getAttribute("aria-label"))).toBe("AI");
 
     // A click only selects: the detail bar shows the code name and Insert names the brand.
     await search.fill("github");
@@ -63,9 +103,12 @@ test.describe("Figma plugin panel", () => {
     await expect.poll(() => sent("notify")).toMatchObject({ text: "Copied GithubLogo" });
 
     // All lists icons and wordmarks; a search with no match says so.
-    await page.getByRole("button", { name: "All" }).click();
+    await page.getByRole("button", { name: "All", exact: true }).click();
     await expect(page.getByRole("option", { name: "GitHub Icon" })).toBeVisible();
     await expect(page.getByRole("option", { name: "GitHub Wordmark" })).toBeVisible();
+    // A search is one list, best matches first.
+    await expect(grid.getByRole("group")).toHaveCount(0);
+    expect(await page.locator(".cell").evaluateAll((cells) => cells.slice(0, 2).map((c) => (c as HTMLElement).dataset.id))).toEqual(["github:icon", "github:wordmark"]);
     await search.fill("zzzz");
     await expect(page.locator("#grid")).toContainText("No logos match");
 

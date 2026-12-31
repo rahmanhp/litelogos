@@ -1,10 +1,13 @@
 # Lite Logos — Figma plugin
 
 Search the 1,981 brands of Lite Logos and insert their logos into Figma or FigJam: pick a type (All, Icon or
-Wordmark), click a logo to select it (the detail bar shows its code name, such as `GithubLogo`, with Copy name), then
+Wordmark) and a category, click a logo to select it (the detail bar shows its code name, such as `GithubLogo`, with Copy name), then
 press **Insert**, double-click it or drag it onto the canvas. The height is in the footer (the width follows). Logos
 arrive as editable vectors in the brand's own colors, named like `GitHub / Icon`, in the selected frame, next to the
 selection, or in the middle of the view.
+
+As on the site, all logos come in sections by category, everything from A to Z, with the icon of a brand right before its
+wordmark. A category or a search is one list, and a search puts the best matches first.
 
 The window (360 × 640) follows the design in the Lite Logos Figma file (page Plugin, `Plugin / Design`): Lite tokens,
 Lite Sans, floating scroll bars, Light and Dark with the Figma theme. As on the site, one-color black or white logos are shown in the text
@@ -21,7 +24,7 @@ on `main`.
 | --- | --- |
 | `manifest.json` | Plugin settings (name, network access to litelogos.vercel.app). `id` is filled in at the first publish. |
 | `code.js` | Runs inside Figma: places the SVG the panel sends, and handles drag-and-drop. |
-| `src/ui.html` | The panel's source: search, type, grid, detail bar, height, Insert. Edit this one. |
+| `src/ui.html` | The panel's source: search, type, category, grid, detail bar, height, Insert. Edit this one. |
 | `src/parts.ts`, `src/select.ts` | The Lite dropdown (same as in the Lite plugins) and the floating scroll bars for the panel. |
 | `assets/` | Community listing images: `icon.png` (128 × 128, the Lite mark), `cover.png` and `carousel/carousel-01…06.png` (1920 × 1080), exported from `Plugin / Carousel` in the Lite Logos Figma file. |
 | `ui.html` | The panel Figma loads, built from `src/ui.html` by `npm run plugin:build` (Lite tokens, Lite Sans, `src/select.ts`, `src/lib/scroll-bars.ts`, the logo and UI icons inlined, since the panel can't load them). Never edit it by hand; a unit test fails when it is out of date. |
