@@ -129,7 +129,7 @@ and honours removal requests.
 ### 5.10 Figma
 - Community file: every logo as a component with a Type variant (Icon, Wordmark), grouped by category, with a cover,
   Get Started (Overview, Brand) and a Logos overview (manifest fields, packages). Done (design stage D).
-- Plugin: search all logos, pick type and mono, click or drag to insert editable vectors. Its code is a separate
+- Plugin: search all logos, pick type and category, click or drag to insert editable vectors. Its code is a separate
   stage after the site.
 
 ## 6. Non-functional requirements

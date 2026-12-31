@@ -112,7 +112,7 @@ export const en = {
     styles: {
       eyebrow: "Variants",
       title: "Icon or wordmark, in color or mono.",
-      lead: "Most brands come as a square icon and a full wordmark. Turn on mono to draw any logo in one color that follows your text.",
+      lead: "Brands come as a square icon, a full wordmark or both. Turn on mono to draw any logo in one color that follows your text.",
       default: "Default",
       icon: "A square mark for avatars, lists, integrations and small sizes.",
       wordmark: "The full brand name, for headers, footers and partner lists.",
@@ -122,7 +122,7 @@ export const en = {
       eyebrow: "Use",
       title: "From Figma to production, the same logo.",
       lead: "Pick a logo once and use it everywhere: in your Figma file, in React, or as a plain SVG or PNG.",
-      figma: { title: "Figma plugin", text: "Search all 2,516 logos inside Figma and place them on the canvas as clean vectors, in color or mono.", link: "See the Figma plugin" },
+      figma: { title: "Figma plugin", text: "Search all 2,516 logos inside Figma and place them on the canvas as clean vectors, in the brand’s own colors.", link: "See the Figma plugin" },
       react: { title: "React", text: "One component per logo, named after the brand, with a mono option and a title for screen readers.", link: "Read the React guide" },
       svg: { title: "SVG and PNG", text: "Copy the SVG from any brand page, link it from the CDN, or download one ZIP with every logo.", link: "Download the logos" },
     },
@@ -316,7 +316,7 @@ export const en = {
     single: { eyebrow: "One logo", title: "From its page", text: "Copy a logo as SVG or JSX, or download it as SVG or PNG, in color or mono.", link: "Browse the logos" },
     cdn: { eyebrow: "CDN", title: "jsDelivr", text: "Link to any logo without installing anything. Good for prototypes and plain HTML.", label: "URL", copy: "Copy URL", docs: "Using SVG" },
     library: { eyebrow: "Figma file", title: "Lite Logos on Figma Community", text: "Every logo as a component with a Type variant, ready to publish as a team library.", open: "Open in Figma" },
-    plugin: { eyebrow: "Figma plugin", title: "Lite Logos for Figma", text: "Search every logo inside Figma and place it on the canvas as a clean vector, in color or mono.", soon: "Coming soon", open: "Open in Figma", docs: "About the plugin" },
+    plugin: { eyebrow: "Figma plugin", title: "Lite Logos for Figma", text: "Search every logo inside Figma and place it on the canvas as a clean vector, in the brand’s own colors.", soon: "Coming soon", open: "Open in Figma", docs: "About the plugin" },
     web: {
       eyebrow: "Web",
       title: "Packages for the web",
