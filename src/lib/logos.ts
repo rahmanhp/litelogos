@@ -77,7 +77,7 @@ export function logoOf(brand: Brand, type: LogoType = "icon"): Logo {
   return LOGO_BY_ID.get(logoId(brand.slug, brand.types.includes(type) ? type : brand.types[0]))!;
 }
 
-/** Categories by number of logos, most first. */
+/** Every category with its number of logos, A to Z: the order everywhere they are listed. */
 export const CATEGORIES: { name: string; count: number }[] = Object.entries(
   LOGOS.reduce<Record<string, number>>((acc, logo) => {
     acc[logo.brand.category] = (acc[logo.brand.category] ?? 0) + 1;
@@ -85,7 +85,7 @@ export const CATEGORIES: { name: string; count: number }[] = Object.entries(
   }, {}),
 )
   .map(([name, count]) => ({ name, count }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export const categorySlug = (name: string) => name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

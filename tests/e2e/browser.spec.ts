@@ -129,7 +129,8 @@ test("all logos come in sections by category, a category or a search does not", 
   await openPage(page, "/logos");
   const results = page.getByRole("region", { name: "Logos", exact: true });
   await expect(results.getByRole("heading", { level: 2 })).toHaveCount(23);
-  await expect(results.getByRole("heading", { level: 2 }).first()).toHaveText(/^Dev tools\s*\d+$/);
+  const names = (await results.getByRole("heading", { level: 2 }).allTextContents()).map((text) => text.replace(/\s*[\d,]+$/, ""));
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
   if (!isMobile) {
     const filters = page.getByRole("complementary", { name: "Filters" });
     await results.getByRole("heading", { name: /^Gaming/ }).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));

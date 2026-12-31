@@ -25,7 +25,7 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 
 - The license covers the code of the Swift, Android and Windows packages, like the npm ones.
 - The Lite Logos logo is drawn in Lite Sans.
-- Logos on `/logos` are larger and come in sections by category, and the category you are looking at is marked in
+- Logos on `/logos` are larger and come in sections by category, A to Z, and the category you are looking at is marked in
   the list.
 - Home shows moving rows of icons, wordmarks and mono logos, with other logos on every visit. Pick one to open
   its page.
