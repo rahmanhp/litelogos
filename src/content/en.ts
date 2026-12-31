@@ -108,7 +108,7 @@ export const en = {
     browse: "Browse logos",
     start: "Get Started",
     stats: { logos: "Logos", categories: "Categories", brands: "Brands", format: "Format" },
-    rows: { label: "Logos from the library as icons, as wordmarks and in mono.", pause: "Pause the logos", play: "Play the logos" },
+    rows: { label: "Logos from the library as icons, as wordmarks and in mono. Pick one to open its page.", names: ["Icons", "Wordmarks", "Mono logos"], pause: "Pause the logos", play: "Play the logos" },
     styles: {
       eyebrow: "Variants",
       title: "Icon or wordmark, in color or mono.",

@@ -15,7 +15,7 @@ session; PRD.md holds the product requirements.
   category.
 - **Addresses:** short, never `/docs/...`. `/packages` is gone: how to install is `/setup/<platform>`, with a page per framework at
   `/setup/web/<framework>`; the ZIP files and the CDN are on `/download`.
-- **Home:** three endless rows of random logos, the one exception to "no motion on Home". The logos themselves never move or change.
+- **Home:** three endless rows of random logos, the one exception to "no motion on Home"; a logo shows its name on hover and focus and links to its page. The logos themselves never move or change.
 - **No database:** no Upstash, no `/stats`, nothing stored on a server. Request a logo is a form that opens a
   prefilled issue in `rahmanhp/litelogos` (the browser builds the URL); removal requests go through
   its Issues too. Bundle and theme live in

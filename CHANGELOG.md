@@ -27,7 +27,8 @@ The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 - The Lite Logos logo is drawn in Lite Sans.
 - Logos on `/logos` are larger and come in sections by category, and the category you are looking at is marked in
   the list.
-- Home shows moving rows of icons, wordmarks and mono logos, with other logos on every visit.
+- Home shows moving rows of icons, wordmarks and mono logos, with other logos on every visit. Pick one to open
+  its page.
 - The menu shows Logos, Get Started, Brands and Resources on every page.
 - Addresses are shorter: `/docs/faq` is now `/faq`, the framework guides are under `/setup`, and Packages became
   Setup and Download. Old links lead to the new pages.
