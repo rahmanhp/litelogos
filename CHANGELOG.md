@@ -5,7 +5,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 The current version is **0.0.3**. The date is the push to `main` (Asia/Jakarta).
 
-## [0.0.3] — 2026-12-24
+## [0.0.3] — 2027-01-01
 
 ### Added
 
