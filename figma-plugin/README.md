@@ -26,7 +26,7 @@ on `main`.
 | `code.js` | Runs inside Figma: places the SVG the panel sends, and handles drag-and-drop. |
 | `src/ui.html` | The panel's source: search, type, category, grid, detail bar, height, Insert. Edit this one. |
 | `src/parts.ts`, `src/select.ts` | The Lite dropdown (same as in the Lite plugins) and the floating scroll bars for the panel. |
-| `assets/` | Community listing images: `icon.png` (128 × 128, the Lite mark), `cover.png` and `carousel/carousel-01…06.png` (1920 × 1080), exported from `Plugin / Carousel` in the Lite Logos Figma file. |
+| `assets/` | Community listing images: `icon.png` (128 × 128, the Lite mark), `cover.png` and `carousel/carousel-01…05.png` (1920 × 1080), the same as in `Plugin / Carousel` in the Lite Logos Figma file. |
 | `ui.html` | The panel Figma loads, built from `src/ui.html` by `npm run plugin:build` (Lite tokens, Lite Sans, `src/select.ts`, `src/lib/scroll-bars.ts`, the logo and UI icons inlined, since the panel can't load them). Never edit it by hand; a unit test fails when it is out of date. |
 
 ## Try it in Figma (Desktop app)
