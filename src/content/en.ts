@@ -122,7 +122,7 @@ export const en = {
       eyebrow: "Use",
       title: "From Figma to production, the same logo.",
       lead: "Pick a logo once and use it everywhere: in your Figma file, in React, or as a plain SVG or PNG.",
-      figma: { title: "Figma plugin", text: "Search all 2,516 logos inside Figma and place them on the canvas as clean vectors, in the brand’s own colors.", link: "See the Figma plugin" },
+      figma: { title: "Figma plugin", text: "Search all 2,516 logos inside Figma and place them on the canvas as clean vectors, in the brand’s own colors. Coming soon.", link: "See the Figma plugin" },
       react: { title: "React", text: "One component per logo, named after the brand, with a mono option and a title for screen readers.", link: "Read the React guide" },
       svg: { title: "SVG and PNG", text: "Copy the SVG from any brand page, link it from the CDN, or download one ZIP with every logo.", link: "Download the logos" },
     },
